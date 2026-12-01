@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annebek'i indir</title>
+<meta name="description" content="Annebek: hamilelikten bebeğinizin ilk yıllarına annelikte her an yanınızda. App Store'dan ücretsiz indirin.">
+<meta property="og:title" content="Annebek'i indir">
+<meta property="og:description" content="Emzirme, uyku ve bez kaydı, eşinizle aile paylaşımı, yakınınızdaki annelerle tanışma. App Store'da ücretsiz.">
+<style>
+:root{--bg:#F7F5FA;--card:#fff;--ink:#2B2240;--sub:#776C80;--pri:#D63C78;--line:#E7E2EE}
+@media (prefers-color-scheme:dark){:root{--bg:#17131F;--card:#231D2E;--ink:#F4EEF8;--sub:#B3A8C0;--pri:#FF6FA3;--line:#3A3147}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 16px 64px;text-align:center}
+.logo{font-size:26px;font-weight:900}.logo span{color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:20px}
+h1{font-size:24px;margin:6px 0 8px}
+p{color:var(--sub);margin:6px 0}
+ul{list-style:none;padding:0;margin:12px 0;color:var(--ink)}
+li{padding:4px 0}
+.btn{display:block;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:14px}
+.pri{background:var(--pri);color:#fff}
+.small{font-size:13px;color:var(--sub);margin-top:16px}
+.small a{color:var(--sub)}
+</style></head><body><main>
+<div class="logo">Anne<span>bek</span></div>
+<div class="card">
+  <h1>Annelikte her an yanınızda</h1>
+  <p>Hamilelikten bebeğinizin ilk yıllarına kadar.</p>
+  <ul>
+    <li>Emzirme, uyku ve bez kaydı tek dokunuşla</li>
+    <li>Eşinizle ücretsiz aile paylaşımı</li>
+    <li>Yakınınızdaki annelerle tanışma</li>
+    <li>Uzmanlarımızın seminerleri</li>
+  </ul>
+  <a class="btn pri" id="ios" href="https://apps.apple.com/app/apple-store/id6837655660?pt=129844392&amp;ct=ig-yayin&amp;mt=8">App Store'dan ücretsiz indir</a>
+  <p class="small" id="android">Android kullanıyorsanız: çok yakında Google Play'deyiz. Yayın gününü öğrenmek için <a href="https://www.instagram.com/annebek.app/">Instagram sayfamızı</a> takip edin.</p>
+</div>
+<p class="small"><a href="./">Destek</a> · <a href="gizlilik.html">Gizlilik</a> · <a href="kosullar.html">Koşullar</a></p>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var q = new URLSearchParams(location.search);
+  var ct = q.get('ct');
+  var btn = document.getElementById('ios');
+  if (ct && /^[A-Za-z0-9-]{1,40}$/.test(ct)) btn.href = btn.href.replace('ct=ig-yayin', 'ct=' + ct);
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    document.getElementById('android').style.display = 'none';
+    setTimeout(function () { location.href = btn.href; }, 600);
+  }
+})();
+</script>
+</main></body></html>
