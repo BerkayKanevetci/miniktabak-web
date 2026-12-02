@@ -1,0 +1,1 @@
+window.ANNEBEK={"url":"https://ixlnrapkrrggqpcnfvuh.supabase.co","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml4bG5yYXBrcnJnZ3FwY25mdnVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTc5NjYsImV4cCI6MjExMDY3Mzk2Nn0.aHCx_QDqPz8AKLNDUa1gFg319qqQ7eib9Yj3xMRyt50"};
