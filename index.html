@@ -83,10 +83,11 @@ section.blk{padding:72px 0}
 .ev .time{font-size:14px;color:var(--sub)}.ev .time b{color:var(--ink);font-size:15px;display:block}
 .ev .badges{display:flex;gap:6px;flex-wrap:wrap}.ev .badges span{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--lav);color:var(--pri2)}
 .ev .badges span.ucretsiz{background:var(--mint);color:#2F8F6F}
+.ev.ev-annebek{border:1.5px solid var(--pri)}
 .ev h3{margin:2px 0 0;font-size:18px;line-height:1.3}.ev .who{font-size:14px;color:var(--sub)}.ev .who b{color:var(--ink)}
 .ev p.desc{margin:0;color:var(--sub);font-size:14.5px;white-space:pre-line}
 .ev .seats{font-size:13px;color:var(--sub)}.ev .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ev .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2))}
-.ev .cta{margin-top:auto;padding-top:6px}.ev .cta a{display:block;text-align:center;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:10px}
+.ev .evcta{margin-top:auto;padding-top:6px}.ev .evcta a{display:block;text-align:center;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:10px}
 .evempty{text-align:center;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:28px}
 /* kapanış */
 .cta{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:32px;padding:52px 32px;text-align:center}
@@ -215,10 +216,13 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
   function empty(t){box.innerHTML='<div class="evempty" style="grid-column:1/-1">'+t+'</div>'}
   if(!A.url||!A.key){empty('Yaklaşan etkinlikleri Annebek uygulamasında, Uzmanlar &gt; Etkinlikler bölümünde görebilirsiniz.');return}
   var tz={timeZone:'Europe/Istanbul'};
-  fetch(A.url+'/rest/v1/rpc/expert_events_list',{method:'POST',headers:{apikey:A.key,Authorization:'Bearer '+A.key,'Content-Type':'application/json'},body:'{}'})
-  .then(function(r){if(!r.ok)throw 0;return r.json()})
-  .then(function(list){
-    list=(list||[]).filter(function(v){return new Date(v.starts_at).getTime()+v.duration_min*60000>Date.now()});
+  function rpc(n){return fetch(A.url+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:A.key,Authorization:'Bearer '+A.key,'Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  // Annebek tanışma yayını (meetup_next): ücretsiz, görüntülü, sunan Annebek; uzman etkinlikleriyle tarihe göre sıralanır
+  Promise.all([rpc('expert_events_list'),rpc('meetup_next').catch(function(){return []})])
+  .then(function(res){
+    var list=(res[0]||[]).concat((res[1]||[]).map(function(m){return{id:m.id,meetup:true,title:m.title,description:m.description,starts_at:m.starts_at,duration_min:m.duration_min,capacity:m.capacity,joined_count:m.joined_count,format:'goruntulu',price_try:0,expert_name:'Annebek'}}));
+    list=list.filter(function(v){return new Date(v.starts_at).getTime()+v.duration_min*60000>Date.now()});
+    list.sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)});
     if(!list.length)return empty('Şu an yaklaşan etkinlik yok. Yeni etkinlikler açıldığında burada görünür.');
     box.innerHTML=list.slice(0,9).map(function(v){
       var d=new Date(v.starts_at);
@@ -226,7 +230,7 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
       var mon=d.toLocaleDateString('tr-TR',Object.assign({month:'short'},tz));
       var wd=d.toLocaleDateString('tr-TR',Object.assign({weekday:'long'},tz));
       var hm=d.toLocaleTimeString('tr-TR',Object.assign({hour:'2-digit',minute:'2-digit'},tz));
-      var kind=v.seminar?'Annebek Semineri':'Canlı soru-cevap';
+      var kind=v.meetup?'Annebek tanışma yayını':v.seminar?'Annebek Semineri':'Canlı soru-cevap';
       var fmt=v.format==='goruntulu'?'Görüntülü':'Yazılı';
       var free=!(v.price_try>0);
       var price=free?'<span class="ucretsiz">Ücretsiz</span>':'<span>Ücretli</span>';
@@ -235,10 +239,10 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
         seats='<div class="seats">'+(left?left+' yer kaldı · '+v.joined_count+' kişi kayıtlı':'Kontenjan doldu')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'}
       else if(v.joined_count>0)seats='<div class="seats">'+v.joined_count+' kişi kayıtlı</div>';
       var open=v.public_open_at&&new Date(v.public_open_at)>new Date()?'<div class="seats">Kayıt '+new Date(v.public_open_at).toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' tarihinde açılır</div>':'';
-      var cta=CTA?'<div class="cta"><a href="hesap/?q='+encodeURIComponent(v.id)+'">'+(free?'Katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
-      return '<article class="ev"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div></div>'
+      var cta=CTA?'<div class="evcta"><a href="hesap/'+(v.meetup?'':'?q='+encodeURIComponent(v.id))+'">'+(free?'Katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
+      return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div></div>'
         +'<div class="badges"><span>'+kind+'</span><span>'+fmt+'</span>'+price+'</div>'
-        +'<h3>'+esc(v.title)+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
+        +'<h3>'+esc(v.title)+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.meetup?' · Annebek ekibiyle tanışın, soru ve önerilerinizi canlı anlatın':v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
         +(v.description?'<p class="desc">'+esc(v.description)+'</p>':'')+seats+open+cta+'</article>';
     }).join('');
   }).catch(function(){empty('Etkinlikler şu an yüklenemedi. Uygulamada Uzmanlar &gt; Etkinlikler bölümüne bakabilirsiniz.')});
