@@ -43,7 +43,15 @@ li{padding:4px 0}
   if (ct && /^[A-Za-z0-9-]{1,40}$/.test(ct)) btn.href = btn.href.replace('ct=ig-yayin', 'ct=' + ct);
   if (/iPhone|iPad|iPod/i.test(ua)) {
     document.getElementById('android').style.display = 'none';
-    setTimeout(function () { location.href = btn.href; }, 600);
+    var web = btn.href;
+    // Instagram/Facebook uygulama içi tarayıcısında App Store'u web sayfası olarak değil,
+    // doğrudan App Store uygulamasında aç; açılmazsa normal bağlantıya düş.
+    if (/Instagram|FBAN|FBAV/i.test(ua)) {
+      location.href = web.replace(/^https:/, 'itms-apps:');
+      setTimeout(function () { location.href = web; }, 1500);
+    } else {
+      location.replace(web);
+    }
   }
 })();
 </script>
