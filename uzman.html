@@ -39,6 +39,7 @@ h2{font-size:24px;margin:34px 0 14px}
 .ev{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .ev b{display:block;font-size:17px}.ev small{color:var(--sub);display:block}.ev a{display:inline-block;margin-top:10px;font-weight:700}
 .empty{color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:22px;text-align:center}
+.kod{background:var(--soft);border-radius:18px;padding:14px 18px;margin:4px 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.kod small{width:100%;color:var(--sub);font-size:13px}.kod b{font-size:28px;letter-spacing:.12em;color:var(--pri)}.kod button{border:1.5px solid var(--pri);background:transparent;color:var(--pri);font:inherit;font-weight:700;border-radius:99px;padding:6px 14px;cursor:pointer}.kod span{width:100%;font-size:13.5px;color:var(--sub)}
 .warn{font-size:13.5px;color:var(--sub);margin-top:28px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;font-size:14px;color:var(--sub)}footer a{color:var(--sub)}
 </style></head><body>
@@ -52,6 +53,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;font
   var A=window.ANNEBEK||{},U=window.AnnebekUzman,esc=U.esc,main=document.getElementById('main');
   var id=(new URLSearchParams(location.search).get('u')||'');
   if(!/^[A-Za-z0-9-]{1,64}$/.test(id))id='';
+  // Uzmanın davet kodu (?k=KOD): sayfada büyük gösterilir, 'Uygulamada aç' ve paylaşılan bağlantı kodu taşır (ac.html kodu uygulamaya geçirir)
+  var k=(new URLSearchParams(location.search).get('k')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);if(k.length<4)k='';
   function msg(t){main.innerHTML='<div class="empty" style="margin-top:40px">'+t+'</div>'}
   if(!id)return msg('Uzman bulunamadı. <a href="./#uzmanlar">Tüm uzmanlar</a>');
   if(!A.url||!A.key)return msg('Uzmanı Annebek uygulamasında, Uzmanlar bölümünde görebilirsiniz.');
@@ -64,7 +67,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;font
     document.title=e.full_name+' · '+alan+' · Annebek';
     var d=e.full_name+', '+alan+'. Annebek uygulamasında seminerlere katılın, sorularınızı sorun.';
     meta('meta[name="description"]',d);meta('meta[property="og:title"]',e.full_name+' · Annebek uzmanı');meta('meta[property="og:description"]',d);
-    var ac='ac.html?u='+encodeURIComponent(e.id)+'&t='+encodeURIComponent(e.full_name);
+    var ac='ac.html?u='+encodeURIComponent(e.id)+(k?'&k='+k:'')+'&t='+encodeURIComponent(e.full_name);
     var tz={timeZone:'Europe/Istanbul'};
     var evs=(r[1]||[]).filter(function(v){return new Date(v.starts_at).getTime()+v.duration_min*60000>Date.now()}).sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)});
     var evHtml=evs.length?'<div class="evs">'+evs.slice(0,6).map(function(v){
@@ -78,15 +81,17 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;font
       +'<div class="kind">'+esc(alan)+'</div><h1>'+esc(e.full_name)+'</h1>'
       +(e.title&&e.title.toLowerCase()!==alan.toLowerCase()?'<p class="title">'+esc(e.title)+'</p>':'')
       +'<div class="badges"><span>Diploması doğrulandı</span>'+(e.founding?'<span class="k">Kurucu uzman</span>':'')+(e.city?'<span class="k">'+esc(e.city)+'</span>':'')+'</div>'
+      +(k?'<div class="kod"><small>Davet kodu</small><b>'+k+'</b><button type="button" id="kopyala">Kopyala</button><span>Annebek\'e katılırken bu kodu yazın.</span></div>':'')
       +(e.bio?'<p class="bio">'+esc(e.bio.length>=700?e.bio.replace(/\s+\S*$/,'')+'…':e.bio)+'</p>':'')
       +'<div class="btns"><a class="btn" href="'+ac+'">Uygulamada uzmanı aç</a><button class="btn alt" id="share" type="button">Bağlantıyı paylaş</button></div>'
       +'</div></div><h2>Yaklaşan etkinlikler</h2>'+evHtml
       +'<p class="warn"><b>Sağlık uyarısı:</b> Annebek tıbbi tavsiye vermez. Acil durumlarda 112\'yi arayın.</p>';
     document.getElementById('share').onclick=function(){
-      var url=location.origin+location.pathname+'?u='+encodeURIComponent(e.id),btn=this;
+      var url=location.origin+location.pathname+'?u='+encodeURIComponent(e.id)+(k?'&k='+k:''),btn=this;
       if(navigator.share)navigator.share({title:e.full_name+' · Annebek',url:url}).catch(function(){});
       else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){btn.textContent='Bağlantı kopyalandı'});
     };
+    var kb=document.getElementById('kopyala');if(kb)kb.onclick=function(){try{navigator.clipboard.writeText(k)}catch(x){}kb.textContent='Kopyalandı'};
   }).catch(function(){msg('Uzman bilgileri şu an yüklenemedi. Annebek uygulamasında, Uzmanlar bölümünde görebilirsiniz.')});
 })();
 </script>
