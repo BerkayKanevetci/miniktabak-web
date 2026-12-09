@@ -9,7 +9,7 @@ EVSCRIPT = [s for s in re.findall(r'<script>.*?</script>', idx, re.S) if "getEle
 SITE = 'https://annebek.app/'
 
 def nav(on):
-    items = [('index.html#ozellikler', 'Özellikler', 'ozellik'), ('uzman-seminerleri.html', 'Etkinlikler', 'seminer'),
+    items = [('index.html#ozellikler', 'Özellikler', 'ozellik'), ('uzman-seminerleri.html', 'Seminerler', 'seminer'),
              ('index.html#uzmanlar', 'Uzmanlar', ''), ('uzman-ol.html', 'Uzman ol', 'uzmanol'), ('index.html#destek', 'Destek', '')]
     return ''.join(f'<a href="{h}"{" class=on" if k and k == on else ""}>{t}</a>' for h, t, k in items) + '<a href="hesap/" class="login">Giriş yap</a>'
 
