@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /hesap/
+Disallow: /ozet.html
+Disallow: /ac.html
+
+Sitemap: https://annebek.app/sitemap.xml
