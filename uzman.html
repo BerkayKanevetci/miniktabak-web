@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;font
       +'<div class="kind">'+esc(alan)+'</div><h1>'+esc(e.full_name)+'</h1>'
       +(e.title&&e.title.toLowerCase()!==alan.toLowerCase()?'<p class="title">'+esc(e.title)+'</p>':'')
       +'<div class="badges"><span>Diploması doğrulandı</span>'+(e.founding?'<span class="k">Kurucu uzman</span>':'')+(e.city?'<span class="k">'+esc(e.city)+'</span>':'')+'</div>'
-      +(e.bio?'<p class="bio">'+esc(e.bio)+'</p>':'')
+      +(e.bio?'<p class="bio">'+esc(e.bio.length>=700?e.bio.replace(/\s+\S*$/,'')+'…':e.bio)+'</p>':'')
       +'<div class="btns"><a class="btn" href="'+ac+'">Uygulamada uzmanı aç</a><button class="btn alt" id="share" type="button">Bağlantıyı paylaş</button></div>'
       +'</div></div><h2>Yaklaşan etkinlikler</h2>'+evHtml
       +'<p class="warn"><b>Sağlık uyarısı:</b> Annebek tıbbi tavsiye vermez. Acil durumlarda 112\'yi arayın.</p>';
