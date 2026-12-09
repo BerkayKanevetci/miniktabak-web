@@ -4,6 +4,12 @@
 <meta name="description" content="Annebek uygulamasında uzman randevusu, soru-cevap ve anne buluşmaları.">
 <meta property="og:title" content="Annebek'te aç">
 <meta property="og:description" content="Uzman görüşmeleri, soru-cevap etkinlikleri ve anne buluşmaları Annebek uygulamasında.">
+<meta property="og:site_name" content="Annebek · Anne ve bebek uygulaması">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://annebek.app/img/ikon.png">
+<meta property="og:image:alt" content="Annebek uygulama simgesi">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://annebek.app/img/ikon.png">
 <style>
 :root{--bg:#F7F5FA;--card:#fff;--ink:#2B2240;--sub:#776C80;--pri:#D63C78;--line:#E7E2EE}
 @media (prefers-color-scheme:dark){:root{--bg:#17131F;--card:#231D2E;--ink:#F4EEF8;--sub:#B3A8C0;--pri:#FF6FA3;--line:#3A3147}}
@@ -18,12 +24,15 @@ p{color:var(--sub);margin:6px 0}
 .pri{background:var(--pri);color:#fff}
 .sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .small{font-size:13px;color:var(--sub);margin-top:16px}
+.kod{display:none;margin-top:12px}.kod b{display:block;background:#EFE5FB;color:#7B4FD6;border-radius:16px;padding:12px;font-size:26px;letter-spacing:6px;word-break:break-all}
+.kod button{margin-top:8px;border:0;background:transparent;color:var(--pri);font-weight:800;font-size:15px;cursor:pointer}
 </style></head><body><main>
 <div class="logo">Anne<span>bek</span></div>
 <div class="card">
   <div class="kick" id="kick">ANNEBEK</div>
   <h1 id="title">Annebek'te aç</h1>
   <p id="desc">Uzman görüşmeleri, soru-cevap etkinlikleri ve anne buluşmaları Annebek uygulamasında.</p>
+  <div class="kod" id="kod"><p>Davet kodun</p><b id="kodyazi"></b><button type="button" id="kopyala">Kodu kopyala</button></div>
   <a class="btn pri" id="open" href="#">Uygulamada aç</a>
   <a class="btn sec" id="play" href="https://play.google.com/store/apps/details?id=com.miniktabak.app">Google Play'den indir</a>
   <a class="btn sec" id="ios" href="https://apps.apple.com/app/id6837655660">App Store'dan indir</a>
@@ -35,12 +44,25 @@ p{color:var(--sub);margin:6px 0}
   var q = new URLSearchParams(location.search);
   var safe = function (v) { return v && /^[A-Za-z0-9-]{1,64}$/.test(v) ? v : null; };
   var u = safe(q.get('u')), e = safe(q.get('e')), s = safe(q.get('q'));
+  // Davet kodu (09.12.2026): ?k=KOD. Uygulama yüklüyse kod uygulamaya geçer (miniktabak://davet/KOD ya da uzman/<id>?k=KOD);
+  // yüklü değilse kod büyük yazılır, mağaza düğmesine basınca panoya kopyalanır, anne katılırken yapıştırır.
+  var k = (q.get('k') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  if (k.length < 4) k = '';
   var t = (q.get('t') || '').slice(0, 80);
-  var path = u ? 'uzman/' + u : e ? 'etkinlik/' + e : s ? 'soru/' + s : '';
+  var path = u ? 'uzman/' + u + (k ? '?k=' + k : '') : e ? 'etkinlik/' + e : s ? 'soru/' + s : k ? 'davet/' + k : '';
   var kick = document.getElementById('kick'), title = document.getElementById('title'), desc = document.getElementById('desc');
   if (u) { kick.textContent = 'UZMANA DANIŞ'; title.textContent = t || 'Uzman randevusu'; desc.textContent = 'Online görüşme için randevu al, soru-cevap etkinliklerine katıl.'; }
   if (e) { kick.textContent = 'ETKİNLİK'; title.textContent = t || 'Annebek etkinliği'; desc.textContent = 'Etkinliğin ayrıntıları ve katılım Annebek uygulamasında.'; }
   if (s) { kick.textContent = 'SORU-CEVAP'; title.textContent = t || 'Uzmanla canlı soru-cevap'; desc.textContent = 'Kayıt ve katılım bağlantısı Annebek uygulamasında.'; }
+  if (k) {
+    if (!u) { kick.textContent = 'DAVET'; title.textContent = "Annebek'e davetlisin"; desc.textContent = 'Bebek takibi, uzmanlar ve annelerle buluşmalar Annebek uygulamasında. Katılırken davet kodunu yaz.'; }
+    document.getElementById('kod').style.display = 'block';
+    document.getElementById('kodyazi').textContent = k;
+    var kopyala = function () { try { navigator.clipboard && navigator.clipboard.writeText(k); } catch (x) {} };
+    document.getElementById('kopyala').onclick = function () { kopyala(); this.textContent = 'Kopyalandı'; };
+    document.getElementById('play').addEventListener('click', kopyala);
+    document.getElementById('ios').addEventListener('click', kopyala);
+  }
   if (t) document.title = t + ' · Annebek';
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
