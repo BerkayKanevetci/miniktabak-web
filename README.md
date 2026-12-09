@@ -4,6 +4,9 @@ Bu klasör herkese açık bir GitHub deposuna (ör. `miniktabak-web`) olduğu gi
 Depo > Settings > Pages > "Deploy from a branch" > `main` / `(root)`.
 
 - `index.html`: tanıtım (özellikler, ücretsiz özellikler, yaklaşan etkinlikler, Anne bul, uzmanlar) + destek ve hesap silme (`#hesap-silme`). Elle düzenlenir. Etkinlik kartlarında "Katıl" düğmesi hesap/ sayfasına gider. Uygulama bu sayfaya DEĞİL, hakkinda.html'e bağlantı verir (Apple 3.1.1/3.1.3, Berkay kararı 02.12).
+- `uzman.html`: uzman sayfası (`?u=<uzman id>`): fotoğraf, alan, tanıtım, yaklaşan etkinlikler, "Uygulamada aç" (ac.html) ve paylaş düğmesi. Ana sayfadaki uzman kartları da buraya gider. Veri `web_experts()` (minik-tabak `supabase/web-uzmanlar.sql`) ile gelir; yalnız ad, alan, unvan, tanıtım, şehir ve fotoğraf. SQL yoksa ana sayfada eski uzman tanıtımı görünür.
+- `uzman-ortak.js`: uzman alan adları (uygulamadaki EXPERT_KINDS ile aynı tutulmalı) ve fotoğraf adresi.
+- `robots.txt`, `sitemap.xml`, `404.html`, `favicon.ico`, `img/ikon-64.png`, `img/ikon-180.png`, `img/paylasim.jpg` (WhatsApp/Instagram önizleme görseli, 1200x630).
 - `hakkinda.html`: uygulamanın "Web sitemiz" düğmesinin açtığı sayfa. Satış, fiyat, ödeme ve index.html / hesap/ bağlantısı KONMAZ; yasal sayfaların menüsü de buraya döner.
 - `img/`: ana sayfa fotoğrafları (Pexels, kaynaklar minik-tabak/assets/photos/KAYNAKLAR.md) ve App Store ekran görüntülerinden kırpılmış ekranlar.
 - `ayar.js`: ana sayfadaki etkinlik listesi için herkese açık Supabase adresi ve anahtarı. minik-tabak deposundaki "Web hesabı" iş akışı yazar; yoksa liste yerine uygulamaya yönlendiren bir not görünür.
