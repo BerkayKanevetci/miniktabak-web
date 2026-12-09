@@ -39,7 +39,7 @@
 (function(){
   var box=document.getElementById('ev-list');
   var A=window.ANNEBEK||{};
-  var CTA=true; // Katıl / Bilet al düğmesi hesap/ sayfasına gider (Berkay 02.12: ana sayfada satış serbest; uygulama hakkinda.html’e bağlanır)
+  var CTA=true; // Her seminerin kendi sayfası: seminer.html?e=<id> (ayrıntı, bilet, uygulamada katıl; Berkay 09.12). Tanışma yayını hesap/'a gider.
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function empty(t){box.innerHTML='<div class="evempty" style="grid-column:1/-1">'+t+'</div>'}
   if(!A.url||!A.key){empty('Yaklaşan etkinlikleri Annebek uygulamasında, Uzmanlar &gt; Etkinlikler bölümünde görebilirsiniz.');return}
@@ -67,10 +67,10 @@
         seats='<div class="seats">'+(left?left+' yer kaldı · '+v.joined_count+' kişi kayıtlı':'Kontenjan doldu')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'}
       else if(v.joined_count>0)seats='<div class="seats">'+v.joined_count+' kişi kayıtlı</div>';
       var open=v.public_open_at&&new Date(v.public_open_at)>new Date()?'<div class="seats">Kayıt '+new Date(v.public_open_at).toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' tarihinde açılır</div>':'';
-      var cta=CTA?'<div class="evcta"><a href="hesap/'+(v.meetup?'':'?q='+encodeURIComponent(v.id))+'">'+(free?'Katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
+      var cta=CTA?'<div class="evcta"><a href="'+(v.meetup?'hesap/':'seminer.html?e='+encodeURIComponent(v.id))+'">'+(v.meetup?'Katıl':free?'Ayrıntılar ve katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
       return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div></div>'
         +'<div class="badges"><span>'+kind+'</span><span>'+fmt+'</span>'+price+'</div>'
-        +'<h3>'+esc(v.title)+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.meetup?' · Annebek ekibiyle tanışın, soru ve önerilerinizi canlı anlatın':v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
+        +'<h3>'+(v.meetup?esc(v.title):'<a class="evt" href="seminer.html?e='+encodeURIComponent(v.id)+'">'+esc(v.title)+'</a>')+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.meetup?' · Annebek ekibiyle tanışın, soru ve önerilerinizi canlı anlatın':v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
         +(v.description?'<p class="desc">'+esc(v.description)+'</p>':'')+seats+open+cta+'</article>';
     }).join('');
   }).catch(function(){empty('Etkinlikler şu an yüklenemedi. Uygulamada Uzmanlar &gt; Etkinlikler bölümüne bakabilirsiniz.')});

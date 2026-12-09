@@ -168,4 +168,15 @@ document.getElementById('uzmanlar-serit').style.display='block'}).catch(function
 open('uzman-ol.html', 'w', encoding='utf-8').write(page('uzman-ol.html', 'Annebek\'te uzman olun · Annebek',
     'Uyku danışmanı, diyetisyen, emzirme danışmanı, psikolog ve diğer uzmanlar: Annebek\'te seminer düzenleyin, annelerin sorularını yanıtlayın. Başvuru ücretsiz.',
     'uzmanol', body, scripts=strip_js))
+# Seminer sayfası: seminer.html?e=<etkinlik> (09.12.2026). İçerik seminer.js ile sunucudan gelir.
+body = '''<div class="band10" id="band" hidden>Web'e özel %10 indirim · Kartınla öde, vade farksız 3 taksit</div>
+<main class="wrap sem" id="sem"><div class="semload">Seminer yükleniyor…</div></main>
+<div class="girisbg" id="giris" hidden><div class="giris" role="dialog" aria-modal="true" aria-labelledby="gtitle"><button class="kapat" id="gkapat" type="button" aria-label="Kapat">&times;</button>
+<h2 id="gtitle">Annebek hesabınızla girin</h2><p id="gtext"></p>
+<form id="gform1"><input type="email" id="gmail" required autocomplete="email" placeholder="ornek@eposta.com"><button class="bbtn">Kod gönder</button></form>
+<form id="gform2" hidden><input id="gkod" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Giriş kodu"><button class="bbtn">Giriş yap</button><button type="button" class="lnk" id="gdon">E-postayı değiştir</button></form>
+<p class="gerr" id="gerr"></p><p class="fine">Hesabınız yoksa önce Annebek uygulamasından üye olun. Bilet, uygulamada girdiğiniz hesaba tanımlanır.</p></div></div>'''
+open('seminer.html', 'w', encoding='utf-8').write(page('seminer.html', 'Seminer · Annebek',
+    'Annebek uzman semineri: tarih, saat, konu ve bilet. Yayın Annebek uygulamasında.', 'seminer', body,
+    scripts='<script src="ayar.js"></script>\n<script src="uzman-ortak.js"></script>\n<script src="seminer.js"></script>'))
 print('ok')

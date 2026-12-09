@@ -1,0 +1,217 @@
+// Seminer sayfası: annebek.app/seminer.html?e=<etkinlik> (Berkay 09.12.2026)
+// - Ayrıntılar herkese açık (expert_events_list p_id).
+// - Ücretli seminer: web satışı açıksa (web_ticket_open, app_flags iyzico_seminer) web'e özel %10 indirimli bilet, kartla,
+//   vade farksız 3 taksit (odeme fonksiyonu 'seminer_baslat'). Kapalıyken "Annebek uygulamasında bilet al".
+// - Bilet aynı Annebek hesabına yazılır (supabase/web-bilet.sql): uygulama "Katıl" gösterir, tekrar ödeme istemez.
+// - Giriş: e-posta kodu (yeni hesap açılmaz; hesap uygulamada açılır).
+(function () {
+  var A = window.ANNEBEK || {}, U = window.AnnebekUzman, esc = U.esc;
+  var q = new URLSearchParams(location.search);
+  var id = /^[0-9a-f-]{36}$/i.test(q.get('e') || '') ? q.get('e') : null;
+  var odeme = q.get('odeme');
+  var $ = function (i) { return document.getElementById(i); };
+  var box = $('sem'), tz = { timeZone: 'Europe/Istanbul' };
+  var SK = 'annebek-web-oturum';
+  var HK = A.url ? 'sb-' + A.url.split('//')[1].split('.')[0] + '-auth-token' : '';
+  var ev = null, acik = false, uzman = null, bekleyen = null;
+
+  function hata(t) { box.innerHTML = '<div class="semload">' + t + '<br><br><a href="uzman-seminerleri.html">Tüm seminerler</a></div>'; }
+  if (!id) return hata('Seminer bulunamadı.');
+  if (!A.url || !A.key) return hata('Seminer bilgisi şu an yüklenemedi.');
+
+  function hdr(tok) { return { apikey: A.key, Authorization: 'Bearer ' + (tok || A.key), 'Content-Type': 'application/json' }; }
+  function rpc(n, b, tok) {
+    return fetch(A.url + '/rest/v1/rpc/' + n, { method: 'POST', headers: hdr(tok), body: JSON.stringify(b || {}) })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); });
+  }
+  function auth(path, b) {
+    return fetch(A.url + '/auth/v1/' + path, { method: 'POST', headers: { apikey: A.key, 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { j.status = r.status; throw j; } return j; }); });
+  }
+
+  // ---------- Oturum (bu sayfanın kendi kaydı; yoksa annebek.app/hesap oturumu) ----------
+  function oku() {
+    try { var s = JSON.parse(localStorage.getItem(SK) || 'null'); if (s && s.access_token) return s; } catch (x) {}
+    try {
+      var h = JSON.parse(localStorage.getItem(HK) || 'null');
+      if (h && h.access_token) return { access_token: h.access_token, refresh_token: h.refresh_token, expires_at: h.expires_at, email: h.user && h.user.email };
+    } catch (x) {}
+    return null;
+  }
+  function yaz(j) {
+    var s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: j.user && j.user.email };
+    try { localStorage.setItem(SK, JSON.stringify(s)); } catch (x) {}
+    return s;
+  }
+  function cikis() { try { localStorage.removeItem(SK); } catch (x) {} }
+  function oturum() {
+    var s = oku();
+    if (!s) return Promise.resolve(null);
+    if (s.expires_at && s.expires_at * 1000 > Date.now() + 60000) return Promise.resolve(s);
+    if (!s.refresh_token) { cikis(); return Promise.resolve(null); }
+    return auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }).then(yaz).catch(function () { cikis(); return null; });
+  }
+
+  // ---------- Biçimler ----------
+  var anneFiyati = function (u) { return u > 0 ? (Math.ceil(Math.round(u * 110) / 100) * 100 - 1) / 100 : 0; }; // uygulamadaki fiyat
+  var webFiyati = function (u) { return Math.round(anneFiyati(u) * 90) / 100; }; // web'e özel %10 (web_ticket_price ile aynı)
+  var tl = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; };
+  var ac = function () { return 'ac.html?e=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(ev.title || ''); };
+
+  function yukle() {
+    return oturum().then(function (s) {
+      var liste = rpc('expert_events_list', { p_id: id }, s && s.access_token).catch(function (st) {
+        if (s && st === 401) { cikis(); return rpc('expert_events_list', { p_id: id }); }
+        throw st;
+      });
+      return Promise.all([liste, rpc('web_ticket_open').catch(function () { return false; }), rpc('web_experts').catch(function () { return []; }), s]);
+    }).then(function (r) {
+      ev = (r[0] || [])[0] || null;
+      acik = r[1] === true;
+      uzman = ev ? (r[2] || []).filter(function (x) { return x.id === ev.expert_id; })[0] || null : null;
+      if (!ev) return hata('Bu seminer bulunamadı ya da sona erdi.');
+      ciz(r[3]);
+    }).catch(function () { hata('Seminer bilgisi şu an yüklenemedi. Biraz sonra tekrar deneyin.'); });
+  }
+
+  function ciz(s) {
+    var d = new Date(ev.starts_at);
+    var gun = d.toLocaleDateString('tr-TR', Object.assign({ day: 'numeric', month: 'long', weekday: 'long' }, tz));
+    var wd = d.toLocaleDateString('tr-TR', Object.assign({ weekday: 'long' }, tz));
+    var hm = d.toLocaleTimeString('tr-TR', Object.assign({ hour: '2-digit', minute: '2-digit' }, tz));
+    var fmt = ev.format === 'goruntulu' ? 'Görüntülü' : ev.format === 'sesli' ? 'Sesli' : 'Yazılı';
+    var tur = ev.seminar ? 'Annebek Semineri' : 'Canlı soru-cevap';
+    var ucretli = ev.price_try > 0;
+    var alan = uzman ? U.alan(uzman) : (ev.expert_title || '');
+    document.title = ev.title + ' · Annebek';
+    var md = document.querySelector('meta[name=description]');
+    if (md) md.setAttribute('content', ev.title + ' · ' + (ev.expert_name || '') + ' · ' + gun + ' ' + hm);
+
+    var sol = '<div><div class="crumb"><a href="uzman-seminerleri.html">Seminerler</a>' + (alan ? ' / ' + esc(alan) : '') + '</div>'
+      + '<div class="tagw"><span>' + tur + '</span><span>' + fmt + '</span>' + (ucretli ? '<span>Ücretli</span>' : '<span class="ucretsiz">Ücretsiz</span>') + '</div>'
+      + '<h1>' + esc(ev.title) + '</h1>'
+      + '<a class="who2" href="uzman.html?u=' + encodeURIComponent(ev.expert_id) + '"><img src="' + esc(U.foto(uzman && uzman.photo_path)) + '" alt=""><span><b>' + esc(ev.expert_name) + '</b><small>' + esc(alan) + (uzman ? ' · Diploması doğrulandı' : '') + '</small></span></a>'
+      + '<div class="facts2"><div><small>Tarih</small><b>' + esc(gun) + '</b></div><div><small>Saat</small><b>' + esc(hm) + ' · ' + ev.duration_min + ' dk</b></div><div><small>Biçim</small><b>' + fmt + '</b></div></div>'
+      + (ev.description ? '<p class="semdesc">' + esc(ev.description) + '</p>' : '')
+      + (ev.seminar ? '<p class="fine" style="margin:-6px 0 16px">Genel bilgilendirme semineridir. Kişiye özel teşhis ve tedavi yapılmaz.</p>' : '')
+      + '<div class="info"><b>Nasıl katılırım?</b> ' + (ucretli ? 'Bileti aldıktan sonra' : 'Yerinizi ayırdıktan sonra') + ' "Uygulamada seminere katıl" düğmesi Annebek\'i açar. Yayın uygulamada yapılır; sorunuzu orada yazarsınız.</div></div>';
+
+    var sag = '';
+    var biletli = ev.i_joined || (odeme === 'ok');
+    if (odeme === 'iade') sag += '<div class="warn2">Bu seminere biletiniz zaten vardı ya da seminer sona erdi. Ödemeniz kartınıza iade edilecek.</div>';
+    if (odeme === 'hata') sag += '<div class="warn2">Ödeme tamamlanmadı, kartınızdan çekim yapılmadı. Tekrar deneyebilirsiniz.</div>';
+    var dolu = ev.capacity > 0 && ev.joined_count >= ev.capacity;
+    var koltuk = '';
+    if (ev.capacity > 0) {
+      var kalan = Math.max(0, ev.capacity - ev.joined_count), yuzde = Math.min(100, Math.round(ev.joined_count * 100 / ev.capacity));
+      koltuk = '<div class="seat">' + (kalan ? kalan + ' yer kaldı · ' + ev.joined_count + ' kişi kayıtlı' : 'Kontenjan doldu') + '</div><div class="bar2"><i style="width:' + yuzde + '%"></i></div>';
+    } else if (ev.joined_count > 0) koltuk = '<div class="seat">' + ev.joined_count + ' kişi kayıtlı</div><div class="bar2"><i style="width:100%"></i></div>';
+    var erken = ev.public_open_at && new Date(ev.public_open_at) > new Date()
+      ? '<p class="fine">Premium üyeler hemen, herkes ' + new Date(ev.public_open_at).toLocaleString('tr-TR', Object.assign({ day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }, tz)) + ' itibarıyla kayıt olabilir.</p>' : '';
+
+    if (biletli) {
+      sag += '<div class="ok2"><b>' + (ucretli ? 'Biletiniz hazır' : 'Kaydınız hazır') + '</b>' + esc(wd.charAt(0).toLocaleUpperCase('tr-TR') + wd.slice(1)) + ' ' + esc(hm) + ' · Annebek hesabınıza tanımlandı.</div>'
+        + '<a class="bbtn" href="' + ac() + '">Uygulamada seminere katıl</a>'
+        + '<button class="bbtn sec" id="takvim" type="button">Takvimime ekle</button>'
+        + '<p class="fine">Yayından önce hatırlatma bildirimi gelir. Uygulamaya ' + (s && s.email ? '<b>' + esc(s.email) + '</b> ile' : 'bileti aldığınız hesapla') + ' girin; tekrar ödeme istenmez.</p>';
+    } else if (!ucretli) {
+      sag += '<div class="price">Ücretsiz</div>' + koltuk
+        + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Uygulamada katıl</a>')
+        + erken + '<p class="fine">Kayıt Annebek uygulamasında tek dokunuşla yapılır. Uygulama yoksa düğme sizi indirme sayfasına götürür.</p>';
+    } else if (acik) {
+      var w = webFiyati(ev.price_try);
+      sag += '<div class="price">' + tl(w) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim</span>'
+        + '<ul class="perks"><li>Kartınla öde, vade farksız 3 taksit</li><li>Kartını bir kez kaydet, sonraki seminerlere tek dokunuşla katıl</li><li>Seminer yapılmazsa ücret iadesi</li></ul>'
+        + koltuk + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<button class="bbtn" id="al" type="button">Bilet al · ' + tl(w) + '</button>')
+        + '<a class="bbtn sec" href="' + ac() + '">Uygulamada aç</a>' + erken
+        + '<p class="fine">Ödeme iyzico güvenli ödeme sayfasında yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. <a href="mesafeli-satis.html">Mesafeli satış</a> · <a href="iade-iptal.html">İade ve iptal</a></p>';
+    } else {
+      sag += '<div class="price">' + tl(anneFiyati(ev.price_try)) + '</div>' + koltuk
+        + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Annebek uygulamasında bilet al</a>')
+        + erken + '<div class="info" style="margin-top:14px">Kartla ve taksitle web\'den ödeme çok yakında. Şimdilik biletinizi Annebek uygulamasından alabilirsiniz.</div>';
+    }
+    if (!biletli && ucretli) {
+      sag += s ? '<p class="hesapsat">' + esc(s.email || 'Annebek hesabı') + ' ile giriş yapıldı · <button type="button" id="cikis">Çıkış</button></p>'
+        : '<p class="hesapsat">Bilet aldınız mı? <button type="button" id="kontrol">Giriş yapıp biletinizi görün</button></p>';
+    }
+    $('band').hidden = !(ucretli && acik && !biletli);
+    box.innerHTML = sol + '<aside class="buy" id="buy">' + sag + '</aside>';
+
+    if ($('al')) $('al').onclick = function () { s ? biletAl(s) : girisAc('al'); };
+    if ($('kontrol')) $('kontrol').onclick = function () { girisAc('kontrol'); };
+    if ($('cikis')) $('cikis').onclick = function () { cikis(); yukle(); };
+    if ($('takvim')) $('takvim').onclick = takvim;
+  }
+
+  function biletAl(s) {
+    var b = $('al');
+    if (b) { b.disabled = true; b.textContent = 'Ödeme sayfası açılıyor…'; }
+    fetch(A.url + '/functions/v1/odeme', { method: 'POST', headers: hdr(s.access_token), body: JSON.stringify({ action: 'seminer_baslat', event_id: id }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._st = r.status; return j; }); })
+      .then(function (j) {
+        if (j.payment_url) { location.href = j.payment_url; return; }
+        if (j._st === 401) { cikis(); return girisAc('al'); }
+        if (j.zaten) return yukle();
+        if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; }
+        var p = document.createElement('div'); p.className = 'warn2'; p.textContent = j.error || 'Ödeme başlatılamadı. Biraz sonra tekrar deneyin.';
+        $('buy').insertBefore(p, $('buy').firstChild);
+      })
+      .catch(function () { if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; } });
+  }
+
+  function takvim() {
+    var d = new Date(ev.starts_at), e = new Date(d.getTime() + ev.duration_min * 60000);
+    var f = function (t) { return t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    var t = function (x) { return String(x || '').replace(/[\\;,]/g, function (c) { return '\\' + c; }).replace(/\r?\n/g, '\\n'); };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Annebek//Seminer//TR', 'BEGIN:VEVENT', 'UID:' + id + '@annebek.app', 'DTSTAMP:' + f(new Date()),
+      'DTSTART:' + f(d), 'DTEND:' + f(e), 'SUMMARY:' + t(ev.title + ' · Annebek'), 'DESCRIPTION:' + t('Annebek uygulamasında. Katılmak için: https://annebek.app/' + ac()),
+      'URL:https://annebek.app/seminer.html?e=' + id, 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(ev.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'annebek-seminer.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- E-posta koduyla giriş ----------
+  var g = $('giris'), mail = '';
+  function gHata(t) { $('gerr').textContent = t || ''; }
+  function girisAc(neden) {
+    bekleyen = neden; gHata('');
+    $('gform1').hidden = false; $('gform2').hidden = true;
+    $('gtext').textContent = 'Uygulamada kullandığınız e-postayı yazın, size giriş kodu gönderelim.' + (neden === 'al' ? ' Bilet bu hesaba tanımlanır.' : '');
+    g.hidden = false; setTimeout(function () { $('gmail').focus(); }, 50);
+  }
+  function girisKapat() { g.hidden = true; }
+  $('gkapat').onclick = girisKapat;
+  g.addEventListener('click', function (e) { if (e.target === g) girisKapat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !g.hidden) girisKapat(); });
+  $('gdon').onclick = function () { $('gform1').hidden = false; $('gform2').hidden = true; gHata(''); };
+  $('gform1').onsubmit = function (e) {
+    e.preventDefault();
+    mail = $('gmail').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return gHata('Geçerli bir e-posta yazın.');
+    var b = this.querySelector('button'); b.disabled = true; gHata('');
+    auth('otp', { email: mail, create_user: false }).then(function () {
+      $('gform1').hidden = true; $('gform2').hidden = false;
+      $('gtext').textContent = mail + ' adresine gelen kodu yazın. Gelmediyse gereksiz klasörüne bakın.';
+      setTimeout(function () { $('gkod').focus(); }, 50);
+    }).catch(function (x) {
+      if (x.status === 429) gHata('Çok sık denendi. Bir dakika sonra tekrar deneyin.');
+      else if (x.status === 422 || x.status === 400) gHata('Bu e-postayla Annebek hesabı bulunamadı. Önce uygulamadan üye olun, sonra aynı e-postayla girin.');
+      else gHata('Kod gönderilemedi. Biraz sonra tekrar deneyin.');
+    }).then(function () { b.disabled = false; });
+  };
+  $('gform2').onsubmit = function (e) {
+    e.preventDefault();
+    var kod = $('gkod').value.replace(/\D/g, '');
+    if (kod.length < 6) return gHata('Kodu eksiksiz yazın.');
+    var b = this.querySelector('button'); b.disabled = true; gHata('');
+    auth('verify', { type: 'email', email: mail, token: kod }).then(function (j) {
+      var s = yaz(j); girisKapat();
+      var n = bekleyen; bekleyen = null;
+      return yukle().then(function () { if (n === 'al' && ev && !ev.i_joined && acik) biletAl(s); });
+    }).catch(function () { gHata('Kod yanlış ya da süresi doldu. Tekrar deneyin.'); }).then(function () { b.disabled = false; });
+  };
+
+  yukle();
+})();

@@ -19,3 +19,6 @@ Depo > Settings > Pages > "Deploy from a branch" > `main` / `(root)`.
 - `ozet.html`: "Takip özetini paylaş" bağlantısı (`#<özet>`). Özet adresin # kısmında taşınır, sunucuya gitmez; 7 gün sonra açılmaz. Elle düzenlenir.
 
 Metinler `src/legal.ts` içinden `npm run yasal-sayfalar` ile üretilir; elle düzenlemeyin.
+
+## Seminer sayfası (09.12.2026)
+`seminer.html?e=<etkinlik>` (seminer.js): ayrıntılar, uzman, kontenjan; ücretli seminerde bilet. Web satışı `app_flags.iyzico_seminer` açıkken web'e özel %10 indirim + vade farksız 3 taksit (minik-tabak `supabase/web-bilet.sql`, `functions/odeme` `seminer_baslat`), kapalıyken "Annebek uygulamasında bilet al". Giriş e-posta koduyla (yeni hesap açılmaz). Web bileti aynı hesaba yazılır; uygulama "Katıl" gösterir, tekrar ödeme istemez. Sayfa `kaynak/sayfalar.py` ile üretilir.

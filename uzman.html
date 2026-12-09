@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;font
       var when=dt.toLocaleString('tr-TR',Object.assign({weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz));
       var fmt=v.format==='goruntulu'?'Görüntülü':v.format==='sesli'?'Sesli':'Yazılı';
       var left=v.capacity>0?' · '+(Math.max(0,v.capacity-v.joined_count)?Math.max(0,v.capacity-v.joined_count)+' yer kaldı':'Kontenjan doldu'):'';
-      return '<div class="ev"><b>'+esc(v.title)+'</b><small>'+esc(when)+' · '+v.duration_min+' dk · '+fmt+(v.price_try>0?' · Ücretli':' · Ücretsiz')+left+'</small><a href="hesap/?q='+encodeURIComponent(v.id)+'">'+(v.price_try>0?'Ayrıntılar ve bilet':'Katıl')+'</a></div>';
+      return '<div class="ev"><b>'+esc(v.title)+'</b><small>'+esc(when)+' · '+v.duration_min+' dk · '+fmt+(v.price_try>0?' · Ücretli':' · Ücretsiz')+left+'</small><a href="seminer.html?e='+encodeURIComponent(v.id)+'">'+(v.price_try>0?'Ayrıntılar ve bilet':'Ayrıntılar ve katıl')+'</a></div>';
     }).join('')+'</div>':'<div class="empty">Şu an yaklaşan etkinlik yok. Yeni seminerler açıldığında burada görünür.</div>';
     main.innerHTML='<div class="pro"><div class="photo"><img src="'+esc(foto)+'" alt="'+esc(e.full_name)+'"></div><div>'
       +'<div class="kind">'+esc(alan)+'</div><h1>'+esc(e.full_name)+'</h1>'
