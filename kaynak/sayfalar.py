@@ -127,6 +127,7 @@ feature('anne-bul.html', 'Anne bul', 'Yakınınızdaki <em>annelerle</em> tanı�
 body = f'''<header class="hero"><div class="wrap"><div><div class="crumb"><a href="./">Ana sayfa</a> / Uzman seminerleri</div><span class="eyebrow">Canlı</span><h1>Uzmanlarla <em>canlı buluşmalar</em></h1><p class="lead">Uyku danışmanları, emzirme danışmanları, diyetisyenler, psikologlar ve daha fazlası. Yazılı, sesli ya da görüntülü seminerlere katılın, sorunuzu yayında sorun.</p>{STORES}</div>
 <div class="heroimg"><div class="photo"><img src="img/hero-anne.jpg" alt="Bebeğiyle gülümseyen anne"></div></div></div></header>
 <section class="blk band" id="etkinlikler"><div class="wrap"><div class="head"><span class="tag">Yaklaşan etkinlikler</span><h2>Seminer takvimi</h2><p>Yerinizi ayırın, yayın başlamadan bildirim alın.</p></div>
+<div class="webind"><b class="yuzde">%10</b><span><b>Web'e özel %10 indirim.</b> Kartla ödeme açıldığında annebek.app'ten alınan seminer biletleri uygulamadaki fiyattan %10 ucuz ve vade farksız 3 taksitli olacak. Çok yakında.</span></div>
 <div class="evs" id="ev-list"><div class="evempty" style="grid-column:1/-1">Etkinlikler yükleniyor…</div></div></div></section>
 <section class="blk"><div class="wrap"><div class="head"><span class="tag">Nasıl katılırım</span><h2>3 adımda seminere katılın</h2></div><div class="steps">
 <div class="step"><b class="n">1</b><h3>Etkinliği seçin</h3><p>Yukarıdaki listeden ya da uygulamada Uzmanlar &gt; Etkinlikler bölümünden.</p></div>

@@ -128,7 +128,7 @@
     } else {
       sag += '<div class="price">' + tl(anneFiyati(ev.price_try)) + '</div>' + koltuk
         + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Annebek uygulamasında bilet al</a>')
-        + erken + '<div class="info" style="margin-top:14px">Kartla ve taksitle web\'den ödeme çok yakında. Şimdilik biletinizi Annebek uygulamasından alabilirsiniz.</div>';
+        + erken + '<div class="info" style="margin-top:14px">Web\'e özel %10 indirim: kartla ödeme açıldığında bu sayfadan alınan biletler %10 ucuz ve vade farksız 3 taksitli olacak, çok yakında. Şimdilik biletinizi Annebek uygulamasından alabilirsiniz.</div>';
     }
     if (!biletli && ucretli) {
       sag += s ? '<p class="hesapsat">' + esc(s.email || 'Annebek hesabı') + ' ile giriş yapıldı · <button type="button" id="cikis">Çıkış</button></p>'
