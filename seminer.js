@@ -134,7 +134,7 @@
         + '<ul class="perks"><li>Kartınla öde, vade farksız 3 taksit</li><li>Kartını bir kez kaydet, sonraki seminerlere tek dokunuşla katıl</li><li>Seminer yapılmazsa ücret iadesi</li></ul>'
         + koltuk + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<button class="bbtn" id="al" type="button">Bilet al · ' + tl(w) + '</button>')
         + '<a class="bbtn sec" href="' + ac() + '">Uygulamada aç</a>' + erken
-        + '<p class="fine">Ödeme iyzico güvenli ödeme sayfasında yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. <a href="mesafeli-satis.html">Mesafeli satış</a> · <a href="iade-iptal.html">İade ve iptal</a></p>';
+        + '<p class="fine">Ödeme iyzico güvenli ödeme sayfasında yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. "Bilet al" düğmesine basarak <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a>\'nu ve <a href="mesafeli-satis.html">Mesafeli Satış Sözleşmesi</a>\'ni kabul etmiş olursunuz. <a href="iade-iptal.html">Teslimat ve İade Şartları</a></p><img src="img/odeme-logolari.svg" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy" style="display:block;max-width:100%;height:auto;margin:10px auto 0;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:border-box">';
     } else {
       // Web'e özel %10 (Berkay 10.12.2026): kartla ödeme açılmadan da web fiyatı biletin üstünde görünür, açılınca bu fiyattan satılır
       sag += '<div class="price">' + tl(webFiyati(ev.price_try)) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim · kartla ödeme çok yakında</span>' + koltuk
