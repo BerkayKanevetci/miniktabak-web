@@ -82,13 +82,17 @@
     var fmt = ev.format === 'goruntulu' ? 'Görüntülü' : ev.format === 'sesli' ? 'Sesli' : 'Yazılı';
     var tur = ev.seminar ? 'Annebek Semineri' : 'Canlı soru-cevap';
     var ucretli = ev.price_try > 0;
+    // Abonelere özel seminer (Berkay 10.12.2026): başlamadan 48 saat önceye kadar yalnız uzmanın aboneleri; boş yer kalırsa sonra herkese biletle
+    var aboneOzel = !!ev.subs_only;
+    var aboneAcilis = aboneOzel ? new Date(ev.subs_open_at || (new Date(ev.starts_at).getTime() - 48 * 3600e3)) : null;
+    var abonePencere = aboneOzel && aboneAcilis > new Date();
     var alan = uzman ? U.alan(uzman) : (ev.expert_title || '');
     document.title = ev.title + ' · Annebek';
     var md = document.querySelector('meta[name=description]');
     if (md) md.setAttribute('content', ev.title + ' · ' + (ev.expert_name || '') + ' · ' + gun + ' ' + hm);
 
     var sol = '<div><div class="crumb"><a href="uzman-seminerleri.html">Seminerler</a>' + (alan ? ' / ' + esc(alan) : '') + '</div>'
-      + '<div class="tagw"><span>' + tur + '</span><span>' + fmt + '</span>' + (ucretli ? '<span>Ücretli</span>' : '<span class="ucretsiz">Ücretsiz</span>') + '</div>'
+      + '<div class="tagw">' + (aboneOzel ? '<span class="abone">Abonelere özel</span>' : '') + '<span>' + tur + '</span><span>' + fmt + '</span>' + (ucretli ? '<span>Ücretli</span>' : '<span class="ucretsiz">Ücretsiz</span>') + '</div>'
       + '<h1>' + esc(ev.title) + '</h1>'
       + '<a class="who2" href="uzman.html?u=' + encodeURIComponent(ev.expert_id) + '"><img src="' + esc(U.foto(uzman && uzman.photo_path)) + '" alt=""><span><b>' + esc(ev.expert_name) + '</b><small>' + esc(alan) + (uzman ? ' · Diploması doğrulandı' : '') + '</small></span></a>'
       + '<div class="facts2"><div><small>Tarih</small><b>' + esc(gun) + '</b></div><div><small>Saat</small><b>' + esc(hm) + ' · ' + ev.duration_min + ' dk</b></div><div><small>Biçim</small><b>' + fmt + '</b></div></div>'
@@ -106,7 +110,7 @@
       var kalan = Math.max(0, ev.capacity - ev.joined_count), yuzde = Math.min(100, Math.round(ev.joined_count * 100 / ev.capacity));
       koltuk = '<div class="seat">' + (kalan ? kalan + ' yer kaldı · ' + ev.joined_count + ' kişi kayıtlı' : 'Kontenjan doldu') + '</div><div class="bar2"><i style="width:' + yuzde + '%"></i></div>';
     } else if (ev.joined_count > 0) koltuk = '<div class="seat">' + ev.joined_count + ' kişi kayıtlı</div><div class="bar2"><i style="width:100%"></i></div>';
-    var erken = ev.public_open_at && new Date(ev.public_open_at) > new Date()
+    var erken = !aboneOzel && ev.public_open_at && new Date(ev.public_open_at) > new Date()
       ? '<p class="fine">Premium üyeler hemen, herkes ' + new Date(ev.public_open_at).toLocaleString('tr-TR', Object.assign({ day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }, tz)) + ' itibarıyla kayıt olabilir.</p>' : '';
 
     if (biletli) {
@@ -114,6 +118,12 @@
         + '<a class="bbtn" href="' + ac() + '">Uygulamada seminere katıl</a>'
         + '<button class="bbtn sec" id="takvim" type="button">Takvimime ekle</button>'
         + '<p class="fine">Yayından önce hatırlatma bildirimi gelir. Uygulamaya ' + (s && s.email ? '<b>' + esc(s.email) + '</b> ile' : 'bileti aldığınız hesapla') + ' girin; tekrar ödeme istenmez.</p>';
+    } else if (abonePencere) {
+      var acilisYazi = aboneAcilis.toLocaleString('tr-TR', Object.assign({ day: 'numeric', month: 'long', weekday: 'long', hour: '2-digit', minute: '2-digit' }, tz));
+      sag += '<div class="price">Abonelere özel</div>' + koltuk
+        + '<div class="info">Bu seminer ' + esc(ev.expert_name) + ' abonelerine özel; aboneler bilet almadan katılır. Abonelik Annebek uygulamasından alınır.'
+        + (ucretli ? ' Boş yer kalırsa <b>' + esc(acilisYazi) + '</b> itibarıyla herkese biletle açılır.' : '') + '</div>'
+        + '<a class="bbtn" href="' + ac() + '">Uygulamada abone ol</a>';
     } else if (!ucretli) {
       sag += '<div class="price">Ücretsiz</div>' + koltuk
         + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Uygulamada katıl</a>')
@@ -131,11 +141,11 @@
         + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Annebek uygulamasında bilet al</a>')
         + erken + '<div class="info" style="margin-top:14px">Kartla ödeme açıldığında bilet bu sayfadan %10 indirimli fiyatla ve vade farksız 3 taksitle alınır. Şimdilik bilet Annebek uygulamasında, uygulama fiyatıyla alınır.</div>';
     }
-    if (!biletli && ucretli) {
+    if (!biletli && ucretli && !abonePencere) {
       sag += s ? '<p class="hesapsat">' + esc(s.email || 'Annebek hesabı') + ' ile giriş yapıldı · <button type="button" id="cikis">Çıkış</button></p>'
         : '<p class="hesapsat">Bilet aldınız mı? <button type="button" id="kontrol">Giriş yapıp biletinizi görün</button></p>';
     }
-    $('band').hidden = !(ucretli && acik && !biletli);
+    $('band').hidden = !(ucretli && acik && !biletli && !abonePencere);
     box.innerHTML = sol + '<aside class="buy" id="buy">' + sag + '</aside>';
 
     if ($('al')) $('al').onclick = function () { s ? biletAl(s) : girisAc('al'); };
