@@ -47,8 +47,10 @@
   var tz={timeZone:'Europe/Istanbul'};
   function rpc(n){return fetch(A.url+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:A.key,Authorization:'Bearer '+A.key,'Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
   // Annebek tanışma yayını (meetup_next): ücretsiz, görüntülü, sunan Annebek; uzman etkinlikleriyle tarihe göre sıralanır
-  Promise.all([rpc('expert_events_list'),rpc('meetup_next').catch(function(){return []})])
+  Promise.all([rpc('expert_events_list'),rpc('meetup_next').catch(function(){return []}),rpc('web_experts').catch(function(){return []})])
   .then(function(res){
+    // Seminer kartının sağ üstünde uzmanın fotoğrafı (Berkay 10.12.2026); tanışma yayınında Annebek logosu
+    var foto={};(res[2]||[]).forEach(function(x){if(x.photo_path)foto[x.id]=A.url+'/storage/v1/object/public/ilan-fotolari/'+String(x.photo_path).split('/').map(encodeURIComponent).join('/')});
     var list=(res[0]||[]).concat((res[1]||[]).map(function(m){return{id:m.id,meetup:true,title:m.title,description:m.description,starts_at:m.starts_at,duration_min:m.duration_min,capacity:m.capacity,joined_count:m.joined_count,format:'goruntulu',price_try:0,expert_name:'Annebek'}}));
     list=list.filter(function(v){return new Date(v.starts_at).getTime()+v.duration_min*60000>Date.now()});
     list.sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)});
@@ -62,14 +64,14 @@
       var kind=v.meetup?'Annebek tanışma yayını':v.seminar?'Annebek Semineri':'Canlı soru-cevap';
       var fmt=v.format==='goruntulu'?'Görüntülü':v.format==='sesli'?'Sesli':'Yazılı';
       var free=!(v.price_try>0);
-      var price=free?'<span class="ucretsiz">Ücretsiz</span>':'<span>Ücretli</span>';
+      var price=free?'<span class="ucretsiz">Ücretsiz</span>':'<span>Ücretli</span><span class="web10">Web\'e özel %10 indirim</span>';
       var seats='';
       if(v.capacity>0){var left=Math.max(0,v.capacity-v.joined_count);var pct=Math.min(100,Math.round(v.joined_count*100/v.capacity));
         seats='<div class="seats">'+(left?left+' yer kaldı · '+v.joined_count+' kişi kayıtlı':'Kontenjan doldu')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'}
       else if(v.joined_count>0)seats='<div class="seats">'+v.joined_count+' kişi kayıtlı</div>';
       var open=v.public_open_at&&new Date(v.public_open_at)>new Date()?'<div class="seats">Kayıt '+new Date(v.public_open_at).toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' tarihinde açılır</div>':'';
       var cta=CTA?'<div class="evcta"><a href="'+(v.meetup?'hesap/':'seminer.html?e='+encodeURIComponent(v.id))+'">'+(v.meetup?'Katıl':free?'Ayrıntılar ve katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
-      return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div></div>'
+      return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div>'+(v.meetup?'<img class="evfoto" src="img/ikon.png" alt="Annebek">':foto[v.expert_id]?'<a href="uzman.html?u='+encodeURIComponent(v.expert_id)+'" class="evfotoa"><img class="evfoto" src="'+esc(foto[v.expert_id])+'" alt="'+esc(v.expert_name)+'" loading="lazy"></a>':'')+'</div>'
         +'<div class="badges"><span>'+kind+'</span><span>'+fmt+'</span>'+price+'</div>'
         +'<h3>'+(v.meetup?esc(v.title):'<a class="evt" href="seminer.html?e='+encodeURIComponent(v.id)+'">'+esc(v.title)+'</a>')+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.meetup?' · Annebek ekibiyle tanışın, soru ve önerilerinizi canlı anlatın':v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
         +(v.description?'<p class="desc">'+esc(v.description)+'</p>':'')+seats+open+cta+'</article>';

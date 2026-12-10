@@ -126,9 +126,10 @@
         + '<a class="bbtn sec" href="' + ac() + '">Uygulamada aç</a>' + erken
         + '<p class="fine">Ödeme iyzico güvenli ödeme sayfasında yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. <a href="mesafeli-satis.html">Mesafeli satış</a> · <a href="iade-iptal.html">İade ve iptal</a></p>';
     } else {
-      sag += '<div class="price">' + tl(anneFiyati(ev.price_try)) + '</div>' + koltuk
+      // Web'e özel %10 (Berkay 10.12.2026): kartla ödeme açılmadan da web fiyatı biletin üstünde görünür, açılınca bu fiyattan satılır
+      sag += '<div class="price">' + tl(webFiyati(ev.price_try)) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim · kartla ödeme çok yakında</span>' + koltuk
         + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Annebek uygulamasında bilet al</a>')
-        + erken + '<div class="info" style="margin-top:14px">Web\'e özel %10 indirim: kartla ödeme açıldığında bu sayfadan alınan biletler %10 ucuz ve vade farksız 3 taksitli olacak, çok yakında. Şimdilik biletinizi Annebek uygulamasından alabilirsiniz.</div>';
+        + erken + '<div class="info" style="margin-top:14px">Kartla ödeme açıldığında bilet bu sayfadan %10 indirimli fiyatla ve vade farksız 3 taksitle alınır. Şimdilik bilet Annebek uygulamasında, uygulama fiyatıyla alınır.</div>';
     }
     if (!biletli && ucretli) {
       sag += s ? '<p class="hesapsat">' + esc(s.email || 'Annebek hesabı') + ' ile giriş yapıldı · <button type="button" id="cikis">Çıkış</button></p>'
