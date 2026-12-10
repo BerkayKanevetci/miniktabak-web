@@ -39,7 +39,8 @@ def page(file, title, desc, on, body, image='img/paylasim.jpg', scripts=''):
 {body}
 <footer><div class="wrap">
 <span>© 2026 Annebek. Tüm hakları saklıdır.<br><a href="https://www.instagram.com/annebek.app/">Instagram @annebek.app</a> · <a href="mailto:miniktabak.app@gmail.com">miniktabak.app@gmail.com</a> · <a href="tel:+905323899859">0532 389 98 59</a></span>
-<span>{' · '.join(f'<a href="{h}">{t}</a>' for h, t, _ in FEATS)} · <a href="uzman-ol.html">Uzman ol</a><br><a href="hakkinda.html">Hakkında</a> · <a href="iletisim.html">İletişim ve künye</a> · <a href="gizlilik.html">Gizlilik</a> · <a href="aydinlatma.html">Aydınlatma metni</a> · <a href="kosullar.html">Kullanım koşulları</a></span>
+<span>{' · '.join(f'<a href="{h}">{t}</a>' for h, t, _ in FEATS)} · <a href="uzman-ol.html">Uzman ol</a><br><a href="hakkinda.html">Hakkımızda</a> · <a href="iletisim.html">İletişim ve künye</a> · <a href="iade-iptal.html">Teslimat ve iade şartları</a> · <a href="mesafeli-satis.html">Mesafeli satış sözleşmesi</a> · <a href="on-bilgilendirme.html">Ön bilgilendirme formu</a> · <a href="gizlilik.html">Gizlilik sözleşmesi</a> · <a href="aydinlatma.html">Aydınlatma metni</a> · <a href="kosullar.html">Kullanım koşulları</a></span>
+<div class="odeme"><img class="odeme-logo" src="img/odeme-logolari.svg" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy" loading="lazy"><small>Aynur Sönmez (Annebek, şahıs işletmesi) · Şahinbey VD 7780311019 · Atatürk Mah. 01069 Nolu Sk. No: 5 İç Kapı No: 6, Şehitkamil / Gaziantep · <a href="tel:+905323899859">0532 389 98 59</a> · <a href="mailto:miniktabak.app@gmail.com">miniktabak.app@gmail.com</a></small></div>
 </div></footer>
 <script>(function(){{var t=document.getElementById('top'),b=document.getElementById('burger');b.onclick=function(){{var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o)}}}})();</script>
 {scripts}

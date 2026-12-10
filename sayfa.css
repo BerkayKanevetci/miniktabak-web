@@ -112,6 +112,7 @@ section.blk{padding:72px 0}
 @media (max-width:560px){.facts{gap:16px}.facts div b{font-size:22px}}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color:var(--sub)}
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}footer a{color:var(--sub)}
+footer .odeme{flex-basis:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:12.5px}footer .odeme-logo{max-width:100%;height:auto;background:#fff;border-radius:10px;padding:8px 12px;box-sizing:border-box}
 .crumb{font-size:14px;color:var(--sub);margin-bottom:10px}.crumb a{color:var(--sub)}
 .ph1{width:250px;border-radius:30px;border:6px solid #1C1626;box-shadow:0 20px 50px rgba(30,10,50,.3);margin:0 auto}
 .rows{display:grid;gap:56px}.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.row.rev .txt{order:2}
