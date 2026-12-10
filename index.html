@@ -46,6 +46,27 @@ a{color:var(--pri)}img{max-width:100%;display:block}
 .facts{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
 .facts div b{display:block;font-size:26px;color:var(--pri)}.facts div{font-size:13.5px;color:var(--sub)}
 .heroimg{position:relative}
+.hero .points{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:510px}
+.hero .points li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.35}
+.hero .points li svg{flex:none;width:20px;height:20px;margin-top:1px}
+.hero .points li b{display:block}.hero .points li span{color:var(--sub);font-size:13.5px}
+.hero .alt{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.hero .alt a{color:var(--pri);font-weight:700;text-decoration:none}.hero .alt a:hover{text-decoration:underline}
+.hnext{display:none;align-items:center;gap:14px;margin-top:22px;background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 8px 24px rgba(90,40,110,.12);max-width:470px;text-decoration:none;color:inherit}
+.hnext .d{flex:none;width:52px;text-align:center;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:12px;padding:6px 0;line-height:1.1}
+.hnext .d b{display:block;font-size:20px}.hnext .d small{font-size:11px;text-transform:uppercase}
+.hnext .t{flex:1;min-width:0}.hnext .t small{display:block;color:var(--pri);font-weight:700;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+.hnext .t b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hnext .t span{display:block;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hnext img{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover}
+.hnext .go{flex:none;color:var(--pri);font-weight:700;font-size:14px}
+.facts.cards{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:10px}.facts.cards div{background:var(--card);border-radius:14px;padding:9px 14px;white-space:nowrap}.facts.cards div b{font-size:23px}
+@media (max-width:520px){.facts.cards{grid-template-columns:1fr 1fr}}
+.heroimg .chip{position:absolute;display:flex;gap:8px;align-items:center;background:#fff;color:#1C1626;border-radius:14px;padding:9px 13px;font-size:13.5px;font-weight:700;box-shadow:0 12px 30px rgba(30,10,50,.22)}
+.heroimg .chip svg{width:20px;height:20px;flex:none}.heroimg .chip small{display:block;font-weight:500;color:#6B6178;font-size:12px}
+.heroimg .c1{top:22px;right:-14px}.heroimg .c2{bottom:70px;right:-14px}
+.hero .wrap>div{min-width:0}
+@media (max-width:880px){.hero .points{grid-template-columns:1fr}.hnext .go{display:none}.heroimg .chip{right:8px}.heroimg .c2{bottom:auto;top:84px}}
+
 .heroimg .photo{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(90,40,110,.25);aspect-ratio:4/5}
 .heroimg .photo img{width:100%;height:100%;object-fit:cover}
 .heroimg .phone{position:absolute;left:-60px;bottom:-30px;width:42%;border-radius:26px;overflow:hidden;border:6px solid #1C1626;box-shadow:0 20px 50px rgba(30,10,50,.35);background:#fff}
@@ -150,15 +171,20 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 <span class="eyebrow">Hamilelikten bebeğinizin ilk yıllarına</span>
 <h1>Annelikte <em>her an</em> yanınızda.</h1>
 <p class="lead">Emzirme, uyku ve bez kaydı, büyüme takibi, yaşına uygun tarifler, hafta hafta hamilelik ve yakınınızdaki anneler. Hepsi tek uygulamada.</p>
+<ul class="points"><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7A2C86"/><path d="M5.8 10.3l2.7 2.7 5.7-5.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Bebek takibi</b><span>Emzirme, uyku, bez ve büyüme</span></div></li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7A2C86"/><path d="M5.8 10.3l2.7 2.7 5.7-5.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Hafta hafta hamilelik</b><span>Boy, kilo, doğum hazırlığı</span></div></li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7A2C86"/><path d="M5.8 10.3l2.7 2.7 5.7-5.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Uzman seminerleri</b><span>Canlı yayın ve soru-cevap</span></div></li><li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7A2C86"/><path d="M5.8 10.3l2.7 2.7 5.7-5.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Anne topluluğu</b><span>Yakınınızdaki annelerle tanışın</span></div></li></ul>
 <div class="stores">
 <a class="store" href="https://apps.apple.com/tr/app/annebek-bebek-ve-anne/id6837655660"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>App Store'dan</small><b>İndirin</b></span></a>
 <a class="store" href="https://play.google.com/store/apps/details?id=com.miniktabak.app&amp;referrer=utm_source%3Dannebek-site"><svg viewBox="0 0 24 24"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1zm11 11 2.6 2.6-11.4 6.5 8.8-9.1zm3.9-3.7 2.9 1.7c.8.5.8 1.6 0 2.1l-2.9 1.7-2.8-2.8 2.8-2.7zM5.8 1.7l11.4 6.5-2.6 2.6-8.8-9.1z"/></svg><span><small>Google Play'den</small><b>İndirin</b></span></a>
 </div>
-<div class="facts"><div><b>46</b>ücretsiz özellik</div><div><b>1.000+</b>yaşa uygun tarif</div><div><b>40</b>hafta hamilelik rehberi</div></div>
+<div class="alt"><a href="#etkinlikler">Seminerleri gör →</a><a href="hesap/">Bilgisayardan giriş yap →</a></div>
+<a class="hnext" id="hnext" href="#etkinlikler"></a>
+<div class="facts cards"><div><b>46</b>ücretsiz özellik</div><div><b>1.000+</b>yaşa uygun tarif</div><div><b>40</b>hafta hamilelik</div><div id="uzsay" style="display:none"><b></b>uzman</div></div>
 </div>
 <div class="heroimg">
 <div class="photo"><img src="img/hero-anne.jpg" alt="Bebeğini kucağında tutan gülümseyen anne"></div>
 <div class="phone"><img src="img/ekran-02.jpg" alt="Annebek Bugün ekranı"></div>
+<div class="chip c1"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#7A2C86"/><path d="M5.8 10.3l2.7 2.7 5.7-5.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Diploması doğrulanmış uzmanlar<small>Seminer ve canlı soru-cevap</small></span></div>
+<div class="chip c2"><b style="font-size:22px;color:#D63C78">%10</b><span>Web'e özel indirim<small>Seminer biletlerinde</small></span></div>
 </div>
 </div></header>
 <section class="blk band" id="etkinlikler"><div class="wrap">
@@ -293,6 +319,11 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
     var list=(res[0]||[]).concat((res[1]||[]).map(function(m){return{id:m.id,meetup:true,title:m.title,description:m.description,starts_at:m.starts_at,duration_min:m.duration_min,capacity:m.capacity,joined_count:m.joined_count,format:'goruntulu',price_try:0,expert_name:'Annebek'}}));
     list=list.filter(function(v){return new Date(v.starts_at).getTime()+v.duration_min*60000>Date.now()});
     list.sort(function(a,b){return new Date(a.starts_at)-new Date(b.starts_at)});
+    var uz=(res[2]||[]).length;if(uz){var u=document.getElementById('uzsay');u.querySelector('b').textContent=uz;u.style.display=''}
+    if(list.length){var n=list[0],nd=new Date(n.starts_at),h=document.getElementById('hnext'),fp=n.meetup?'img/ikon.png':foto[n.expert_id];
+      h.href=n.meetup?'hesap/':'seminer.html?e='+encodeURIComponent(n.id);
+      h.innerHTML='<div class="d"><b>'+esc(nd.toLocaleDateString('tr-TR',Object.assign({day:'numeric'},tz)))+'</b><small>'+esc(nd.toLocaleDateString('tr-TR',Object.assign({month:'short'},tz)))+'</small></div><div class="t"><small>Sıradaki seminer</small><b>'+esc(n.title)+'</b><span>'+esc(n.expert_name)+' · '+esc(nd.toLocaleTimeString('tr-TR',Object.assign({hour:'2-digit',minute:'2-digit'},tz)))+(n.price_try>0?' · Web\'e özel %10':' · Ücretsiz')+'</span></div>'+(fp?'<img src="'+esc(fp)+'" alt="">':'')+'<span class="go">Ayrıntılar →</span>';
+      h.style.display='flex'}
     if(!list.length)return empty('Şu an yaklaşan etkinlik yok. Yeni etkinlikler açıldığında burada görünür.');
     box.innerHTML=list.slice(0,9).map(function(v){
       var d=new Date(v.starts_at);
