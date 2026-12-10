@@ -115,6 +115,7 @@ section.blk{padding:72px 0}
 .ev .time{font-size:14px;color:var(--sub)}.ev .time b{color:var(--ink);font-size:15px;display:block}
 .ev .badges{display:flex;gap:6px;flex-wrap:wrap}.ev .badges span{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--lav);color:var(--pri2)}
 .ev .badges span.ucretsiz{background:var(--mint);color:#2F8F6F}
+.ev .badges span.abone{background:#7C3AED;color:#fff}
 .ev.ev-annebek{border:1.5px solid var(--pri)}
 .ev h3{margin:2px 0 0;font-size:18px;line-height:1.3}.ev h3 a.evt{color:inherit;text-decoration:none}.ev h3 a.evt:hover{color:var(--pri)}.ev .who{font-size:14px;color:var(--sub)}.ev .who b{color:var(--ink)}
 .ev p.desc{margin:0;color:var(--sub);font-size:14.5px;white-space:pre-line}
@@ -335,12 +336,15 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
       var fmt=v.format==='goruntulu'?'Görüntülü':v.format==='sesli'?'Sesli':'Yazılı';
       var free=!(v.price_try>0);
       var price=free?'<span class="ucretsiz">Ücretsiz</span>':'<span>Ücretli</span><span class="web10">Web\'e özel %10 indirim</span>';
+      // Abonelere özel seminer (10.12.2026): 48 saat kalana kadar yalnız aboneler, sonra boş yerler herkese biletle
+      var subsAt=v.subs_only?new Date(v.subs_open_at||(new Date(v.starts_at).getTime()-48*3600e3)):null,subsWin=!!subsAt&&subsAt>new Date();
+      if(v.subs_only)price='<span class="abone">Abonelere özel</span>'+(subsWin?'':price);
       var seats='';
       if(v.capacity>0){var left=Math.max(0,v.capacity-v.joined_count);var pct=Math.min(100,Math.round(v.joined_count*100/v.capacity));
         seats='<div class="seats">'+(left?left+' yer kaldı · '+v.joined_count+' kişi kayıtlı':'Kontenjan doldu')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'}
       else if(v.joined_count>0)seats='<div class="seats">'+v.joined_count+' kişi kayıtlı</div>';
-      var open=v.public_open_at&&new Date(v.public_open_at)>new Date()?'<div class="seats">Kayıt '+new Date(v.public_open_at).toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' tarihinde açılır</div>':'';
-      var cta=CTA?'<div class="evcta"><a href="'+(v.meetup?'hesap/':'seminer.html?e='+encodeURIComponent(v.id))+'">'+(v.meetup?'Katıl':free?'Ayrıntılar ve katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
+      var open=subsWin?(free?'':'<div class="seats">Boş yer kalırsa '+subsAt.toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' itibarıyla herkese biletle açılır</div>'):!v.subs_only&&v.public_open_at&&new Date(v.public_open_at)>new Date()?'<div class="seats">Kayıt '+new Date(v.public_open_at).toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' tarihinde açılır</div>':'';
+      var cta=CTA?'<div class="evcta"><a href="'+(v.meetup?'hesap/':'seminer.html?e='+encodeURIComponent(v.id))+'">'+(v.meetup?'Katıl':subsWin?'Ayrıntılar':free?'Ayrıntılar ve katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
       return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div>'+(v.meetup?'<img class="evfoto" src="img/ikon.png" alt="Annebek">':foto[v.expert_id]?'<a href="uzman.html?u='+encodeURIComponent(v.expert_id)+'" class="evfotoa"><img class="evfoto" src="'+esc(foto[v.expert_id])+'" alt="'+esc(v.expert_name)+'" loading="lazy"></a>':'')+'</div>'
         +'<div class="badges"><span>'+kind+'</span><span>'+fmt+'</span>'+price+'</div>'
         +'<h3>'+(v.meetup?esc(v.title):'<a class="evt" href="seminer.html?e='+encodeURIComponent(v.id)+'">'+esc(v.title)+'</a>')+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.meetup?' · Annebek ekibiyle tanışın, soru ve önerilerinizi canlı anlatın':v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
