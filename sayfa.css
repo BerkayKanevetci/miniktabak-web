@@ -173,3 +173,4 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 .gerr{color:#B42318!important;font-weight:600;margin-top:10px!important}
 .hesapsat{font-size:13px;color:var(--sub);margin-top:14px}.hesapsat button{border:0;background:transparent;color:var(--pri);font:inherit;font-weight:700;cursor:pointer;padding:0}
 .girisbg[hidden]{display:none}
+.webind{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,#FCE4EF,#EFE4FB);border:1.5px solid #D63C78;border-radius:16px;padding:12px 16px;margin:0 0 18px;color:#2A1B3D;font-size:15px;line-height:1.45}.webind b.yuzde{flex:none;background:#D63C78;color:#fff;border-radius:12px;padding:8px 10px;font-size:20px;font-weight:800}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .webind{background:#2E1E36;color:#F3E8F5}}
