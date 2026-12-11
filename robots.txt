@@ -3,5 +3,6 @@ Allow: /
 Disallow: /hesap/
 Disallow: /ozet.html
 Disallow: /ac.html
+Disallow: /video/
 
 Sitemap: https://annebek.app/sitemap.xml
