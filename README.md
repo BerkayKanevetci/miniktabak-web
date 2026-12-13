@@ -22,3 +22,6 @@ Metinler `src/legal.ts` içinden `npm run yasal-sayfalar` ile üretilir; elle d�
 
 ## Seminer sayfası (09.12.2026)
 `seminer.html?e=<etkinlik>` (seminer.js): ayrıntılar, uzman, kontenjan; ücretli seminerde bilet. Web satışı `app_flags.iyzico_seminer` açıkken web'e özel %10 indirim + vade farksız 3 taksit (minik-tabak `supabase/web-bilet.sql`, `functions/odeme` `seminer_baslat`), kapalıyken "Annebek uygulamasında bilet al". Giriş e-posta koduyla (yeni hesap açılmaz). Web bileti aynı hesaba yazılır; uygulama "Katıl" gösterir, tekrar ödeme istemez. Sayfa `kaynak/sayfalar.py` ile üretilir.
+
+## C5 Lüks tasarım (13.12.2026)
+Tüm sayfalar `</head>` öncesinde `c5.css` (ve iki yazı tipi ön yüklemesi) yükler; yeni görünüm buradadır: başlık Fraunces, gövde Plus Jakarta Sans (`font/`, sitenin kendi içinden), tek vurgu #8E3A63, fildişi #FBF8F6, tek gölge. Sayfaların kendi stilleri yerinde durur, `c5.css` en son yüklenip üzerine yazar. Yeni sayfa eklenirse bu satırlar da eklenmeli; `kaynak/sayfalar.py` kendisi ekler. `404.html` mutlak yol (`/c5.css`) kullanır.

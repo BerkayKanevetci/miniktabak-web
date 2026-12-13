@@ -1,0 +1,171 @@
+/* C5 Lüks tasarım (13.12.2026): tüm sayfalarda en son yüklenir, yalnız görünümü değiştirir.
+   Uygulamadaki C5 ile aynı değerler: başlık Fraunces, gövde Plus Jakarta Sans, tek vurgu #8E3A63,
+   fildişi #FBF8F6 zemin, tek gölge, tek renk simge. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(font/fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(font/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(font/jakarta-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(font/jakarta-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root,:root[data-theme="light"]{--bg:#FBF8F6;--card:#FFFFFF;--ink:#241B2E;--sub:#8C8290;--pri:#8E3A63;--prib:#8E3A63;--pri2:#8E3A63;--soft:#F6EEF1;--lav:#F6EEF1;--mint:#F6EEF1;--sky:#F6EEF1;--line:#F1ECEC;
+ --sh:0 1px 2px rgba(36,27,46,.04),0 10px 30px rgba(36,27,46,.05);--hf:'Fraunces',Georgia,'Times New Roman',serif;--bf:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15111A;--card:#1F1923;--ink:#F3EEF1;--sub:#A99EA6;--pri:#D79AB9;--prib:#A24D78;--pri2:#D79AB9;--soft:#2C2129;--lav:#2C2129;--mint:#2C2129;--sky:#2C2129;--line:#2D252F;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25)}}
+
+/* yazı */
+body{font-family:var(--bf)!important;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+h1,h2,.head h2,.split h2,.cta h2,.row h3,.contact h2,.sem h1,.giris h2,.bigdeal .t h2,.money b,.price,.facts div b,.ev .day b,.kod b{font-family:var(--hf);font-weight:500;letter-spacing:-.015em}
+h3{font-weight:600;letter-spacing:-.01em}
+.hero h1{font-weight:500;letter-spacing:-.025em}
+.hero h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--pri);font-style:italic}
+.tag,.eyebrow,.kind,.kick,.hnext .t small{letter-spacing:.14em;font-weight:600;font-size:11.5px;text-transform:uppercase}
+.eyebrow{background:var(--soft);color:var(--pri)}
+.brand,.logo,header b{font-family:var(--bf);font-weight:700}
+a{color:var(--pri)}
+
+/* zeminler: renk geçişi yok, düz fildişi */
+.hero,.band,.bigdeal{background:var(--bg)!important}
+.hero{border-bottom:1px solid var(--line)}
+.top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* tek gölge: kartlar beyaz, çerçevesiz, aynı yumuşak gölge */
+.feat,.grp,.ev,.ex,.step,.money div,.more a,.contact,.support details,.faq details,.facts2 div,.buy,.card,section:not(.blk):not(.hero),.evempty,.facts.cards div,.hnext,.giris,.store.soon{box-shadow:var(--sh)!important;border-color:transparent!important}
+.evempty{border-style:solid}
+.heroimg .photo,.split .pic,.row .pic,.photo,.heroimg .phone,.screens img,.ph1,.heroimg .chip,.bigdeal .num,.ev .evfoto,.top.open nav{box-shadow:var(--sh)!important}
+.heroimg .phone,.screens img,.ph1{border-color:#241B2E}
+.feat,.ev,.ex,.step,.money div,.contact,.buy,.card{border-radius:20px}
+.ex:hover{transform:none}
+
+/* düğmeler: tek vurgu, sade hap */
+.top nav a.login,.mlogin,.ev .evcta a,.contact .ways a,.btn,.bbtn,.pri,.evcta a,a.btn.pri{background:var(--prib)!important;color:#fff!important;font-weight:600;border:0}
+.btn.alt,.bbtn.sec,.contact .ways a.alt,.sec{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.exmore button,.giris .lnk{border-width:1px;font-weight:600}
+.store{background:#241B2E;border-radius:12px}
+.store.soon{background:var(--card);color:var(--ink);border:0}
+
+/* rozetler ve işaretler: tek renk */
+.ev .badges span,.tagw span,.badges span,.badges span.k,.ex .ok,.ptag,.pros span{background:var(--soft)!important;color:var(--pri)!important;font-weight:600;border:0}
+.ev .badges span.abone,.tagw span.abone,.ev .badges span.web10{background:var(--prib)!important;color:#fff!important}
+.ev .day,.step b.n{background:var(--soft);color:var(--pri)}
+.ev.ev-annebek{border:1px solid var(--pri)!important}
+.grp h3 i{background:var(--prib)!important}
+.grp li{border-top-style:solid}
+.checks li:before,.perks li:before{background:var(--soft);border:0}
+.checks li:after{border-color:var(--pri)}
+.perks li:before{width:7px;height:7px;top:9px;left:4px;background:var(--prib)}
+.hero .points li svg circle{fill:var(--pri)}
+.ev .bar i,.bar2 i,.bars div:last-child{background:var(--prib)!important}
+.bar2{background:var(--line)}
+.strip i{background:var(--soft)}
+.info,.note2,.warn2,.ok2,.kod{background:var(--soft)!important}
+.ok2 b{color:var(--pri)}
+.kod b{background:var(--card)!important;color:var(--pri)!important}
+.hnext .d{background:var(--prib)}
+.heroimg .chip{background:var(--card);color:var(--ink)}
+.heroimg .chip small{color:var(--sub)}
+
+/* kapanış kartı: düz koyu mürdüm */
+.cta{background:var(--prib)!important}
+.cta h2{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta{background:#3A2231!important}}
+
+/* web'e özel %10: aynı içerik, sade */
+.bigdeal{color:var(--ink)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bigdeal .num{background:var(--prib);color:#fff;transform:none;border-radius:24px}
+.bigdeal .num b{font-weight:500;letter-spacing:-.03em}
+.bigdeal .num small{font-weight:700;letter-spacing:.24em}
+.bigdeal .t small{color:var(--pri);opacity:1;font-weight:600}
+.bigdeal .t h2{color:var(--ink)!important}
+.bigdeal .t p{color:var(--sub);opacity:1}
+.bigdeal .go{background:transparent!important;color:var(--pri);border:1px solid var(--pri);border-radius:99px;font-weight:600}
+.webind{background:var(--soft)!important;border:0!important;color:var(--ink)!important}
+.webind b.yuzde,.webpill b{background:var(--prib)!important}
+.webpill{border:1px solid var(--pri)!important;color:var(--ink)!important;background:var(--card)!important}
+.band10{background:var(--prib)!important}
+
+/* alt bilgi */
+footer,.yf{color:var(--sub)}
+.heroimg .chip b{color:var(--pri)!important}
+body{background:var(--bg)!important;color:var(--ink)!important}
+.eyebrow{text-transform:none!important;letter-spacing:.02em!important;font-size:12.5px!important}
+.cta h2,.head h2,.split h2{line-height:1.15}
+
+/* C5 Lüks v3: uygulamanın C5 ekranlarıyla aynı aile (beyaz kart, yumuşak gölge, hap düğme, tek tonlu simge yuvarlağı, sıcak fotoğraf) */
+.wrap{max-width:1160px}
+.top .wrap{height:70px}
+.top nav a{font-weight:500}
+section.blk{padding:88px 0}
+.head h2,.split h2,.cta h2,.contact h2{font-size:44px;line-height:1.1}
+.head h2{margin-top:10px}
+.hero h1{font-size:64px;line-height:1.04}
+.tag{font-size:11.5px;letter-spacing:.14em}
+.feat,.grp,.ev,.ex,.step,.money div,.more a,.contact,.facts2 div,.buy,.evempty,.support details,.faq details{border-radius:24px!important}
+/* indirim şeridi: uygulamadaki pembe seminer kartı gibi */
+.bigdeal{background:var(--soft)!important;border:0!important}
+.bigdeal .wrap{padding-top:22px;padding-bottom:22px}
+.bigdeal .num{border-radius:20px;padding:6px 22px 10px;box-shadow:var(--sh)!important}
+.bigdeal .num b{font-family:var(--hf);font-weight:500;font-size:64px}
+.bigdeal .t h2{font-size:30px}
+.bigdeal .go{background:var(--prib)!important;color:#fff!important;border:0!important;padding:11px 22px!important;font-size:14.5px}
+/* giriş */
+.heroimg .photo{border-radius:28px!important}
+.heroimg .chip{border-radius:16px}
+.hnext{border-radius:20px!important}
+.hnext .d{border-radius:14px}
+.facts.cards div{border-radius:16px!important}
+.facts.cards div b{font-family:var(--hf);font-weight:500}
+/* özellik kartları: uygulamadaki fotoğraflı kart gibi, yazı fotoğrafın üstünde */
+.feat{position:relative;min-height:340px;background:#241B2E!important}
+.feat img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.feat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,27,46,0) 35%,rgba(36,27,46,.78) 100%);pointer-events:none}
+.feat div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px 22px 24px!important}
+.feat h3{font-family:var(--hf);font-weight:500;font-size:24px;color:#fff;margin-bottom:4px}
+.feat h3 a{color:#fff!important;text-decoration:none}
+.feat p{color:rgba(255,255,255,.86)!important;font-size:14.5px;line-height:1.5}
+/* ücretsiz listeler: uygulamadaki satır listesi gibi */
+.grp{padding:20px 20px 10px!important}
+.grp h3{font-size:16px;font-weight:600;gap:12px;margin-bottom:6px}
+.grp h3 i{width:34px!important;height:34px!important;border-radius:17px!important;background:var(--soft)!important;position:relative;flex:none}
+.grp h3 i:after{content:"";position:absolute;left:12px;top:12px;width:10px;height:10px;border-radius:5px;border:1.6px solid var(--pri)}
+.grp li{border-top:1px solid var(--line)!important;padding:9px 18px 9px 0;position:relative;font-size:14.5px}
+.grp li:after{content:"›";position:absolute;right:2px;top:6px;color:var(--sub);font-size:17px}
+.grp li:first-child{border-top:0!important}
+/* etkinlik kartları */
+.ev{padding:22px!important}
+.ev .day{border-radius:14px;background:var(--soft)!important}
+.ev .day b{font-family:var(--hf);font-weight:500}
+.ev h3{font-family:var(--hf);font-weight:500;font-size:20px}
+.ev .evcta a{border-radius:99px!important;padding:11px!important}
+.ev .badges span{border-radius:99px!important;padding:4px 11px!important}
+/* uzman kartları */
+.ex img{border-radius:0}
+.ex .t{padding:14px 16px 16px!important}
+.ex b{font-family:var(--hf);font-weight:500;font-size:18px}
+.ex .ok{border-radius:99px!important;padding:4px 11px!important}
+.exmore button{background:var(--card);box-shadow:var(--sh);border:0!important}
+/* iki sütun fotoğraflar */
+.split .pic,.row .pic{border-radius:28px!important}
+.checks li:before{background:var(--soft)!important;width:22px;height:22px;border-radius:11px;top:8px}
+.checks li:after{left:8px;top:12px;border-color:var(--pri)!important}
+.checks li{padding-left:34px}
+/* kapanış kartı */
+.cta{border-radius:32px!important;padding:64px 32px}
+.cta .store{background:#fff;color:#241B2E}
+.cta .store svg{fill:#241B2E}
+.support details{background:var(--card)!important}
+.screens img{border-radius:28px}
+/* katmanlı, zengin his */
+.hero{background:radial-gradient(900px 520px at 82% 35%,#F2E3EA 0%,rgba(251,248,246,0) 70%),var(--bg)!important}
+.heroimg:before{content:"";position:absolute;left:28px;right:-22px;top:-22px;bottom:22px;border-radius:34px;background:var(--soft);border:1px solid #EBDDE3}
+.heroimg .photo{position:relative;z-index:1}
+.heroimg .phone,.heroimg .chip{z-index:2}
+.band{background:var(--soft)!important}
+.band .grp,.band .feat,.band .ev{box-shadow:0 1px 2px rgba(36,27,46,.04),0 14px 34px rgba(142,58,99,.08)!important}
+.head h2 em,.split h2 em{color:var(--pri);font-style:italic}
+.feat{border:0!important;background:#3a2c3a!important}
+.mlogin,.top nav a.login{white-space:nowrap}
+@media (max-width:880px){.hero h1{font-size:46px}.head h2,.split h2,.cta h2,.contact h2{font-size:34px}section.blk{padding:64px 0}.feat{min-height:300px}.bigdeal .num b{font-size:52px}.bigdeal .t h2{font-size:26px}}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .hero{background:radial-gradient(900px 520px at 82% 35%,#2A1E27 0%,rgba(21,17,26,0) 70%),var(--bg)!important}
+:root:not([data-theme="light"]) .heroimg:before{border-color:#3A2C36}
+:root:not([data-theme="light"]) .cta .store{background:#fff;color:#241B2E}
+}
