@@ -189,3 +189,4 @@ section:not(.blk):not(.hero){border-radius:2px}
 .mlogin,.top nav a.login{white-space:nowrap}
 @media (max-width:720px){.mlogin{padding:8px 14px!important;font-size:10.5px!important;letter-spacing:.12em}.ex .ok{font-size:9.5px!important;letter-spacing:.08em}.ev .badges span,.tagw span{font-size:10px!important;letter-spacing:.1em}.ev .badges span+span:before{margin-right:8px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band{background:#1B161F!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta{background:none!important}}
