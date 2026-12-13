@@ -23,7 +23,7 @@ def page(file, title, desc, on, body, image='img/paylasim.jpg', scripts=''):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{file}">
-<link rel="icon" type="image/png" href="img/ikon-64.png?v=2"><link rel="apple-touch-icon" href="img/ikon-180.png?v=2">
+<link rel="icon" type="image/png" href="img/ikon-64.png?v=3"><link rel="apple-touch-icon" href="img/ikon-180.png?v=3">
 <meta name="theme-color" content="#D63C78">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Annebek"><meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="{SITE}{file}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
@@ -33,7 +33,7 @@ def page(file, title, desc, on, body, image='img/paylasim.jpg', scripts=''):
 <link rel="preload" href="font/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="c5.css">
 </head><body>
 <div class="top" id="top"><div class="wrap">
-<a class="brand" href="./"><img src="img/ikon.png?v=2" alt=""><b>Anne<span>bek</span></b></a>
+<a class="brand" href="./"><img src="img/ikon.png?v=3" alt=""><b>Anne<span>bek</span></b></a>
 <a class="mlogin" href="hesap/">Giriş yap</a><button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
 <nav>{nav(on)}</nav>
 </div></div>
