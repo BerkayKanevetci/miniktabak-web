@@ -30,6 +30,7 @@ def page(file, title, desc, on, body, image='img/paylasim.jpg', scripts=''):
 <meta property="og:image" content="{SITE}{image}"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6837655660">
 <link rel="stylesheet" href="sayfa.css">
+<link rel="preload" href="font/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="c5.css">
 </head><body>
 <div class="top" id="top"><div class="wrap">
 <a class="brand" href="./"><img src="img/ikon.png" alt=""><b>Anne<span>bek</span></b></a>
