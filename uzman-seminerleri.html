@@ -3,17 +3,17 @@
 <title>Uzman seminerleri ve canlı soru-cevap · Annebek</title>
 <meta name="description" content="Annebek uzmanlarıyla yazılı, sesli ve görüntülü seminerler. Yaklaşan etkinlikler ve seminer takvimi.">
 <link rel="canonical" href="https://annebek.app/uzman-seminerleri.html">
-<link rel="icon" type="image/png" href="img/ikon-64.png?v=2"><link rel="apple-touch-icon" href="img/ikon-180.png?v=2">
+<link rel="icon" type="image/png" href="img/ikon-64.png?v=3"><link rel="apple-touch-icon" href="img/ikon-180.png?v=3">
 <meta name="theme-color" content="#D63C78">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Annebek"><meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://annebek.app/uzman-seminerleri.html"><meta property="og:title" content="Uzman seminerleri ve canlı soru-cevap · Annebek"><meta property="og:description" content="Annebek uzmanlarıyla yazılı, sesli ve görüntülü seminerler. Yaklaşan etkinlikler ve seminer takvimi.">
-<meta property="og:image" content="https://annebek.app/img/paylasim.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://annebek.app/img/paylasim.jpg?v=3"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6837655660">
 <link rel="stylesheet" href="sayfa.css">
 <link rel="preload" href="font/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="c5.css">
 </head><body>
 <div class="top" id="top"><div class="wrap">
-<a class="brand" href="./"><img src="img/ikon.png?v=2" alt=""><b>Anne<span>bek</span></b></a>
+<a class="brand" href="./"><img src="img/ikon.png?v=3" alt=""><b>Anne<span>bek</span></b></a>
 <a class="mlogin" href="hesap/">Giriş yap</a><button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
 <nav><a href="index.html#ozellikler">Özellikler</a><a href="uzman-seminerleri.html" class=on>Seminerler</a><a href="index.html#uzmanlar">Uzmanlar</a><a href="uzman-ol.html">Uzman ol</a><a href="index.html#destek">Destek</a><a href="hesap/" class="login">Giriş yap</a></nav>
 </div></div>
@@ -76,7 +76,7 @@
       else if(v.joined_count>0)seats='<div class="seats">'+v.joined_count+' kişi kayıtlı</div>';
       var open=subsWin?(free?'':'<div class="seats">Boş yer kalırsa '+subsAt.toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' itibarıyla herkese biletle açılır</div>'):!v.subs_only&&v.public_open_at&&new Date(v.public_open_at)>new Date()?'<div class="seats">Kayıt '+new Date(v.public_open_at).toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' tarihinde açılır</div>':'';
       var cta=CTA?'<div class="evcta"><a href="'+(v.meetup?'hesap/':'seminer.html?e='+encodeURIComponent(v.id))+'">'+(v.meetup?'Katıl':subsWin?'Ayrıntılar':free?'Ayrıntılar ve katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
-      return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div>'+(v.meetup?'<img class="evfoto" src="img/ikon.png?v=2" alt="Annebek">':foto[v.expert_id]?'<a href="uzman.html?u='+encodeURIComponent(v.expert_id)+'" class="evfotoa"><img class="evfoto" src="'+esc(foto[v.expert_id])+'" alt="'+esc(v.expert_name)+'" loading="lazy"></a>':'')+'</div>'
+      return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div>'+(v.meetup?'<img class="evfoto" src="img/ikon.png?v=3" alt="Annebek">':foto[v.expert_id]?'<a href="uzman.html?u='+encodeURIComponent(v.expert_id)+'" class="evfotoa"><img class="evfoto" src="'+esc(foto[v.expert_id])+'" alt="'+esc(v.expert_name)+'" loading="lazy"></a>':'')+'</div>'
         +'<div class="badges"><span>'+kind+'</span><span>'+fmt+'</span>'+price+'</div>'
         +'<h3>'+(v.meetup?esc(v.title):'<a class="evt" href="seminer.html?e='+encodeURIComponent(v.id)+'">'+esc(v.title)+'</a>')+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.meetup?' · Annebek ekibiyle tanışın, soru ve önerilerinizi canlı anlatın':v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
         +(v.description?'<p class="desc">'+esc(v.description)+'</p>':'')+seats+open+cta+'</article>';
