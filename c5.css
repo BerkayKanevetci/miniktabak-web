@@ -89,104 +89,83 @@ body{background:var(--bg)!important;color:var(--ink)!important}
 .eyebrow{text-transform:none!important;letter-spacing:.02em!important;font-size:12.5px!important}
 .cta h2,.head h2,.split h2{line-height:1.15}
 
-/* C5 Lüks v2: editoryal sadelik (geniş boşluk, büyük başlık, ince çizgi, az kart, az rozet) */
-body{font-size:16.5px;line-height:1.7}
-.wrap{max-width:1180px;padding:0 28px}
-.top .wrap{height:76px}
-.top nav{gap:30px}
-.top nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:1}
-.top nav a.login,.mlogin{padding:9px 20px!important;font-size:11.5px!important;letter-spacing:.16em;text-transform:uppercase}
-section.blk{padding:128px 0}
-.head{max-width:760px;margin-bottom:64px}
-.head h2,.split h2,.cta h2,.contact h2{font-size:56px;line-height:1.06;font-weight:400;letter-spacing:-.025em}
-.row h3{font-size:40px;font-weight:400;line-height:1.1;letter-spacing:-.02em}
-.head p,.split p,.row p{font-size:18px;line-height:1.7}
-.tag,.kind,.kick{display:inline-flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.24em;font-weight:500}
-.tag:before,.kind:before{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
-.head .tag:after{content:"";width:32px;height:1px;background:currentColor;opacity:.6}
+/* C5 Lüks v3: uygulamanın C5 ekranlarıyla aynı aile (beyaz kart, yumuşak gölge, hap düğme, tek tonlu simge yuvarlağı, sıcak fotoğraf) */
+.wrap{max-width:1160px}
+.top .wrap{height:70px}
+.top nav a{font-weight:500}
+section.blk{padding:88px 0}
+.head h2,.split h2,.cta h2,.contact h2{font-size:44px;line-height:1.1}
+.head h2{margin-top:10px}
+.hero h1{font-size:64px;line-height:1.04}
+.tag{font-size:11.5px;letter-spacing:.14em}
+.feat,.grp,.ev,.ex,.step,.money div,.more a,.contact,.facts2 div,.buy,.evempty,.support details,.faq details{border-radius:24px!important}
+/* indirim şeridi: uygulamadaki pembe seminer kartı gibi */
+.bigdeal{background:var(--soft)!important;border:0!important}
+.bigdeal .wrap{padding-top:22px;padding-bottom:22px}
+.bigdeal .num{border-radius:20px;padding:6px 22px 10px;box-shadow:var(--sh)!important}
+.bigdeal .num b{font-family:var(--hf);font-weight:500;font-size:64px}
+.bigdeal .t h2{font-size:30px}
+.bigdeal .go{background:var(--prib)!important;color:#fff!important;border:0!important;padding:11px 22px!important;font-size:14.5px}
 /* giriş */
-.hero .wrap{padding-top:96px;padding-bottom:110px;gap:72px}
-.hero h1{font-size:84px;line-height:1;font-weight:400;letter-spacing:-.035em;margin:26px 0 26px}
-.hero p.lead{font-size:19px;line-height:1.7}
-.eyebrow{background:none!important;padding:0!important;font-size:11px!important;letter-spacing:.24em!important;text-transform:uppercase!important;font-weight:500!important}
-.heroimg .photo{border-radius:2px!important;aspect-ratio:4/5}
-.heroimg .phone{border-radius:22px}
-.heroimg .chip{border-radius:2px;font-weight:500;padding:12px 16px}
-.facts.cards div,.facts div{background:none!important;box-shadow:none!important;border-left:1px solid var(--line);padding:2px 18px!important;border-radius:0}
-.facts.cards div b,.facts div b{font-family:var(--hf);font-weight:400;font-size:34px;color:var(--ink)}
-.hnext{box-shadow:none!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:16px 0!important}
-.hnext .d{border-radius:2px}
-.hero .points li svg circle{fill:none;stroke:var(--pri);stroke-width:1.2}
-.hero .points li svg path{stroke:var(--pri)}
-/* indirim şeridi: sakin duyuru */
-.bigdeal .wrap{padding-top:34px;padding-bottom:34px}
-.bigdeal .num{background:none!important;color:var(--pri)!important;box-shadow:none!important;padding:0!important}
-.bigdeal .num b{font-family:var(--hf);font-style:italic;font-weight:400;font-size:88px}
-.bigdeal .num small{color:var(--sub);font-size:11px;letter-spacing:.3em}
-.bigdeal .t h2{font-size:38px;font-weight:400}
-.bigdeal .go{border-radius:0!important;border-width:0 0 1px!important;padding:4px 0!important;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
-/* kartlar yerine ince çizgi */
-.feat,.grp,.ev,.step,.money div,.more a,.facts2 div,.evempty{background:none!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important}
-.feat{gap:0}.feat img{border-radius:2px;aspect-ratio:4/3}
-.feat div{padding:22px 0 0!important}.feat h3{font-family:var(--hf);font-weight:400;font-size:26px;letter-spacing:-.015em}
-.grid3{gap:56px 40px}
-.grp{padding:26px 0 0!important}.grp h3{font-family:var(--hf);font-weight:400;font-size:24px}.grp h3 i{display:none!important}
-.grp li{border:0!important;padding:4px 0;color:var(--sub)}
-.free{gap:48px 40px}
-.ev{padding:28px 0 0!important;gap:12px}
-.evs{gap:56px 40px}
-.ev .day{background:none!important;border:0;width:auto;min-width:0;height:auto;align-items:flex-start}
-.ev .day b{font-size:44px;font-weight:400;color:var(--ink)}
-.ev .day small{color:var(--sub);letter-spacing:.2em;font-weight:500}
-.ev h3{font-family:var(--hf);font-weight:400;font-size:24px;line-height:1.2}
-.ev .evfoto{box-shadow:none!important;border:0!important}
-.ev .evcta a{background:none!important;color:var(--pri)!important;text-align:left;padding:6px 0!important;border-radius:0;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:600}
-.ev.ev-annebek{border:0!important;border-top:1px solid var(--pri)!important}
-/* rozetler: düz küçük yazı */
-.ev .badges span,.tagw span,.badges span,.ex .ok,.ptag,.pros span{background:none!important;padding:0!important;color:var(--sub)!important;font-size:11px!important;letter-spacing:.16em;text-transform:uppercase;font-weight:500!important;border-radius:0}
-.ev .badges,.tagw,.badges{gap:0 10px}
-.ev .badges span+span:before,.tagw span+span:before,.badges span+span:before{content:"·";margin-right:10px;color:var(--line)}
-.ev .badges span.abone,.tagw span.abone,.ev .badges span.web10{background:none!important;color:var(--pri)!important}
-.ex .ok{display:block;margin-top:10px}
-/* uzmanlar: portre */
-.exs{gap:48px 28px}
-.ex{background:none!important;box-shadow:none!important;border-radius:0!important}
-.ex img{aspect-ratio:4/5;border-radius:2px}
-.ex .t{padding:16px 0 0!important}.ex b{font-family:var(--hf);font-weight:400;font-size:21px}
-.exmore button{border-radius:0;border-width:0 0 1px;padding:6px 0;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
-/* görseller */
-.split{gap:88px}
-.split .pic,.row .pic,.photo{border-radius:2px!important;box-shadow:none!important}
-.screens img{box-shadow:none!important}
-.screens figcaption{font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
-.checks li:before{width:14px;height:1px;top:16px;border-radius:0;background:var(--pri)!important}
-.checks li:after{display:none}
-.checks li{padding-left:28px}
-/* düğmeler */
-.store{border-radius:2px}
-.btn,.bbtn,.contact .ways a,.pri{text-transform:uppercase;letter-spacing:.14em;font-size:12.5px!important}
-/* kapanış: koyu blok yerine sakin, büyük başlık */
-.cta{background:none!important;color:var(--ink);border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:110px 24px}
-.cta h2{color:var(--ink)!important}
-.cta p{color:var(--sub)}
-.cta .store.soon{color:var(--ink);border-color:var(--line)}
-.band{background:#F5EFEC!important;border:0}
-.support details{box-shadow:none!important;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:20px 0}
-.support summary{font-weight:500}
-.webind{border-radius:0!important;background:none!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;padding:16px 0}
-.webind b.yuzde{background:none!important;color:var(--pri)!important;font-family:var(--hf);font-style:italic;font-weight:400;font-size:30px;padding:0 6px 0 0}
-footer{padding:56px 0 72px}
-/* alt sayfalar */
-.sem h1,.pro h1,main h1{font-weight:400;letter-spacing:-.025em}
-.sem h1{font-size:54px;line-height:1.05}
-.buy{border-radius:2px!important}
-.bbtn{border-radius:2px!important}
-section:not(.blk):not(.hero){border-radius:2px}
-.card{border-radius:4px!important}
-@media (max-width:880px){.hero h1{font-size:50px}.head h2,.split h2,.cta h2,.contact h2{font-size:38px}.row h3{font-size:30px}section.blk{padding:84px 0}.hero .wrap{padding-top:56px;padding-bottom:64px;gap:40px}.sem h1{font-size:36px}.split{gap:36px}.bigdeal .num b{font-size:64px}.bigdeal .t h2{font-size:28px}}
-.hero h1{letter-spacing:-.02em!important}
-.badges span.k{background:none!important}
+.heroimg .photo{border-radius:28px!important}
+.heroimg .chip{border-radius:16px}
+.hnext{border-radius:20px!important}
+.hnext .d{border-radius:14px}
+.facts.cards div{border-radius:16px!important}
+.facts.cards div b{font-family:var(--hf);font-weight:500}
+/* özellik kartları: uygulamadaki fotoğraflı kart gibi, yazı fotoğrafın üstünde */
+.feat{position:relative;min-height:340px;background:#241B2E!important}
+.feat img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.feat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,27,46,0) 35%,rgba(36,27,46,.78) 100%);pointer-events:none}
+.feat div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px 22px 24px!important}
+.feat h3{font-family:var(--hf);font-weight:500;font-size:24px;color:#fff;margin-bottom:4px}
+.feat h3 a{color:#fff!important;text-decoration:none}
+.feat p{color:rgba(255,255,255,.86)!important;font-size:14.5px;line-height:1.5}
+/* ücretsiz listeler: uygulamadaki satır listesi gibi */
+.grp{padding:20px 20px 10px!important}
+.grp h3{font-size:16px;font-weight:600;gap:12px;margin-bottom:6px}
+.grp h3 i{width:34px!important;height:34px!important;border-radius:17px!important;background:var(--soft)!important;position:relative;flex:none}
+.grp h3 i:after{content:"";position:absolute;left:12px;top:12px;width:10px;height:10px;border-radius:5px;border:1.6px solid var(--pri)}
+.grp li{border-top:1px solid var(--line)!important;padding:9px 18px 9px 0;position:relative;font-size:14.5px}
+.grp li:after{content:"›";position:absolute;right:2px;top:6px;color:var(--sub);font-size:17px}
+.grp li:first-child{border-top:0!important}
+/* etkinlik kartları */
+.ev{padding:22px!important}
+.ev .day{border-radius:14px;background:var(--soft)!important}
+.ev .day b{font-family:var(--hf);font-weight:500}
+.ev h3{font-family:var(--hf);font-weight:500;font-size:20px}
+.ev .evcta a{border-radius:99px!important;padding:11px!important}
+.ev .badges span{border-radius:99px!important;padding:4px 11px!important}
+/* uzman kartları */
+.ex img{border-radius:0}
+.ex .t{padding:14px 16px 16px!important}
+.ex b{font-family:var(--hf);font-weight:500;font-size:18px}
+.ex .ok{border-radius:99px!important;padding:4px 11px!important}
+.exmore button{background:var(--card);box-shadow:var(--sh);border:0!important}
+/* iki sütun fotoğraflar */
+.split .pic,.row .pic{border-radius:28px!important}
+.checks li:before{background:var(--soft)!important;width:22px;height:22px;border-radius:11px;top:8px}
+.checks li:after{left:8px;top:12px;border-color:var(--pri)!important}
+.checks li{padding-left:34px}
+/* kapanış kartı */
+.cta{border-radius:32px!important;padding:64px 32px}
+.cta .store{background:#fff;color:#241B2E}
+.cta .store svg{fill:#241B2E}
+.support details{background:var(--card)!important}
+.screens img{border-radius:28px}
+/* katmanlı, zengin his */
+.hero{background:radial-gradient(900px 520px at 82% 35%,#F2E3EA 0%,rgba(251,248,246,0) 70%),var(--bg)!important}
+.heroimg:before{content:"";position:absolute;left:28px;right:-22px;top:-22px;bottom:22px;border-radius:34px;background:var(--soft);border:1px solid #EBDDE3}
+.heroimg .photo{position:relative;z-index:1}
+.heroimg .phone,.heroimg .chip{z-index:2}
+.band{background:var(--soft)!important}
+.band .grp,.band .feat,.band .ev{box-shadow:0 1px 2px rgba(36,27,46,.04),0 14px 34px rgba(142,58,99,.08)!important}
+.head h2 em,.split h2 em{color:var(--pri);font-style:italic}
+.feat{border:0!important;background:#3a2c3a!important}
 .mlogin,.top nav a.login{white-space:nowrap}
-@media (max-width:720px){.mlogin{padding:8px 14px!important;font-size:10.5px!important;letter-spacing:.12em}.ex .ok{font-size:9.5px!important;letter-spacing:.08em}.ev .badges span,.tagw span{font-size:10px!important;letter-spacing:.1em}.ev .badges span+span:before{margin-right:8px}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band{background:#1B161F!important}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta{background:none!important}}
+@media (max-width:880px){.hero h1{font-size:46px}.head h2,.split h2,.cta h2,.contact h2{font-size:34px}section.blk{padding:64px 0}.feat{min-height:300px}.bigdeal .num b{font-size:52px}.bigdeal .t h2{font-size:26px}}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .hero{background:radial-gradient(900px 520px at 82% 35%,#2A1E27 0%,rgba(21,17,26,0) 70%),var(--bg)!important}
+:root:not([data-theme="light"]) .heroimg:before{border-color:#3A2C36}
+:root:not([data-theme="light"]) .cta .store{background:#fff;color:#241B2E}
+}
