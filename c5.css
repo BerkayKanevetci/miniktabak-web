@@ -1,13 +1,13 @@
 /* C5 Lüks tasarım (13.12.2026): tüm sayfalarda en son yüklenir, yalnız görünümü değiştirir.
-   Uygulamadaki C5 ile aynı değerler: başlık Fraunces, gövde Plus Jakarta Sans, tek vurgu #8E3A63,
-   fildişi #FBF8F6 zemin, tek gölge, tek renk simge. */
+   Uygulamadaki C5 ile aynı değerler: başlık Fraunces, gövde Plus Jakarta Sans, tek vurgu #7A2B5B (14.12 canlı erik),
+   fildişi #F4E7E3 (gül fildişi) zemin, tek gölge, tek renk simge. */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(font/fraunces-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(font/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(font/jakarta-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(font/jakarta-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root,:root[data-theme="light"]{--bg:#FBF8F6;--card:#FFFFFF;--ink:#241B2E;--sub:#8C8290;--pri:#8E3A63;--prib:#8E3A63;--pri2:#8E3A63;--soft:#F6EEF1;--lav:#F6EEF1;--mint:#F6EEF1;--sky:#F6EEF1;--line:#F1ECEC;
- --sh:0 1px 2px rgba(36,27,46,.04),0 10px 30px rgba(36,27,46,.05);--hf:'Fraunces',Georgia,'Times New Roman',serif;--bf:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+:root,:root[data-theme="light"]{--bg:#F4E7E3;--card:#FFFFFF;--ink:#2A1424;--sub:#4F3F4B;--pri:#7A2B5B;--prib:#7A2B5B;--pri2:#7A2B5B;--soft:#ECCBDB;--lav:#ECCBDB;--mint:#ECCBDB;--sky:#ECCBDB;--line:#E2C8BF;
+ --sh:0 1px 2px rgba(122,43,91,.06),0 10px 30px rgba(122,43,91,.08);--hf:'Fraunces',Georgia,'Times New Roman',serif;--bf:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15111A;--card:#1F1923;--ink:#F3EEF1;--sub:#A99EA6;--pri:#D79AB9;--prib:#A24D78;--pri2:#D79AB9;--soft:#2C2129;--lav:#2C2129;--mint:#2C2129;--sky:#2C2129;--line:#2D252F;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25)}}
 
 /* yazı */
@@ -31,7 +31,7 @@ a{color:var(--pri)}
 .feat,.grp,.ev,.ex,.step,.money div,.more a,.contact,.support details,.faq details,.facts2 div,.buy,.card,section:not(.blk):not(.hero),.evempty,.facts.cards div,.hnext,.giris,.store.soon{box-shadow:var(--sh)!important;border-color:transparent!important}
 .evempty{border-style:solid}
 .heroimg .photo,.split .pic,.row .pic,.photo,.heroimg .phone,.screens img,.ph1,.heroimg .chip,.bigdeal .num,.ev .evfoto,.top.open nav{box-shadow:var(--sh)!important}
-.heroimg .phone,.screens img,.ph1{border-color:#241B2E}
+.heroimg .phone,.screens img,.ph1{border-color:#2A1424}
 .feat,.ev,.ex,.step,.money div,.contact,.buy,.card{border-radius:20px}
 .ex:hover{transform:none}
 
@@ -39,7 +39,7 @@ a{color:var(--pri)}
 .top nav a.login,.mlogin,.ev .evcta a,.contact .ways a,.btn,.bbtn,.pri,.evcta a,a.btn.pri{background:var(--prib)!important;color:#fff!important;font-weight:600;border:0}
 .btn.alt,.bbtn.sec,.contact .ways a.alt,.sec{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 .exmore button,.giris .lnk{border-width:1px;font-weight:600}
-.store{background:#241B2E;border-radius:12px}
+.store{background:#2A1424;border-radius:12px}
 .store.soon{background:var(--card);color:var(--ink);border:0}
 
 /* rozetler ve işaretler: tek renk */
@@ -114,7 +114,7 @@ section.blk{padding:88px 0}
 .facts.cards div{border-radius:16px!important}
 .facts.cards div b{font-family:var(--hf);font-weight:500}
 /* özellik kartları: uygulamadaki fotoğraflı kart gibi, yazı fotoğrafın üstünde */
-.feat{position:relative;min-height:340px;background:#241B2E!important}
+.feat{position:relative;min-height:340px;background:#2A1424!important}
 .feat img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .feat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,27,46,0) 35%,rgba(36,27,46,.78) 100%);pointer-events:none}
 .feat div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px 22px 24px!important}
@@ -149,17 +149,17 @@ section.blk{padding:88px 0}
 .checks li{padding-left:34px}
 /* kapanış kartı */
 .cta{border-radius:32px!important;padding:64px 32px}
-.cta .store{background:#fff;color:#241B2E}
-.cta .store svg{fill:#241B2E}
+.cta .store{background:#fff;color:#2A1424}
+.cta .store svg{fill:#2A1424}
 .support details{background:var(--card)!important}
 .screens img{border-radius:28px}
 /* katmanlı, zengin his */
-.hero{background:radial-gradient(900px 520px at 82% 35%,#F2E3EA 0%,rgba(251,248,246,0) 70%),var(--bg)!important}
-.heroimg:before{content:"";position:absolute;left:28px;right:-22px;top:-22px;bottom:22px;border-radius:34px;background:var(--soft);border:1px solid #EBDDE3}
+.hero{background:radial-gradient(900px 520px at 82% 35%,#EBC9D6 0%,rgba(244,231,227,0) 70%),var(--bg)!important}
+.heroimg:before{content:"";position:absolute;left:28px;right:-22px;top:-22px;bottom:22px;border-radius:34px;background:var(--soft);border:1px solid #DFBFCC}
 .heroimg .photo{position:relative;z-index:1}
 .heroimg .phone,.heroimg .chip{z-index:2}
 .band{background:var(--soft)!important}
-.band .grp,.band .feat,.band .ev{box-shadow:0 1px 2px rgba(36,27,46,.04),0 14px 34px rgba(142,58,99,.08)!important}
+.band .grp,.band .feat,.band .ev{box-shadow:0 1px 2px rgba(122,43,91,.06),0 14px 34px rgba(122,43,91,.12)!important}
 .head h2 em,.split h2 em{color:var(--pri);font-style:italic}
 .feat{border:0!important;background:#3a2c3a!important}
 .mlogin,.top nav a.login{white-space:nowrap}
@@ -167,5 +167,8 @@ section.blk{padding:88px 0}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]) .hero{background:radial-gradient(900px 520px at 82% 35%,#2A1E27 0%,rgba(21,17,26,0) 70%),var(--bg)!important}
 :root:not([data-theme="light"]) .heroimg:before{border-color:#3A2C36}
-:root:not([data-theme="light"]) .cta .store{background:#fff;color:#241B2E}
+:root:not([data-theme="light"]) .cta .store{background:#fff;color:#2A1424}
 }
+/* 14.12 canlı erik: geniş bant zeminleri yumuşak ton (soft yalnız küçük yüzeylerde) */
+.band,.bigdeal{background:#EFD8DC!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band,:root:not([data-theme="light"]) .bigdeal{background:#1B161F!important}}
