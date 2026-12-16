@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güvenli ödeme · Annebek</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/ikon-64.png?v=6"><link rel="apple-touch-icon" href="img/ikon-180.png?v=6">
+<!-- PayTR iFrame ödeme sayfası (Berkay 16.12.2026). Uygulama ve seminer sayfası buraya ?t=<iframe_token> ile gelir
+     (odeme fonksiyonu, PayTR seçiliyken). Kart bilgileri PayTR'ın sayfasında girilir, Annebek'e ulaşmaz. Sonuç PayTR'dan
+     sunucuya (paytr-bildirim) gelir; anne odeme-sonuc.html'e ya da seminer sayfasına yönlenir. -->
+<style>
+:root{--bg:#F7F5FA;--card:#fff;--ink:#2B2240;--sub:#776C80;--pri:#D63C78;--line:#E7E2EE}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 12px 40px}
+.logo{display:block;text-align:center;font-size:24px;font-weight:900;color:inherit;text-decoration:none}.logo span{color:var(--pri)}
+.not{text-align:center;color:var(--sub);font-size:13.5px;margin:6px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;overflow:hidden}
+iframe{width:100%;border:0;min-height:620px;display:block}
+.hata{text-align:center;padding:30px 16px;color:var(--sub)}
+.yasal{font-size:12.5px;color:var(--sub);text-align:center;margin-top:14px;line-height:1.7}.yasal a{color:inherit}
+</style></head><body><main>
+<a class="logo" href="./" aria-label="Annebek ana sayfa">Anne<span>bek</span></a>
+<p class="not">Kart bilgileriniz lisanslı ödeme kuruluşu PayTR'ın güvenli ödeme sayfasında, SSL şifreli bağlantıyla işlenir; Annebek'e ulaşmaz.</p>
+<div class="card" id="kutu"></div>
+<p class="yasal"><a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a> · <a href="mesafeli-satis.html">Mesafeli Satış Sözleşmesi</a> · <a href="iade-iptal.html">Teslimat ve İade Şartları</a></p>
+</main>
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var kutu = document.getElementById('kutu');
+  if (!/^[A-Za-z0-9]{8,200}$/.test(t)) {
+    kutu.innerHTML = '<div class="hata">Ödeme bağlantısı geçersiz ya da süresi dolmuş. Lütfen uygulamaya dönüp yeniden deneyin.</div>';
+    return;
+  }
+  var f = document.createElement('iframe');
+  f.id = 'paytriframe';
+  f.title = 'PayTR güvenli ödeme';
+  f.setAttribute('scrolling', 'no');
+  f.src = 'https://www.paytr.com/odeme/guvenli/' + t;
+  kutu.appendChild(f);
+  var s = document.createElement('script');
+  s.src = 'https://www.paytr.com/js/iframeResizer.min.js';
+  s.onload = function () { try { window.iFrameResize({}, '#paytriframe'); } catch (e) {} };
+  document.body.appendChild(s);
+})();
+</script>
+</body></html>

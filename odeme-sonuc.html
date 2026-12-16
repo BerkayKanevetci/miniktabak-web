@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödeme · Annebek</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/ikon-64.png?v=6"><link rel="apple-touch-icon" href="img/ikon-180.png?v=6">
+<!-- PayTR ödeme sonrası (merchant_ok_url / merchant_fail_url). ?d=ok|hata&g=bazaar|experts, seminerde ?s=<etkinlik>. Asıl sonuç sunucuya
+     paytr-bildirim ile gelir; bu sayfa yalnız anneyi uygulamaya geri gönderir. -->
+<style>
+:root{--bg:#FBF7F4;--ink:#2B2B3A;--sub:#5B5B6B}
+body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh;align-items:center;justify-content:center}
+.k{background:#fff;border-radius:20px;padding:28px 22px;max-width:380px;margin:16px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.i{width:64px;height:64px;border-radius:32px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
+h1{font-size:21px;margin:0 0 8px}p{font-size:15px;line-height:1.5;color:var(--sub);margin:0 0 20px}
+a{display:block;background:#7C5CBF;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px}
+</style></head><body><div class="k">
+<div class="i" id="i"></div><h1 id="b"></h1><p id="m"></p><a id="geri" href="miniktabak://">Annebek'e dön</a>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ok = q.get('d') === 'ok';
+  var g = q.get('g');
+  var yer = g === 'bazaar' || g === 'experts' ? g : '';
+  var metin = ok
+    ? (yer === 'experts'
+        ? ['Ödemeniz alındı', 'Görüşmeniz "Görüşmelerim" bölümünde. Görüşmeden 1 saat ve 10 dakika önce hatırlatacağız.']
+        : yer === 'bazaar'
+          ? ['Ödemeniz alındı', 'Paranız ürünü teslim alıp "Ürün elime geldi" diyene kadar güvende bekler. Satıcıya haber verdik.']
+          : ['Ödemeniz alındı', 'İşleminiz birkaç dakika içinde uygulamada görünür.'])
+    : ['Ödeme tamamlanmadı', 'Kartınızdan çekim yapılmadı. İsterseniz uygulamaya dönüp yeniden deneyebilirsiniz.'];
+  var i = document.getElementById('i');
+  i.style.background = ok ? '#22A06B' : '#B42318';
+  i.innerHTML = ok ? '&#10003;' : '!';
+  document.getElementById('b').textContent = metin[0];
+  document.getElementById('m').textContent = metin[1];
+  document.getElementById('geri').href = 'miniktabak://' + yer;
+  // PayTR sonucu ödeme çerçevesinin içinde açar: önce tüm sayfa buraya taşınır
+  if (window.top !== window.self) { try { window.top.location.href = location.href; return; } catch (e) {} }
+  // annebek.app seminer bileti: seminer sayfasına döner (?s=<etkinlik>)
+  var sem = q.get('s') || '';
+  if (/^[0-9a-f-]{36}$/i.test(sem)) { location.replace('seminer.html?e=' + sem + '&odeme=' + (ok ? 'ok' : 'hata')); return; }
+})();
+</script>
+</body></html>
