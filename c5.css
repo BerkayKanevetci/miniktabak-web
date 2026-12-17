@@ -172,3 +172,5 @@ section.blk{padding:88px 0}
 /* 14.12 canlı erik: geniş bant zeminleri yumuşak ton (soft yalnız küçük yüzeylerde) */
 .band,.bigdeal{background:#FCE4EF!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band,:root:not([data-theme="light"]) .bigdeal{background:#1B161F!important}}
+/* 17.12: telefonda açılışta %10 şeridi ekranı kaplamasın, ince satır olsun */
+@media (max-width:820px){.bigdeal .wrap{flex-direction:row!important;text-align:left!important;gap:12px!important;padding-top:10px!important;padding-bottom:10px!important}.bigdeal .num{padding:4px 10px 6px!important;border-radius:14px!important}.bigdeal .num b{font-size:24px!important}.bigdeal .num small{font-size:8px!important;letter-spacing:.12em!important;margin-top:0!important}.bigdeal .t small{display:none}.bigdeal .t h2{font-size:17px!important;margin:0 0 2px!important}.bigdeal .t p{font-size:12.5px!important;line-height:1.35}.bigdeal .go{display:none}.hero .wrap{padding-top:28px!important}}
