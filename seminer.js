@@ -13,7 +13,7 @@
   var box = $('sem'), tz = { timeZone: 'Europe/Istanbul' };
   var SK = 'annebek-web-oturum';
   var HK = A.url ? 'sb-' + A.url.split('//')[1].split('.')[0] + '-auth-token' : '';
-  var ev = null, acik = false, uzman = null, bekleyen = null;
+  var ev = null, acik = false, uzman = null, bekleyen = null, prem = false;
 
   function hata(t) { box.innerHTML = '<div class="semload">' + t + '<br><br><a href="uzman-seminerleri.html">Tüm seminerler</a></div>'; }
   if (!id) return hata('Seminer bulunamadı.');
@@ -55,6 +55,11 @@
   // ---------- Biçimler ----------
   var anneFiyati = function (u) { return u > 0 ? (Math.ceil(Math.round(u * 110) / 100) * 100 - 1) / 100 : 0; }; // uygulamadaki fiyat
   var webFiyati = function (u) { return Math.round(anneFiyati(u) * 90) / 100; }; // web'e özel %10 (web_ticket_price ile aynı)
+  // Premium anneye web'de %15 (Berkay 18.12.2026; sunucuda web_ticket_price_uye ile aynı). Uygulama içi fiyat değişmez.
+  var premFiyati = function (u) { return Math.round(anneFiyati(u) * 85) / 100; };
+  var benimFiyat = function (u) { return prem ? premFiyati(u) : webFiyati(u); };
+  var indirimYazi = function () { return prem ? 'Premium\'a özel %15 indirim' : 'Web\'e özel %10 indirim'; };
+  var premNot = function () { return prem ? '' : '<p class="fine">Annebek Premium üyelerine web biletinde %15 indirim.</p>'; };
   var tl = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; };
   var ac = function () { return 'ac.html?e=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(ev.title || ''); };
 
@@ -64,10 +69,11 @@
         if (s && st === 401) { cikis(); return rpc('expert_events_list', { p_id: id }); }
         throw st;
       });
-      return Promise.all([liste, rpc('web_ticket_open').catch(function () { return false; }), rpc('web_experts').catch(function () { return []; }), s]);
+      return Promise.all([liste, rpc('web_ticket_open').catch(function () { return false; }), rpc('web_experts').catch(function () { return []; }), s, s ? rpc('lakap_hakki', {}, s.access_token).catch(function () { return false; }) : false]);
     }).then(function (r) {
       ev = (r[0] || [])[0] || null;
       acik = r[1] === true;
+      prem = r[4] === true;
       uzman = ev ? (r[2] || []).filter(function (x) { return x.id === ev.expert_id; })[0] || null : null;
       if (!ev) return hata('Bu seminer bulunamadı ya da sona erdi.');
       ciz(r[3]);
@@ -129,15 +135,15 @@
         + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Uygulamada katıl</a>')
         + erken + '<p class="fine">Kayıt Annebek uygulamasında tek dokunuşla yapılır. Uygulama yoksa düğme sizi indirme sayfasına götürür.</p>';
     } else if (acik) {
-      var w = webFiyati(ev.price_try);
-      sag += '<div class="price">' + tl(w) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim</span>'
+      var w = benimFiyat(ev.price_try);
+      sag += '<div class="price">' + tl(w) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">' + indirimYazi() + '</span>' + premNot()
         + '<ul class="perks"><li>Kartınla öde, vade farksız 3 taksit</li><li>Kartını bir kez kaydet, sonraki seminerlere tek dokunuşla katıl</li><li>Seminer yapılmazsa ücret iadesi</li></ul>'
         + koltuk + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<button class="bbtn" id="al" type="button">Bilet al · ' + tl(w) + '</button>')
         + '<a class="bbtn sec" href="' + ac() + '">Uygulamada aç</a>' + erken
         + '<p class="fine">Ödeme lisanslı ödeme kuruluşunun güvenli ödeme sayfasında, 3D Secure ile yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. "Bilet al" düğmesine basarak <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a>\'nu ve <a href="mesafeli-satis.html">Mesafeli Satış Sözleşmesi</a>\'ni kabul etmiş olursunuz. <a href="iade-iptal.html">Teslimat ve İade Şartları</a></p><img src="img/odeme-logolari.svg" width="300" height="32" alt="Mastercard, Visa, American Express, Troy" style="display:block;max-width:100%;height:auto;margin:10px auto 0;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:border-box">';
     } else {
       // Web'e özel %10 (Berkay 10.12.2026): kartla ödeme açılmadan da web fiyatı biletin üstünde görünür, açılınca bu fiyattan satılır
-      sag += '<div class="price">' + tl(webFiyati(ev.price_try)) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim · kartla ödeme çok yakında</span>' + koltuk
+      sag += '<div class="price">' + tl(benimFiyat(ev.price_try)) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">' + indirimYazi() + ' · kartla ödeme çok yakında</span>' + premNot() + koltuk
         + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="' + ac() + '">Annebek uygulamasında bilet al</a>')
         + erken + '<div class="info" style="margin-top:14px">Kartla ödeme açıldığında bilet bu sayfadan %10 indirimli fiyatla ve vade farksız 3 taksitle alınır. Şimdilik bilet Annebek uygulamasında, uygulama fiyatıyla alınır.</div>';
     }
