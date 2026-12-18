@@ -1,6 +1,6 @@
 // Seminer sayfası: annebek.app/seminer.html?e=<etkinlik> (Berkay 09.12.2026)
 // - Ayrıntılar herkese açık (expert_events_list p_id).
-// - Ücretli seminer: web satışı açıksa (web_ticket_open, app_flags iyzico_seminer) web'e özel %10 indirimli bilet, kartla,
+// - Ücretli seminer: web satışı açıksa (web_ticket_open, app_flags tami_seminer) web'e özel %10 indirimli bilet, kartla (Tami ortak ödeme sayfası),
 //   vade farksız 3 taksit (odeme fonksiyonu 'seminer_baslat'). Kapalıyken "Annebek uygulamasında bilet al".
 // - Bilet aynı Annebek hesabına yazılır (supabase/web-bilet.sql): uygulama "Katıl" gösterir, tekrar ödeme istemez.
 // - Giriş: e-posta kodu (yeni hesap açılmaz; hesap uygulamada açılır).
@@ -154,15 +154,36 @@
     if ($('takvim')) $('takvim').onclick = takvim;
   }
 
-  function biletAl(s) {
-    var b = $('al');
+  // Ödeme kuruluşu annenin cep telefonunu ister (kayıtlı kart doğrulaması); hesapta yoksa bir kez sorulur, yalnız bu ödeme için gider.
+  function telefonSor(s, mesaj) {
+    var eski = $('telkutu'); if (eski) eski.remove();
+    var d = document.createElement('div'); d.id = 'telkutu'; d.className = 'info'; d.style.marginTop = '12px';
+    d.innerHTML = '<label for="tel" style="display:block;font-weight:700;margin-bottom:6px">Cep telefonunuz</label>'
+      + '<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px">'
+      + '<p class="fine" style="margin:6px 0 10px">Ödeme sayfasında kart doğrulaması için kullanılır.</p>'
+      + '<button class="bbtn" id="telgit" type="button">Ödemeye geç</button>';
+    if (mesaj) { var m = document.createElement('div'); m.className = 'warn2'; m.textContent = mesaj; d.insertBefore(m, d.firstChild); }
+    $('buy').appendChild(d);
+    $('tel').focus();
+    $('telgit').onclick = function () {
+      var t = ($('tel').value || '').replace(/\D/g, '').replace(/^90/, '').replace(/^0/, '');
+      if (!/^5\d{9}$/.test(t)) { $('tel').style.borderColor = '#B42318'; return; }
+      d.remove(); biletAl(s, '0' + t);
+    };
+  }
+
+  function biletAl(s, telefon) {
+    var b = $('al'), etiket = b ? b.textContent : '';
     if (b) { b.disabled = true; b.textContent = 'Ödeme sayfası açılıyor…'; }
-    fetch(A.url + '/functions/v1/odeme', { method: 'POST', headers: hdr(s.access_token), body: JSON.stringify({ action: 'seminer_baslat', event_id: id }) })
+    var govde = { action: 'seminer_baslat', event_id: id };
+    if (telefon) govde.telefon = telefon;
+    fetch(A.url + '/functions/v1/odeme', { method: 'POST', headers: hdr(s.access_token), body: JSON.stringify(govde) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._st = r.status; return j; }); })
       .then(function (j) {
         if (j.payment_url) { location.href = j.payment_url; return; }
         if (j._st === 401) { cikis(); return girisAc('al'); }
         if (j.zaten) return yukle();
+        if (j.telefon_gerekli) { if (b) { b.disabled = false; b.textContent = etiket; } return telefonSor(s, telefon ? j.error : ''); }
         if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; }
         var p = document.createElement('div'); p.className = 'warn2'; p.textContent = j.error || 'Ödeme başlatılamadı. Biraz sonra tekrar deneyin.';
         $('buy').insertBefore(p, $('buy').firstChild);
