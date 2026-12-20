@@ -1,0 +1,21 @@
+# Site güncellenince Bing (ChatGPT araması Bing dizinini kullanır), Yandex ve diğer IndexNow arama motorlarına
+# sitemap.xml'deki sayfaları bildirir; yapay zekâ asistanları yeni metni daha hızlı görür. Anahtar dosyası: /0f4d82e83f9ef25b6be3de750c6286ac.txt
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', 'llms.txt']
+  workflow_dispatch:
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: GitHub Pages yayınını bekle
+        run: sleep 90
+      - name: Sayfaları bildir
+        run: |
+          KEY=0f4d82e83f9ef25b6be3de750c6286ac
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]+["https://annebek.app/llms.txt"]))')
+          BODY=$(printf '{"host":"annebek.app","key":"%s","keyLocation":"https://annebek.app/%s.txt","urlList":%s}' "$KEY" "$KEY" "$URLS")
+          curl -sS -o /dev/null -w 'IndexNow: %{http_code}\n' -X POST -H 'Content-Type: application/json; charset=utf-8' --data "$BODY" https://api.indexnow.org/indexnow
