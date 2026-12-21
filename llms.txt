@@ -95,3 +95,7 @@ Annebek is a Turkish-language pregnancy and baby app for iPhone and Android, mad
 - [10 aylık bebek gelişimi](https://annebek.app/bebek-gelisimi/10-aylik-bebek.html)
 - [11 aylık bebek gelişimi](https://annebek.app/bebek-gelisimi/11-aylik-bebek.html)
 - [12 aylık bebek gelişimi](https://annebek.app/bebek-gelisimi/12-aylik-bebek.html)
+- [Doğum tarihi hesaplama](https://annebek.app/dogum-tarihi-hesaplama.html)
+- [Bebek persentil hesaplama (WHO)](https://annebek.app/persentil-hesaplama.html)
+- [Atak haftası hesaplama](https://annebek.app/atak-haftasi-hesaplama.html)
+- [Anlamlı bebek isimleri](https://annebek.app/bebek-isimleri.html)
