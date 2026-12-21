@@ -89,6 +89,12 @@ def uygulama_kutusu(baslik, metin, ct, resim='img/ekran-05.jpg'):
 
 
 URLS = []
+TARIH_TR = datetime.date.today().strftime('%d.%m.%Y')
+
+
+def kaynak(*k):
+    return f'<p class="fine kaynak"><b>Kaynaklar:</b> {", ".join(k)}. Son güncelleme: {TARIH_TR}.</p>'
+
 
 # ---------------- tarifler ----------------
 OGUN = {'kahvalti': 'Kahvaltı', 'ogle': 'Öğle yemeği', 'aksam': 'Akşam yemeği', 'ara': 'Ara öğün'}
@@ -274,7 +280,7 @@ for w in HAFTALAR:
              f'<section class="blk"><div class="wrap tarif"><div class="kutu"><h2>Bebeğinizde bu hafta</h2>{paragraflar(d["baby"])}</div>'
              f'<div class="kutu"><h2>Sizde bu hafta</h2>{paragraflar(d["mom"])}'
              + (f'<div class="not"><b>Bu haftanın önerisi:</b> {E(d["tip"])}</div>' if d.get('tip') else '')
-             + '<p class="fine">Bu sayfa genel bilgilendirme içindir, tıbbi tavsiye değildir. Kendinize ve bebeğinize özel sorular için doktorunuza danışın; acil durumlarda 112\'yi arayın.</p></div></div>'
+             + '<p class="fine">Bu sayfa genel bilgilendirme içindir, tıbbi tavsiye değildir. Kendinize ve bebeğinize özel sorular için doktorunuza danışın; acil durumlarda 112\'yi arayın.</p>' + kaynak('T.C. Sağlık Bakanlığı', 'Dünya Sağlık Örgütü (WHO)', 'ACOG', 'NHS') + '</div></div>'
              f'<div class="wrap"><div class="hnav">{nav}</div></div></section>'
              f'<section class="blk band"><div class="wrap"><div class="head"><span class="tag">Sık sorulanlar</span><h2>{w}. hafta hakkında</h2></div><div class="faq">'
              + ''.join(f'<details{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(faq)) + '</div></div></section>'
@@ -287,6 +293,17 @@ for w in HAFTALAR:
 
 # ---------------- bebek gelişimi (ay ay) ----------------
 WK = V['W']['WEEKS']
+DUZELT = {
+    "ilk günlerde doğum kilosunun %7-10'unu kaybetmesi normaldir.":
+        "ilk günlerde doğum kilosunun %7'sine kadar kaybetmesi beklenir; çoğu bebek 10-14. günde doğum kilosuna döner. Kayıp %10'a yaklaşırsa ya da 2 haftada doğum kilosuna dönmezse doktorunuza başvurun.",
+    'Düşmeler artar; çoğu zararsızdır.':
+        'Düşmeler artar; çoğu zararsızdır. Düştükten sonra kusma, aşırı uyku hâli, bilinç değişikliği ya da başta şişlik olursa hemen 112\'yi arayın.',
+}
+for _x in WK:
+    for _k, _v in list(_x.items()):
+        if isinstance(_v, str):
+            for _a, _b in DUZELT.items():
+                _x[_k] = _x[_k].replace(_a, _b)
 LEAPS = V['W']['LEAPS']
 
 
@@ -312,13 +329,13 @@ for m in range(1, 13):
     faq = [(f'{m} aylık bebek neler yapar?', ' '.join(x['happens'] for x in haft)),
            (f'{m} aylık bebekte neler beklenir?', ' '.join(x['expect'] for x in haft))]
     if atak:
-        faq.append((f'{m}. ayda atak haftası var mı?', ' '.join(f'{x["week"]}. hafta civarında {x["n"]}. atak görülebilir: {x["newSkills"]}' for x in atak)))
+        faq.append((f'{m}. ayda atak haftası var mı?', ' '.join(f'Atak haftaları yaygın bir yaklaşımdır ve her bebekte görülmez; {x["week"]}. hafta civarında {x["n"]}. atak görülebilir: {x["newSkills"]}' for x in atak)))
     govde = (f'<header class="hero tarifhero"><div class="wrap"><div>{kr}<span class="eyebrow">İlk yıl</span>'
              f'<h1>{m} aylık <em>bebek gelişimi</em></h1><p class="lead">{E(haft[0]["happens"])} Bebeğinizin bu aydaki gelişimi hafta hafta, atak haftaları ve evde deneyebileceğiniz küçük oyunlar.</p></div></div></header>'
              f'<section class="blk"><div class="wrap gelisim">{kart}</div>'
              + (f'<div class="wrap">{ak}</div>' if ak else '')
-             + '<div class="wrap"><p class="fine">Her bebek kendi hızında gelişir; burada yazanlar ortalamadır, tıbbi tavsiye değildir. Gelişimle ilgili endişeniz varsa doktorunuza danışın.</p>'
-             f'<div class="hnav">{nav}</div></div></section>'
+             + '<div class="wrap"><p class="fine">Her bebek kendi hızında gelişir; burada yazanlar ortalamadır, tıbbi tavsiye değildir. Gelişimle ilgili endişeniz varsa doktorunuza danışın.</p>' + kaynak('Dünya Sağlık Örgütü (WHO)', 'Amerikan Pediatri Akademisi (AAP)', 'CDC gelişim basamakları', 'NHS')
+             + f'<div class="hnav">{nav}</div></div></section>'
              f'<section class="blk band"><div class="wrap"><div class="head"><span class="tag">Sık sorulanlar</span><h2>{m} aylık bebek</h2></div><div class="faq">'
              + ''.join(f'<details{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(faq)) + '</div></div></section>'
              + uygulama_kutusu('Bebeğinizin gelişimini günü gününe takip edin',
@@ -341,10 +358,10 @@ TARIH_JS = ("function trTarih(d){return d.toLocaleDateString('tr-TR',{day:'numer
             "function gun(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}var GUN=864e5;")
 
 
-def arac_sayfasi(yol, baslik, aciklama, h1, eyebrow, lead, form, js, faq, ct, resim, kutu_b, kutu_m):
+def arac_sayfasi(yol, baslik, aciklama, h1, eyebrow, lead, form, js, faq, ct, resim, kutu_b, kutu_m, kaynak_satir=''):
     kr, kld = kirinti(h1.replace('<em>', '').replace('</em>', ''))
     govde = (f'<header class="hero tarifhero"><div class="wrap"><div>{kr}<span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p class="lead">{lead}</p></div></div></header>'
-             f'<section class="blk">{FORM_CSS}<div class="wrap"><div class="arac">{form}</div></div></section>'
+             f'<section class="blk">{FORM_CSS}<div class="wrap"><div class="arac">{form}{kaynak_satir}</div></div></section>'
              f'<script>{TARIH_JS}{js}</script>'
              '<section class="blk band"><div class="wrap"><div class="head"><span class="tag">Sık sorulanlar</span><h2>Merak edilenler</h2></div><div class="faq">'
              + ''.join(f'<details{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(faq)) + '</div></div></section>'
@@ -370,13 +387,14 @@ arac_sayfasi('dogum-tarihi-hesaplama.html', 'Doğum tarihi hesaplama ve gebelik 
              "if(g>=0&&w<=42){var tri=w<=13?'1. trimester':w<=27?'2. trimester':'3. trimester';h+='<p>Bugün <b>'+w+' hafta '+(d?d+' gün':'')+'</b> hamilesiniz ('+tri+', yaklaşık '+Math.min(9,Math.max(1,Math.round(w/4.33+0.5)))+'. ay). Doğuma '+(kalan>0?'yaklaşık <b>'+kalan+' gün</b> var.':'gün kalmadı; doktorunuzla görüşün.')+'</p>';"
              "if(w>=4&&w<=42)h+='<p><a href=\"hamilelik-haftasi/'+w+'-hafta.html\"><b>Hamileliğin '+w+'. haftası: bebeğinizde ve sizde neler oluyor →</b></a></p>';}"
              "else if(g<0)h+='<p>Seçtiğiniz tarih ileride; lütfen tarihi kontrol edin.</p>';"
-             "h+='<p class=\"fine\">Hesap Naegele kuralına göredir ve tahminidir; bebeklerin çok azı tam bu tarihte doğar. Kesin tarihi ultrason ölçümüyle doktorunuz belirler.</p>';o.className='sonuc on';o.innerHTML=h}",
+             "h+='<p class=\"fine\">Hesap Naegele kuralına göredir ve tahminidir; bebeklerin çok azı tam bu tarihte doğar. Kesin tarihi ultrason ölçümüyle doktorunuz belirler. Bu araç tıbbi tavsiye değildir.</p>';o.className='sonuc on';o.innerHTML=h}",
              [('Doğum tarihi nasıl hesaplanır?', 'Son adet tarihinizin ilk gününe 280 gün (40 hafta) eklenir. Buna Naegele kuralı denir. Döngünüz 28 günden uzun ya da kısaysa fark kadar ileri ya da geri kaydırılır.'),
               ('Gebelik haftası neye göre sayılır?', 'Gebelik haftası döllenmeden değil, son adet tarihinin ilk gününden itibaren sayılır. Bu yüzden ilk iki hafta aslında hamilelik başlamadan önceki dönemdir.'),
               ('Hesaplanan tarih kesin midir?', 'Hayır, tahminidir. Bebeklerin büyük kısmı 38 ile 42. haftalar arasında doğar. İlk trimesterde yapılan ultrason ölçümü tarihi daha doğru belirler.'),
               ('Kaç haftalık hamile kaç aylıktır?', 'Kabaca her 4,3 hafta bir aydır: 13. hafta 3. ayın sonu, 27. hafta 6. ayın sonu, 40. hafta 9. ayın sonudur.')],
              'seo-dogum-tarihi', 'img/ekran-03.jpg', 'Hamileliğinizi hafta hafta takip edin',
-             'Doğum tarihinizi Annebek\'e bir kez girin; her hafta bebeğinizin gelişimini, sizdeki değişiklikleri, kilo takibini ve hastane çantası listesini gösterelim. Ücretsizdir.')
+             'Doğum tarihinizi Annebek\'e bir kez girin; her hafta bebeğinizin gelişimini, sizdeki değişiklikleri, kilo takibini ve hastane çantası listesini gösterelim. Ücretsizdir.',
+             kaynak('Naegele kuralı', 'ACOG', 'T.C. Sağlık Bakanlığı'))
 
 arac_sayfasi('persentil-hesaplama.html', 'Bebek persentil hesaplama (WHO): kilo, boy, baş çevresi · Annebek',
              'Bebeğinizin kilo, boy ve baş çevresi persentilini Dünya Sağlık Örgütü (WHO) büyüme eğrilerine göre hesaplayın. 0-24 ay, kız ve erkek. Ücretsiz.',
@@ -402,16 +420,17 @@ arac_sayfasi('persentil-hesaplama.html', 'Bebek persentil hesaplama (WHO): kilo,
              "h+='<p class=\"fine\">Persentil tek başına sağlıklı ya da sağlıksız anlamına gelmez; önemli olan bebeğin kendi eğrisini izlemesidir. Prematüre bebeklerde düzeltilmiş yaş kullanılır. Bu araç tıbbi tavsiye değildir.</p>';o.innerHTML=h}",
              [('Persentil ne demek?', 'Persentil, bebeğinizin aynı yaştaki ve aynı cinsiyetteki 100 bebek içinde nerede durduğunu gösterir. 50. persentil ortalamadır; 25. persentil, bebeklerin 25\'inin sizinkinden daha hafif ya da kısa olduğu anlamına gelir.'),
               ('Kaçıncı persentil normaldir?', 'Genellikle 3. ile 97. persentil arası normal kabul edilir. Asıl önemli olan bebeğin zaman içinde kendi eğrisinde ilerlemesidir; iki ana çizgiyi birden kesen düşüş ya da artış doktorla konuşulmalıdır.'),
-              ('Hangi büyüme eğrisi kullanılıyor?', 'Dünya Sağlık Örgütü (WHO) 2006 Çocuk Büyüme Standartları kullanılır. Türkiye\'de aile hekimleri ve çocuk doktorları da bu eğrileri kullanır.'),
+              ('Hangi büyüme eğrisi kullanılıyor?', 'Dünya Sağlık Örgütü (WHO) 2006 Çocuk Büyüme Standartları kullanılır. Türkiye\'de de yaygın olarak kullanılır.'),
               ('Prematüre bebeğimin persentilini nasıl hesaplarım?', 'Prematüre bebeklerde genellikle 2 yaşına kadar düzeltilmiş yaş kullanılır: doğum tarihi yerine tahmini doğum tarihini girin. Annebek uygulaması düzeltilmiş yaşı kendisi hesaplar.')],
              'seo-persentil', 'img/ekran-02.jpg', 'Büyüme eğrisini her ölçümde otomatik görün',
-             'Annebek\'e ölçümleri girdiğinizde boy, kilo ve baş çevresi WHO eğrileri üzerinde grafik olarak gösterilir; prematüre bebeklerde düzeltilmiş yaş kendiliğinden hesaplanır. Ücretsizdir.')
+             'Annebek\'e ölçümleri girdiğinizde boy, kilo ve baş çevresi WHO eğrileri üzerinde grafik olarak gösterilir; prematüre bebeklerde düzeltilmiş yaş kendiliğinden hesaplanır. Ücretsizdir.',
+             kaynak('WHO Çocuk Büyüme Standartları (2006)'))
 
 LJS = json.dumps([[x['n'], x['week'], x['from'], x['to'], x['title'], x['newSkills']] for x in LEAPS], ensure_ascii=False)
 arac_sayfasi('atak-haftasi-hesaplama.html', 'Atak haftası hesaplama: bebeğim hangi atakta? · Annebek',
              'Bebeğinizin tahmini doğum tarihini girin; 10 atak haftasının tarihlerini, şu an hangi atakta olduğunu ve sıradaki atağı hemen görün. Ücretsiz.',
              'Atak haftası <em>hesaplama</em>', 'Ücretsiz araç',
-             'Atak haftaları doğum tarihine değil, tahmini doğum tarihine (miada) göre sayılır. Tarihi girin, bebeğinizin atak takvimini çıkaralım.',
+             'Atak haftaları The Wonder Weeks kitabıyla yaygınlaşmış, bilimsel dayanağı sınırlı bir yaklaşımdır ve tahmini doğum tarihine (miada) göre sayılır. Tarihi girin, bu yaklaşıma göre takvimi çıkaralım.',
              '<label for="tdt">Tahmini doğum tarihi (bilmiyorsanız doğum tarihi)</label><input type="date" id="tdt">'
              '<button type="button" id="hesapla">Hesapla</button><div class="sonuc" id="sonuc"></div>',
              'var LP=' + LJS + ';'
@@ -423,10 +442,11 @@ arac_sayfasi('atak-haftasi-hesaplama.html', 'Atak haftası hesaplama: bebeğim h
              "o.innerHTML='<p>'+bas+'</p>'+h+'<p class=\"fine\">Atak haftaları ortalamadır, her bebekte birkaç gün önce ya da sonra görülebilir. Bu araç tıbbi tavsiye değildir.</p>'}",
              [('Atak haftaları neye göre hesaplanır?', 'Atak haftaları bebeğin doğduğu günden değil, tahmini doğum tarihinden (miad) itibaren sayılır. 2 hafta erken doğan bir bebek atakları da yaklaşık 2 hafta geç yaşar.'),
               ('Kaç atak haftası vardır?', 'İlk 20 ayda 10 atak tanımlanır: yaklaşık 5, 8, 12, 19, 26, 37, 46, 55, 64 ve 75. haftalarda.'),
-              ('Atak haftasında bebek nasıl olur?', 'Daha çok ağlama, kucak isteme, sık emme ve kısa uykular sık görülür. Atak bittiğinde bebek genellikle yeni bir beceri kazanmış olur.'),
-              ('Atak haftaları bilimsel mi?', 'Atak haftaları "The Wonder Weeks" kitabıyla yaygınlaşmış bir yaklaşımdır ve her bebekte aynı zamanda görülmez. Bebeğinizde ateş, beslenmeyi reddetme ya da olağan dışı bir durum varsa bunu atağa bağlamadan doktorunuza danışın.')],
+              ('Atak haftasında bebek nasıl olur?', 'Bu yaklaşıma göre daha çok ağlama, kucak isteme, sık emme ve kısa uykular görülebilir. Bebekler yeni becerileri kendi hızlarında kazanır.'),
+              ('Atak haftaları bilimsel mi?', 'Atak haftaları The Wonder Weeks kitabıyla yaygınlaşmış bir yaklaşımdır. Bilimsel dayanağı sınırlıdır; tek bir küçük çalışmaya dayanır ve sonraki araştırmalarda doğrulanmamıştır. Her bebekte görülmez. Bebeğinizde ateş, beslenmeyi reddetme ya da olağan dışı bir durum varsa bunu atağa bağlamadan doktorunuza danışın.')],
              'seo-atak', 'img/ekran-02.jpg', 'Atak haftasından önce haber alın',
-             'Annebek bebeğinizin yaşını kendisi takip eder; atak haftası yaklaşırken haber verir, emzirme, uyku ve bez kayıtlarını tek dokunuşla tutar. Ücretsizdir.')
+             'Annebek bebeğinizin yaşını kendisi takip eder; atak haftası yaklaşırken haber verir, emzirme, uyku ve bez kayıtlarını tek dokunuşla tutar. Ücretsizdir.',
+             kaynak('van de Rijt ve Plooij, The Wonder Weeks'))
 
 # bebek isimleri
 CINS = {'kiz': 'Kız isimleri', 'erkek': 'Erkek isimleri', 'unisex': 'Hem kız hem erkek'}
