@@ -137,6 +137,7 @@
       sag += '<div class="ok2"><b>' + (ucretli ? 'Biletiniz hazır' : 'Kaydınız hazır') + '</b>' + esc(wd.charAt(0).toLocaleUpperCase('tr-TR') + wd.slice(1)) + ' ' + esc(hm) + ' · Annebek hesabınıza tanımlandı.</div>'
         + '<a class="bbtn" href="' + ac() + '">Uygulamada seminere katıl</a>'
         + '<button class="bbtn sec" id="takvim" type="button">Takvimime ekle</button>'
+        + '<a class="bbtn sec" href="' + esc(gtakvim()) + '" target="_blank" rel="noopener">Google Takvim\'e ekle</a>'
         + '<a class="bbtn sec" href="biletlerim.html">Biletlerim</a>'
         + '<p class="fine">Yayından önce hatırlatma bildirimi gelir. Uygulamaya ' + (s && s.email ? '<b>' + esc(s.email) + '</b> ile' : 'bileti aldığınız hesapla') + ' girin; tekrar ödeme istenmez.</p>';
     } else if (abonePencere) {
@@ -307,6 +308,16 @@
       .catch(function () { if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; } });
   }
 
+  // Google Takvim'e tek dokunuşla ekleme bağlantısı (Android'de doğrudan Google Takvim açılır)
+  function gtakvim(bt) {
+    var E = bt || ev, I = bt ? bt.event_id : id, AC = bt ? 'ac.html?e=' + encodeURIComponent(I) + '&t=' + encodeURIComponent(E.title || '') : ac();
+    var d = new Date(E.starts_at), e = new Date(d.getTime() + (E.duration_min || 60) * 60000);
+    var f = function (t) { return t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(E.title + ' · Annebek')
+      + '&dates=' + f(d) + '/' + f(e) + '&details=' + encodeURIComponent('Annebek uygulamasında canlı seminer. Katılmak için: https://annebek.app/' + AC)
+      + '&location=' + encodeURIComponent('Annebek uygulaması');
+  }
+
   function takvim(bt) {
     var E = bt || ev, I = bt ? bt.event_id : id, AC = bt ? 'ac.html?e=' + encodeURIComponent(I) + '&t=' + encodeURIComponent(E.title || '') : ac();
     var d = new Date(E.starts_at), e = new Date(d.getTime() + (E.duration_min || 60) * 60000);
@@ -357,7 +368,7 @@
         + '<div class="skuzman">' + esc(t.expert_name || '') + '</div>'
         + '<ul class="skbil"><li>' + IKON.takvim + esc(gun) + '</li><li>' + IKON.saat + esc(hm) + ' (Türkiye saati) · ' + (t.duration_min || 60) + ' dakika</li><li>' + IKON.yayin + fmt + ' yayın, Annebek uygulamasında</li></ul>'
         + '<dl class="bmeta"><div><dt>Bilet no</dt><dd>' + esc(t.bilet_no) + '</dd></div><div><dt>Kişi</dt><dd>1</dd></div><div><dt>Ödenen</dt><dd>' + tl(Number(t.price_try)) + '</dd></div><div><dt>Alındığı yer</dt><dd>' + esc(kanal[t.platform] || t.platform) + '</dd></div></dl>'
-        + (yakin ? '<div class="beylem"><a class="bbtn" href="' + acl + '">Uygulamada seminere katıl</a><button class="bbtn sec" type="button" data-tk="' + esc(t.event_id) + '">Takvimime ekle</button></div>' : '')
+        + (yakin ? '<div class="beylem"><a class="bbtn" href="' + acl + '">Uygulamada seminere katıl</a><button class="bbtn sec" type="button" data-tk="' + esc(t.event_id) + '">Takvimime ekle</button><a class="bbtn sec" href="' + esc(gtakvim(t)) + '" target="_blank" rel="noopener">Google Takvim\'e ekle</a></div>' : '')
         + '</div></article>';
     };
     box.innerHTML = '<div class="biletler">'
