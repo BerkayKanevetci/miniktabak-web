@@ -25,3 +25,11 @@ Metinler `src/legal.ts` içinden `npm run yasal-sayfalar` ile üretilir; elle d�
 
 ## C5 Lüks tasarım (13.12.2026)
 Tüm sayfalar `</head>` öncesinde `c5.css` (ve iki yazı tipi ön yüklemesi) yükler; yeni görünüm buradadır: başlık Fraunces, gövde Plus Jakarta Sans (`font/`, sitenin kendi içinden), tek gölge. Renkler 14.12.2026 Berkay kararıyla 1.12.2 renkleri (vurgu #D63C78, zemin #F7F5FA) ve 1.12.2 logosu. Sayfaların kendi stilleri yerinde durur, `c5.css` en son yüklenip üzerine yazar. Yeni sayfa eklenirse bu satırlar da eklenmeli; `kaynak/sayfalar.py` kendisi ekler. `404.html` mutlak yol (`/c5.css`) kullanır.
+
+## Yapay zekâ önerileri (20.12.2026)
+ChatGPT, Gemini, Perplexity gibi asistanlar Annebek'i doğru tanısın ve önersin diye:
+- `sss.html`: annelerin asistanlara sorduğu sorulara kısa cevaplar. `kaynak/yapay_zeka.py` ile üretilir (`sayfalar.py` sonunda kendisi de çalışır); sorular o dosyada.
+- Özellik sayfalarındaki "Sık sorulanlar" bölümlerinden FAQPage yapılandırılmış verisi aynı betikle eklenir (görünüm değişmez). Ana sayfadaki MobileApplication verisinde açıklama ve özellik listesi var; özellik eklenince güncelleyin.
+- `llms.txt`: yapay zekâ asistanları için sitenin kısa özeti. Yeni bölüm ya da sayfa eklenince güncelleyin.
+- `robots.txt`: yapay zekâ arama botlarına açık izin.
+- IndexNow: `.github/workflows/indexnow.yml`, main'e her yayında sitemap'teki sayfaları Bing/Yandex'e bildirir. Anahtar dosyası kökteki 32 haneli `.txt`; silmeyin.
