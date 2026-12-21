@@ -100,6 +100,12 @@
       + (ev.seminar ? '<p class="fine" style="margin:-6px 0 16px">Genel bilgilendirme semineridir. Kişiye özel teşhis ve tedavi yapılmaz.</p>' : '')
       + '<div class="info"><b>Nasıl katılırım?</b> ' + (ucretli ? 'Bileti aldıktan sonra' : 'Yerinizi ayırdıktan sonra') + ' "Uygulamada seminere katıl" düğmesi Annebek\'i açar. Yayın uygulamada yapılır; sorunuzu orada yazarsınız.</div></div>';
 
+    // ---------- Sepet (annebek.app/sepet.html?e=<id>; Tami şartı 21.12.2026: katalog -> sepet -> ödeme sayfası) ----------
+    if (window.SEPET) {
+      var satilir = ucretli && acik && !abonePencere && !(ev.i_joined || odeme === 'ok') && !(ev.capacity > 0 && ev.joined_count >= ev.capacity);
+      if (!satilir) { location.replace('seminer.html?e=' + encodeURIComponent(id) + (odeme ? '&odeme=' + encodeURIComponent(odeme) : '')); return; }
+      return sepetCiz(s, gun, hm, fmt, tur, alan);
+    }
     var sag = '';
     var biletli = ev.i_joined || (odeme === 'ok');
     if (odeme === 'iade') sag += '<div class="warn2">Bu seminere biletiniz zaten vardı ya da seminer sona erdi. Ödemeniz kartınıza iade edilecek.</div>';
@@ -132,9 +138,9 @@
       var w = webFiyati(ev.price_try);
       sag += '<div class="price">' + tl(w) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim</span>'
         + '<ul class="perks"><li>Kartınla öde, vade farksız 3 taksit</li><li>Kartını bir kez kaydet, sonraki seminerlere tek dokunuşla katıl</li><li>Seminer yapılmazsa ücret iadesi</li></ul>'
-        + koltuk + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<button class="bbtn" id="al" type="button">Bilet al · ' + tl(w) + '</button>')
+        + koltuk + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="sepet.html?e=' + encodeURIComponent(id) + '">Sepete ekle · ' + tl(w) + '</a>')
         + '<a class="bbtn sec" href="' + ac() + '">Uygulamada aç</a>' + erken
-        + '<p class="fine">Ödeme lisanslı bir ödeme kuruluşunun güvenli ödeme sayfasında, 3D Secure ile yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. "Bilet al" düğmesine basarak <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a>\'nu ve <a href="mesafeli-satis.html">Mesafeli Satış Sözleşmesi</a>\'ni kabul etmiş olursunuz. <a href="iade-iptal.html">Teslimat ve İade Şartları</a></p><img src="img/odeme-logolari.svg" width="300" height="32" alt="Mastercard, Visa, American Express, Troy" style="display:block;max-width:100%;height:auto;margin:10px auto 0;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:border-box">';
+        + '<p class="fine">Ödeme lisanslı bir ödeme kuruluşunun güvenli ödeme sayfasında, 3D Secure ile yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. Sepette "Ödemeye geç" düğmesine basarak <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a>\'nu ve <a href="mesafeli-satis.html">Mesafeli Satış Sözleşmesi</a>\'ni kabul etmiş olursunuz. <a href="iade-iptal.html">Teslimat ve İade Şartları</a></p><img src="img/odeme-logolari.svg" width="300" height="32" alt="Mastercard, Visa, American Express, Troy" style="display:block;max-width:100%;height:auto;margin:10px auto 0;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:border-box">';
     } else {
       // Web'e özel %10 (Berkay 10.12.2026): kartla ödeme açılmadan da web fiyatı biletin üstünde görünür, açılınca bu fiyattan satılır
       sag += '<div class="price">' + tl(webFiyati(ev.price_try)) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim · kartla ödeme çok yakında</span>' + koltuk
@@ -152,6 +158,52 @@
     if ($('kontrol')) $('kontrol').onclick = function () { girisAc('kontrol'); };
     if ($('cikis')) $('cikis').onclick = function () { cikis(); yukle(); };
     if ($('takvim')) $('takvim').onclick = takvim;
+  }
+
+  function sepetCiz(s, gun, hm, fmt, tur, alan) {
+    document.title = 'Sepetim · Annebek';
+    var af = anneFiyati(ev.price_try), wf = webFiyati(ev.price_try);
+    var sol = '<div><div class="crumb"><a href="uzman-seminerleri.html">Seminerler</a> / <a href="seminer.html?e=' + encodeURIComponent(id) + '">Seminer</a> / Sepetim</div>'
+      + '<ol class="adim"><li class="on">Sepet</li><li>Ödeme</li><li>Bilet</li></ol>'
+      + '<h1>Sepetim</h1>'
+      + '<div class="sepetkalem"><img src="' + esc(U.foto(uzman && uzman.photo_path)) + '" alt="">'
+      + '<div><div class="tagw"><span>' + tur + '</span><span>' + fmt + '</span></div>'
+      + '<b class="ad">' + esc(ev.title) + '</b>'
+      + '<small>' + esc(ev.expert_name) + (alan ? ' · ' + esc(alan) : '') + '</small>'
+      + '<small>' + esc(gun) + ' · ' + esc(hm) + ' · ' + ev.duration_min + ' dk</small>'
+      + '<div class="adet">Online seminer bileti · 1 kişilik</div></div>'
+      + '<div class="kfiyat">' + tl(wf) + '<s>' + tl(af) + '</s></div></div>'
+      + (ev.description ? '<p class="semdesc">' + esc(ev.description) + '</p>' : '')
+      + '<div class="info"><b>Ne alıyorum?</b> Bu seminere canlı katılım hakkı. Bilet Annebek hesabınıza tanımlanır; yayın Annebek uygulamasında yapılır. Seminer yapılmazsa ücret iade edilir.</div></div>';
+    var sag = '<h2 class="ozet">Sipariş özeti</h2>'
+      + '<div class="satir"><span>Seminer bileti × 1</span><span>' + tl(af) + '</span></div>'
+      + '<div class="satir ind"><span>Web\'e özel %10 indirim</span><span>−' + tl(Math.round((af - wf) * 100) / 100) + '</span></div>'
+      + '<div class="satir top"><span>Toplam</span><span>' + tl(wf) + '</span></div>';
+    if (!s) {
+      sag += '<p class="fine">Devam etmek için Annebek hesabınızla giriş yapın. Bilet bu hesaba tanımlanır.</p>'
+        + '<button class="bbtn" id="sgiris" type="button">Giriş yap ve devam et</button>';
+    } else {
+      sag += '<p class="hesapsat">' + esc(s.email || 'Annebek hesabı') + ' ile giriş yapıldı · <button type="button" id="cikis">Çıkış</button></p>'
+        + '<label for="tel" class="etiket">Cep telefonunuz</label>'
+        + '<input id="tel" class="girdi" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx">'
+        + '<p class="fine" style="margin-top:6px">Ödeme sayfasında kart doğrulaması için kullanılır.</p>'
+        + '<label class="onay"><input type="checkbox" id="sozlesme"> <span><a href="on-bilgilendirme.html" target="_blank">Ön Bilgilendirme Formu</a>\'nu ve <a href="mesafeli-satis.html" target="_blank">Mesafeli Satış Sözleşmesi</a>\'ni okudum, kabul ediyorum.</span></label>'
+        + '<button class="bbtn" id="al" type="button">Ödemeye geç · ' + tl(wf) + '</button>';
+    }
+    sag += '<p class="fine">Ödeme lisanslı bir ödeme kuruluşunun güvenli ödeme sayfasında, 3D Secure ile yapılır; kart bilgileriniz Annebek\'e gelmez. <a href="iade-iptal.html">Teslimat ve İade Şartları</a></p>'
+      + '<img src="img/odeme-logolari.svg" width="300" height="32" alt="Mastercard, Visa, American Express, Troy" class="sepetlogo">';
+    $('band').hidden = true;
+    box.innerHTML = sol + '<aside class="buy" id="buy">' + sag + '</aside>';
+    if ($('sgiris')) $('sgiris').onclick = function () { girisAc('sepet'); };
+    if ($('cikis')) $('cikis').onclick = function () { cikis(); yukle(); };
+    if ($('al')) $('al').onclick = function () {
+      var hata2 = $('serr'); if (hata2) hata2.remove();
+      var uyar = function (t) { var p = document.createElement('div'); p.id = 'serr'; p.className = 'warn2'; p.textContent = t; $('buy').insertBefore(p, $('al')); };
+      var t = ($('tel').value || '').replace(/\D/g, '').replace(/^90/, '').replace(/^0/, '');
+      if (t && !/^5\d{9}$/.test(t)) { $('tel').style.borderColor = '#B42318'; return uyar('Cep telefonunu 05xx xxx xx xx biçiminde yazın.'); }
+      if (!$('sozlesme').checked) return uyar('Devam etmek için sözleşmeleri onaylayın.');
+      biletAl(s, t ? '0' + t : '');
+    };
   }
 
   // Ödeme kuruluşu annenin cep telefonunu ister (kayıtlı kart doğrulaması); hesapta yoksa bir kez sorulur, yalnız bu ödeme için gider.
@@ -183,7 +235,7 @@
         if (j.payment_url) { location.href = j.payment_url; return; }
         if (j._st === 401) { cikis(); return girisAc('al'); }
         if (j.zaten) return yukle();
-        if (j.telefon_gerekli) { if (b) { b.disabled = false; b.textContent = etiket; } return telefonSor(s, telefon ? j.error : ''); }
+        if (j.telefon_gerekli) { if (b) { b.disabled = false; b.textContent = etiket; } if (window.SEPET && $('tel')) { $('tel').style.borderColor = '#B42318'; $('tel').focus(); var p0 = document.createElement('div'); p0.id = 'serr'; p0.className = 'warn2'; p0.textContent = j.error || 'Cep telefonunuzu yazın.'; $('buy').insertBefore(p0, b); return; } return telefonSor(s, telefon ? j.error : ''); }
         if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; }
         var p = document.createElement('div'); p.className = 'warn2'; p.textContent = j.error || 'Ödeme başlatılamadı. Biraz sonra tekrar deneyin.';
         $('buy').insertBefore(p, $('buy').firstChild);
@@ -210,7 +262,7 @@
   function girisAc(neden) {
     bekleyen = neden; gHata('');
     $('gform1').hidden = false; $('gform2').hidden = true;
-    $('gtext').textContent = 'Uygulamada kullandığınız e-postayı yazın, size giriş kodu gönderelim.' + (neden === 'al' ? ' Bilet bu hesaba tanımlanır.' : '');
+    $('gtext').textContent = 'Uygulamada kullandığınız e-postayı yazın, size giriş kodu gönderelim.' + (neden === 'al' || neden === 'sepet' ? ' Bilet bu hesaba tanımlanır.' : '');
     g.hidden = false; setTimeout(function () { $('gmail').focus(); }, 50);
   }
   function girisKapat() { g.hidden = true; }
