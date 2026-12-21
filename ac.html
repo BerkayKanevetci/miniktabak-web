@@ -54,11 +54,14 @@ p{color:var(--sub);margin:6px 0}
   var k = (q.get('k') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
   if (k.length < 4) k = '';
   var t = (q.get('t') || '').slice(0, 80);
-  var path = u ? 'uzman/' + u + (k ? '?k=' + k : '') : e ? 'etkinlik/' + e : s ? 'soru/' + s : k ? 'davet/' + k : '';
+  // Gece 3 Kulübü davet bağlantısı (21.12): annebek.app/gece → ac?oda=gece → miniktabak://gece-kulubu
+  var gece = q.get('oda') === 'gece';
+  var path = gece ? 'gece-kulubu' : u ? 'uzman/' + u + (k ? '?k=' + k : '') : e ? 'etkinlik/' + e : s ? 'soru/' + s : k ? 'davet/' + k : '';
   var kick = document.getElementById('kick'), title = document.getElementById('title'), desc = document.getElementById('desc');
   if (u) { kick.textContent = 'UZMANA DANIŞ'; title.textContent = t || 'Uzman randevusu'; desc.textContent = 'Online görüşme için randevu al, soru-cevap etkinliklerine katıl.'; }
   if (e) { kick.textContent = 'ETKİNLİK'; title.textContent = t || 'Annebek etkinliği'; desc.textContent = 'Etkinliğin ayrıntıları ve katılım Annebek uygulamasında.'; }
   if (s) { kick.textContent = 'SORU-CEVAP'; title.textContent = t || 'Uzmanla canlı soru-cevap'; desc.textContent = 'Kayıt ve katılım bağlantısı Annebek uygulamasında.'; }
+  if (gece) { kick.textContent = 'GECE 3 KULÜBÜ'; title.textContent = 'Uyanık annelerin gizli kulübü'; desc.textContent = "Her gece 22:00'de kapı aralanıyor. Bebeğini emzirirken, uyuturken seninle aynı saatte uyanık annelerle sohbet et."; }
   if (k) {
     if (!u) { kick.textContent = 'DAVET'; title.textContent = "Annebek'e davetlisin"; desc.textContent = 'Bebek takibi, uzmanlar ve annelerle buluşmalar Annebek uygulamasında. Katılırken davet kodunu yaz.'; }
     document.getElementById('kod').style.display = 'block';
