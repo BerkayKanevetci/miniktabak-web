@@ -39,7 +39,10 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:6px 4px
   }catch(e){fail('Bağlantı okunamadı.');return}
   if(!s||s.v!==1||!Array.isArray(s.d)){fail('Bağlantı okunamadı.');return}
   if(Date.now()>s.x){fail('Bu bağlantının süresi doldu. Gönderen kişiden yeni bir bağlantı isteyebilirsin.');return}
-  var d=s.d,n=d.length,p=s.f.split('-').map(Number);
+  // Güvenlik (21.12.2026): bağlantıdaki veriler sayıya çevrilir, sayfaya yazı/kod olarak hiç girmez
+  if(!/^\d{4}-\d{1,2}-\d{1,2}$/.test(String(s.f))||!s.s||typeof s.s!=='object'||!isFinite(Number(s.x))){fail('Bağlantı okunamadı.');return}
+  s.d=s.d.slice(0,400).map(function(r){var o=[];for(var j=0;j<9;j++){var v=Number(Array.isArray(r)?r[j]:0);o.push(isFinite(v)?Math.max(0,Math.min(v,100000)):0)}return o});
+  var d=s.d,n=d.length,p=String(s.f).split('-').map(Number);
   function day(i){return new Date(p[0],p[1]-1,p[2]+i).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}
   function avg(k){var t=0;for(var i=0;i<n;i++)t+=d[i][k];return t/Math.max(1,n)}
   function n1(v){return (Math.round(v*10)/10).toLocaleString('tr-TR')}
