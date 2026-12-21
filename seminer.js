@@ -3,7 +3,7 @@
 // - Ücretli seminer: web satışı açıksa (web_ticket_open, app_flags tami_seminer) web'e özel %10 indirimli bilet, kartla (Tami ortak ödeme sayfası),
 //   12 taksite kadar (odeme fonksiyonu 'seminer_baslat'). Kapalıyken "Annebek uygulamasında bilet al".
 // - Bilet aynı Annebek hesabına yazılır (supabase/web-bilet.sql): uygulama "Katıl" gösterir, tekrar ödeme istemez.
-// - Giriş: e-posta kodu (yeni hesap açılmaz; hesap uygulamada açılır).
+// - Giriş: e-posta kodu; hesabı olmayan için hesap burada açılır (21.12.2026: Tami incelemesi, üye olmayan da ödeme sayfasına ulaşabilmeli).
 (function () {
   var A = window.ANNEBEK || {}, U = window.AnnebekUzman, esc = U.esc;
   var q = new URLSearchParams(location.search);
@@ -392,7 +392,7 @@
   function girisAc(neden) {
     bekleyen = neden; gHata('');
     $('gform1').hidden = false; $('gform2').hidden = true;
-    $('gtext').textContent = 'Uygulamada kullandığınız e-postayı yazın, size giriş kodu gönderelim.' + (neden === 'al' || neden === 'sepet' ? ' Bilet bu hesaba tanımlanır.' : neden === 'biletler' ? ' Bu hesaptaki biletleriniz görünür.' : '');
+    $('gtext').textContent = 'E-postanızı yazın, size giriş kodu gönderelim. Annebek hesabınız yoksa bu e-postayla hemen açılır; uygulamaya da aynı e-postayla girersiniz.' + (neden === 'al' || neden === 'sepet' ? ' Bilet bu hesaba tanımlanır.' : neden === 'biletler' ? ' Bu hesaptaki biletleriniz görünür.' : '');
     g.hidden = false; setTimeout(function () { $('gmail').focus(); }, 50);
   }
   function girisKapat() { g.hidden = true; }
@@ -405,13 +405,13 @@
     mail = $('gmail').value.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return gHata('Geçerli bir e-posta yazın.');
     var b = this.querySelector('button'); b.disabled = true; gHata('');
-    auth('otp', { email: mail, create_user: false }).then(function () {
+    auth('otp', { email: mail, create_user: true }).then(function () {
       $('gform1').hidden = true; $('gform2').hidden = false;
       $('gtext').textContent = mail + ' adresine gelen kodu yazın. Gelmediyse gereksiz klasörüne bakın.';
       setTimeout(function () { $('gkod').focus(); }, 50);
     }).catch(function (x) {
       if (x.status === 429) gHata('Çok sık denendi. Bir dakika sonra tekrar deneyin.');
-      else if (x.status === 422 || x.status === 400) gHata('Bu e-postayla Annebek hesabı bulunamadı. Önce uygulamadan üye olun, sonra aynı e-postayla girin.');
+      else if (x.status === 422 || x.status === 400) gHata('Bu e-postaya kod gönderilemedi. E-postayı kontrol edip tekrar deneyin.');
       else gHata('Kod gönderilemedi. Biraz sonra tekrar deneyin.');
     }).then(function () { b.disabled = false; });
   };
