@@ -329,6 +329,125 @@ for m in range(1, 13):
     sayfa(g_yol(m), baslik, aciklama, govde, (ld, kld))
 
 
+# ---------------- hesaplama araçları ve isimler ----------------
+A = json.load(open('kaynak/seo/arac-veri.json', encoding='utf-8'))
+FORM_CSS = ('<style>.arac{background:#fff;border-radius:24px;padding:24px 26px;box-shadow:0 6px 24px rgba(43,34,51,.07);max-width:760px;margin:0 auto}'
+            '.arac label{display:block;font-weight:700;margin:14px 0 6px}.arac input,.arac select{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #E6E0EC;border-radius:14px;font:inherit;font-size:16px;background:#fff}'
+            '.arac .iki{display:grid;grid-template-columns:1fr 1fr;gap:12px}.arac button{margin-top:18px;background:#D63C78;color:#fff;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}'
+            '.sonuc{margin-top:20px;display:none}.sonuc.on{display:block}.sonuc .buyuk{font-family:Fraunces,serif;font-size:34px;color:#D63C78;margin:4px 0}'
+            '.atak{padding:10px 14px;border-radius:14px;background:#F7F5FA;margin:8px 0}.atak.simdi{background:#FDF0F5;border:2px solid #D63C78}'
+            '@media(max-width:600px){.arac .iki{grid-template-columns:1fr}}</style>')
+TARIH_JS = ("function trTarih(d){return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}"
+            "function gun(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}var GUN=864e5;")
+
+
+def arac_sayfasi(yol, baslik, aciklama, h1, eyebrow, lead, form, js, faq, ct, resim, kutu_b, kutu_m):
+    kr, kld = kirinti(h1.replace('<em>', '').replace('</em>', ''))
+    govde = (f'<header class="hero tarifhero"><div class="wrap"><div>{kr}<span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p class="lead">{lead}</p></div></div></header>'
+             f'<section class="blk">{FORM_CSS}<div class="wrap"><div class="arac">{form}</div></div></section>'
+             f'<script>{TARIH_JS}{js}</script>'
+             '<section class="blk band"><div class="wrap"><div class="head"><span class="tag">Sık sorulanlar</span><h2>Merak edilenler</h2></div><div class="faq">'
+             + ''.join(f'<details{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(faq)) + '</div></div></section>'
+             + uygulama_kutusu(kutu_b, kutu_m, ct, resim))
+    app = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': h1.replace('<em>', '').replace('</em>', ''), 'url': SITE + yol,
+           'applicationCategory': 'HealthApplication', 'operatingSystem': 'Tarayıcı', 'inLanguage': 'tr',
+           'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TRY'}, 'publisher': {'@type': 'Organization', 'name': 'Annebek', 'url': SITE}}
+    fld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
+    sayfa(yol, baslik, aciklama, govde, (app, fld, kld))
+
+
+arac_sayfasi('dogum-tarihi-hesaplama.html', 'Doğum tarihi hesaplama ve gebelik haftası hesaplama · Annebek',
+             'Son adet tarihinizi girin; tahmini doğum tarihinizi, kaç haftalık hamile olduğunuzu, kaç aylık olduğunuzu ve hangi trimesterde olduğunuzu hemen öğrenin. Ücretsiz.',
+             'Doğum tarihi <em>hesaplama</em>', 'Ücretsiz araç',
+             'Son adet tarihinizi girin; tahmini doğum tarihinizi ve bugün kaç haftalık hamile olduğunuzu hesaplayalım. Sonuçtan o haftanın rehberine geçebilirsiniz.',
+             '<label for="sat">Son adet tarihinizin ilk günü</label><input type="date" id="sat">'
+             '<label for="dongu">Ortalama döngü süreniz</label><select id="dongu">' + ''.join(f'<option value="{g}"{" selected" if g == 28 else ""}>{g} gün</option>' for g in range(21, 36)) + '</select>'
+             '<button type="button" id="hesapla">Hesapla</button><div class="sonuc" id="sonuc"></div>',
+             "document.getElementById('hesapla').onclick=function(){var v=document.getElementById('sat').value,o=document.getElementById('sonuc');if(!v){o.className='sonuc on';o.innerHTML='Lütfen son adet tarihinizi seçin.';return}"
+             "var sat=gun(v),dg=+document.getElementById('dongu').value,dt=new Date(sat.getTime()+(280+dg-28)*GUN),bug=new Date();bug.setHours(0,0,0,0);"
+             "var g=Math.floor((bug-sat)/GUN)-(dg-28),w=Math.floor(g/7),d=g%7,kalan=Math.round((dt-bug)/GUN);"
+             "var h='<div>Tahmini doğum tarihiniz</div><div class=\"buyuk\">'+trTarih(dt)+'</div>';"
+             "if(g>=0&&w<=42){var tri=w<=13?'1. trimester':w<=27?'2. trimester':'3. trimester';h+='<p>Bugün <b>'+w+' hafta '+(d?d+' gün':'')+'</b> hamilesiniz ('+tri+', yaklaşık '+Math.min(9,Math.max(1,Math.round(w/4.33+0.5)))+'. ay). Doğuma '+(kalan>0?'yaklaşık <b>'+kalan+' gün</b> var.':'gün kalmadı; doktorunuzla görüşün.')+'</p>';"
+             "if(w>=4&&w<=42)h+='<p><a href=\"hamilelik-haftasi/'+w+'-hafta.html\"><b>Hamileliğin '+w+'. haftası: bebeğinizde ve sizde neler oluyor →</b></a></p>';}"
+             "else if(g<0)h+='<p>Seçtiğiniz tarih ileride; lütfen tarihi kontrol edin.</p>';"
+             "h+='<p class=\"fine\">Hesap Naegele kuralına göredir ve tahminidir; bebeklerin çok azı tam bu tarihte doğar. Kesin tarihi ultrason ölçümüyle doktorunuz belirler.</p>';o.className='sonuc on';o.innerHTML=h}",
+             [('Doğum tarihi nasıl hesaplanır?', 'Son adet tarihinizin ilk gününe 280 gün (40 hafta) eklenir. Buna Naegele kuralı denir. Döngünüz 28 günden uzun ya da kısaysa fark kadar ileri ya da geri kaydırılır.'),
+              ('Gebelik haftası neye göre sayılır?', 'Gebelik haftası döllenmeden değil, son adet tarihinin ilk gününden itibaren sayılır. Bu yüzden ilk iki hafta aslında hamilelik başlamadan önceki dönemdir.'),
+              ('Hesaplanan tarih kesin midir?', 'Hayır, tahminidir. Bebeklerin büyük kısmı 38 ile 42. haftalar arasında doğar. İlk trimesterde yapılan ultrason ölçümü tarihi daha doğru belirler.'),
+              ('Kaç haftalık hamile kaç aylıktır?', 'Kabaca her 4,3 hafta bir aydır: 13. hafta 3. ayın sonu, 27. hafta 6. ayın sonu, 40. hafta 9. ayın sonudur.')],
+             'seo-dogum-tarihi', 'img/ekran-03.jpg', 'Hamileliğinizi hafta hafta takip edin',
+             'Doğum tarihinizi Annebek\'e bir kez girin; her hafta bebeğinizin gelişimini, sizdeki değişiklikleri, kilo takibini ve hastane çantası listesini gösterelim. Ücretsizdir.')
+
+arac_sayfasi('persentil-hesaplama.html', 'Bebek persentil hesaplama (WHO): kilo, boy, baş çevresi · Annebek',
+             'Bebeğinizin kilo, boy ve baş çevresi persentilini Dünya Sağlık Örgütü (WHO) büyüme eğrilerine göre hesaplayın. 0-24 ay, kız ve erkek. Ücretsiz.',
+             'Bebek persentil <em>hesaplama</em>', 'WHO büyüme eğrileri',
+             'Doğum tarihini, cinsiyeti ve ölçümü girin; bebeğinizin Dünya Sağlık Örgütü (WHO) eğrisinde hangi persentilde olduğunu gösterelim.',
+             '<div class="iki"><div><label for="dt">Doğum tarihi</label><input type="date" id="dt"></div><div><label for="ot">Ölçüm tarihi</label><input type="date" id="ot"></div></div>'
+             '<div class="iki"><div><label for="cs">Cinsiyet</label><select id="cs"><option value="girl">Kız</option><option value="boy">Erkek</option></select></div>'
+             '<div><label for="ol">Ölçüm</label><select id="ol"><option value="weight">Kilo (kg)</option><option value="length">Boy (cm)</option><option value="head">Baş çevresi (cm)</option></select></div></div>'
+             '<label for="de">Değer</label><input type="text" id="de" inputmode="decimal" autocomplete="off" placeholder="Örneğin 7,4">'
+             '<button type="button" id="hesapla">Hesapla</button><div class="sonuc" id="sonuc"></div>',
+             'var LMS=' + json.dumps(A['LMS'], separators=(',', ':')) + ';'
+             "document.getElementById('ot').value=new Date().toISOString().slice(0,10);"
+             "function ncdf(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}"
+             "document.getElementById('hesapla').onclick=function(){var o=document.getElementById('sonuc');o.className='sonuc on';var a=document.getElementById('dt').value,b=document.getElementById('ot').value,"
+             "x=parseFloat(String(document.getElementById('de').value).replace(',','.')),m=document.getElementById('ol').value,c=document.getElementById('cs').value;"
+             "if(!a||!b||!(x>0)){o.innerHTML='Lütfen doğum tarihini, ölçüm tarihini ve değeri girin.';return}var ay=(gun(b)-gun(a))/GUN/30.4375;"
+             "if(ay<0||ay>24){o.innerHTML='Bu araç 0-24 ay arası içindir. Annebek uygulamasında 14 yaşa kadar büyüme takibi vardır.';return}"
+             "var R=LMS[m][c],i=0;while(i<R.length-2&&R[i+1][0]<ay)i++;var r0=R[i],r1=R[i+1],f=Math.max(0,Math.min(1,(ay-r0[0])/(r1[0]-r0[0]))),L=r0[1]+(r1[1]-r0[1])*f,M=r0[2]+(r1[2]-r0[2])*f,S=r0[3]+(r1[3]-r0[3])*f;"
+             "var z=L?(Math.pow(x/M,L)-1)/(L*S):Math.log(x/M)/S,p=ncdf(z)*100,birim=m=='weight'?'kg':'cm',ad={weight:'kilosu',length:'boyu',head:'baş çevresi'}[m];"
+             "var ps=p<0.1?'0,1’in altında':p>99.9?'99,9’un üstünde':(Math.round(p*10)/10).toString().replace('.',',');"
+             "var h='<div>Bebeğinizin '+ad+'</div><div class=\"buyuk\">'+ps+'. persentil</div><p>'+Math.floor(ay)+' aylık '+(c=='girl'?'kız':'erkek')+' bebeklerin ortalaması (50. persentil) yaklaşık <b>'+(Math.round(M*10)/10).toString().replace('.',',')+' '+birim+'</b>. Bebeğiniz 100 bebekten yaklaşık '+Math.max(0,Math.min(100,Math.round(p)))+' tanesinden daha '+(m=='weight'?'ağır':m=='length'?'uzun':'büyük')+'.</p>';"
+             "if(p<3||p>97)h+='<p><b>Not:</b> Sonuç 3. persentilin altında ya da 97. persentilin üstünde. Tek ölçüm bir şey söylemez; bebeğinizin eğrisini doktorunuzla birlikte değerlendirin.</p>';"
+             "h+='<p class=\"fine\">Persentil tek başına sağlıklı ya da sağlıksız anlamına gelmez; önemli olan bebeğin kendi eğrisini izlemesidir. Prematüre bebeklerde düzeltilmiş yaş kullanılır. Bu araç tıbbi tavsiye değildir.</p>';o.innerHTML=h}",
+             [('Persentil ne demek?', 'Persentil, bebeğinizin aynı yaştaki ve aynı cinsiyetteki 100 bebek içinde nerede durduğunu gösterir. 50. persentil ortalamadır; 25. persentil, bebeklerin 25\'inin sizinkinden daha hafif ya da kısa olduğu anlamına gelir.'),
+              ('Kaçıncı persentil normaldir?', 'Genellikle 3. ile 97. persentil arası normal kabul edilir. Asıl önemli olan bebeğin zaman içinde kendi eğrisinde ilerlemesidir; iki ana çizgiyi birden kesen düşüş ya da artış doktorla konuşulmalıdır.'),
+              ('Hangi büyüme eğrisi kullanılıyor?', 'Dünya Sağlık Örgütü (WHO) 2006 Çocuk Büyüme Standartları kullanılır. Türkiye\'de aile hekimleri ve çocuk doktorları da bu eğrileri kullanır.'),
+              ('Prematüre bebeğimin persentilini nasıl hesaplarım?', 'Prematüre bebeklerde genellikle 2 yaşına kadar düzeltilmiş yaş kullanılır: doğum tarihi yerine tahmini doğum tarihini girin. Annebek uygulaması düzeltilmiş yaşı kendisi hesaplar.')],
+             'seo-persentil', 'img/ekran-02.jpg', 'Büyüme eğrisini her ölçümde otomatik görün',
+             'Annebek\'e ölçümleri girdiğinizde boy, kilo ve baş çevresi WHO eğrileri üzerinde grafik olarak gösterilir; prematüre bebeklerde düzeltilmiş yaş kendiliğinden hesaplanır. Ücretsizdir.')
+
+LJS = json.dumps([[x['n'], x['week'], x['from'], x['to'], x['title'], x['newSkills']] for x in LEAPS], ensure_ascii=False)
+arac_sayfasi('atak-haftasi-hesaplama.html', 'Atak haftası hesaplama: bebeğim hangi atakta? · Annebek',
+             'Bebeğinizin tahmini doğum tarihini girin; 10 atak haftasının tarihlerini, şu an hangi atakta olduğunu ve sıradaki atağı hemen görün. Ücretsiz.',
+             'Atak haftası <em>hesaplama</em>', 'Ücretsiz araç',
+             'Atak haftaları doğum tarihine değil, tahmini doğum tarihine (miada) göre sayılır. Tarihi girin, bebeğinizin atak takvimini çıkaralım.',
+             '<label for="tdt">Tahmini doğum tarihi (bilmiyorsanız doğum tarihi)</label><input type="date" id="tdt">'
+             '<button type="button" id="hesapla">Hesapla</button><div class="sonuc" id="sonuc"></div>',
+             'var LP=' + LJS + ';'
+             "document.getElementById('hesapla').onclick=function(){var v=document.getElementById('tdt').value,o=document.getElementById('sonuc');o.className='sonuc on';if(!v){o.innerHTML='Lütfen tarihi seçin.';return}"
+             "var t=gun(v),bug=new Date();bug.setHours(0,0,0,0);var hf=(bug-t)/GUN/7,h='',simdi=null,sonraki=null;"
+             "LP.forEach(function(x){var a=new Date(t.getTime()+x[2]*7*GUN),b=new Date(t.getTime()+x[3]*7*GUN),s=hf>=x[2]&&hf<=x[3];if(s)simdi=x;if(!sonraki&&hf<x[2])sonraki=[x,a];"
+             "h+='<div class=\"atak'+(s?' simdi':'')+'\"><b>'+x[0]+'. atak ('+x[1]+'. hafta): '+x[4]+'</b><br>'+trTarih(a)+' – '+trTarih(b)+(s?' · <b>şu an</b>':'')+'<br><small>'+x[5]+'</small></div>'});"
+             "var bas=hf<0?'Bebeğiniz henüz doğmadı ya da tarih ileride.':'Bebeğiniz miadına göre <b>'+Math.floor(hf)+' haftalık</b>. '+(simdi?'Şu an <b>'+simdi[0]+'. atakta</b> ('+simdi[4]+').':'Şu an atak döneminde değil.')+(sonraki?' Sıradaki atak <b>'+trTarih(sonraki[1])+'</b> civarında başlar.':'');"
+             "o.innerHTML='<p>'+bas+'</p>'+h+'<p class=\"fine\">Atak haftaları ortalamadır, her bebekte birkaç gün önce ya da sonra görülebilir. Bu araç tıbbi tavsiye değildir.</p>'}",
+             [('Atak haftaları neye göre hesaplanır?', 'Atak haftaları bebeğin doğduğu günden değil, tahmini doğum tarihinden (miad) itibaren sayılır. 2 hafta erken doğan bir bebek atakları da yaklaşık 2 hafta geç yaşar.'),
+              ('Kaç atak haftası vardır?', 'İlk 20 ayda 10 atak tanımlanır: yaklaşık 5, 8, 12, 19, 26, 37, 46, 55, 64 ve 75. haftalarda.'),
+              ('Atak haftasında bebek nasıl olur?', 'Daha çok ağlama, kucak isteme, sık emme ve kısa uykular sık görülür. Atak bittiğinde bebek genellikle yeni bir beceri kazanmış olur.'),
+              ('Atak haftaları bilimsel mi?', 'Atak haftaları "The Wonder Weeks" kitabıyla yaygınlaşmış bir yaklaşımdır ve her bebekte aynı zamanda görülmez. Bebeğinizde ateş, beslenmeyi reddetme ya da olağan dışı bir durum varsa bunu atağa bağlamadan doktorunuza danışın.')],
+             'seo-atak', 'img/ekran-02.jpg', 'Atak haftasından önce haber alın',
+             'Annebek bebeğinizin yaşını kendisi takip eder; atak haftası yaklaşırken haber verir, emzirme, uyku ve bez kayıtlarını tek dokunuşla tutar. Ücretsizdir.')
+
+# bebek isimleri
+CINS = {'kiz': 'Kız isimleri', 'erkek': 'Erkek isimleri', 'unisex': 'Hem kız hem erkek'}
+bol = []
+for c in ('kiz', 'erkek', 'unisex'):
+    xs = sorted([x for x in A['NAMES'] if x['sex'] == c], key=lambda x: tr_sira(x['name']))
+    if xs:
+        bol.append(f'<section class="blk{" band" if len(bol) % 2 == 0 else ""}"><div class="wrap"><div class="head"><span class="tag">{len(xs)} isim</span><h2>{CINS[c]}</h2></div>'
+                   '<div class="more">' + ''.join(f'<a id="{slug(x["name"])}">{E(x["name"])}<small>{E(x["meaning"])}</small></a>' for x in xs) + '</div></div></section>')
+kr, kld = kirinti(('Hamilelik', 'hamilelik.html'), 'Anlamlı bebek isimleri')
+n_k = sum(1 for x in A['NAMES'] if x['sex'] == 'kiz'); n_e = sum(1 for x in A['NAMES'] if x['sex'] == 'erkek')
+govde = (f'<header class="hero tarifhero"><div class="wrap"><div>{kr}<span class="eyebrow">Hamilelik</span><h1>Anlamlı <em>bebek isimleri</em></h1>'
+         f'<p class="lead">{n_k} kız ve {n_e} erkek ismi, anlamlarıyla. Kısa, söylemesi kolay, Türkçede güzel duran isimler. Anlamlar yaygın kullanımlardır ve kaynaklara göre farklılık gösterebilir.</p></div></div></header>'
+         + ''.join(bol)
+         + uygulama_kutusu('İsim listenizi eşinizle birlikte seçin', 'Annebek\'te beğendiğiniz isimleri kaydedersiniz; hafta hafta hamilelik rehberi, doğum planı ve hastane çantası listesi de aynı uygulamada. Ücretsizdir.', 'seo-isim', 'img/ekran-03.jpg'))
+ild = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Anlamlı bebek isimleri', 'numberOfItems': len(A['NAMES']),
+       'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': f"{x['name']}: {x['meaning']}"} for i, x in enumerate(A['NAMES'])]}
+sayfa('bebek-isimleri.html', 'Anlamlı bebek isimleri: kız ve erkek isimleri ve anlamları · Annebek',
+      f'{n_k} kız ve {n_e} erkek bebek ismi ve anlamları: kısa, modern, Türkçe ve anlamlı isimler. Ada, Alya, Aylin, Aras, Atlas ve daha fazlası.', govde, (ild, kld))
+
+
 # ---------------- mevcut sayfalara bağlantı blokları ----------------
 def blok(dosya, ad, icerik, once='<section class="blk band"><div class="wrap"><div class="head"><span class="tag">Sık sorulanlar</span>'):
     s = open(dosya, encoding='utf-8').read()
@@ -345,6 +464,8 @@ blok('tarifler.html', 'aylar', '<section class="blk"><div class="wrap"><div clas
      + ''.join(f'<a href="{ay_hub(a)}">{ay_adi(a).capitalize()}<small>{sum(1 for r in R if uygun(r, a))} tarif</small></a>' for a in AYLAR) + '</div></div></section>')
 blok('hamilelik.html', 'haftalar', '<section class="blk"><div class="wrap"><div class="head"><span class="tag">Hafta hafta</span><h2>Hamileliğin her haftası</h2></div><div class="haftalar">'
      + ''.join(f'<a href="{h_yol(x)}">{x}</a>' for x in HAFTALAR) + '</div></div></section>')
+blok('hamilelik.html', 'araclar', '<section class="blk"><div class="wrap"><div class="head"><span class="tag">Ücretsiz araçlar</span><h2>Hesaplayın</h2></div><div class="more"><a href="dogum-tarihi-hesaplama.html">Doğum tarihi hesaplama<small>Son adet tarihine göre</small></a><a href="bebek-isimleri.html">Anlamlı bebek isimleri<small>Kız ve erkek</small></a></div></div></section>')
+blok('bebek-takibi.html', 'araclar', '<section class="blk"><div class="wrap"><div class="head"><span class="tag">Ücretsiz araçlar</span><h2>Hesaplayın</h2></div><div class="more"><a href="persentil-hesaplama.html">Persentil hesaplama<small>WHO kilo, boy, baş çevresi</small></a><a href="atak-haftasi-hesaplama.html">Atak haftası hesaplama<small>Bebeğim hangi atakta?</small></a></div></div></section>')
 blok('bebek-takibi.html', 'aylar', '<section class="blk"><div class="wrap"><div class="head"><span class="tag">Ay ay</span><h2>Bebeğinizin gelişimi ay ay</h2></div><div class="haftalar">'
      + ''.join(f'<a href="{g_yol(x)}">{x}</a>' for x in range(1, 13)) + '</div></div></section>')
 for f in ('tarifler.html', 'hamilelik.html', 'bebek-takibi.html'):
@@ -356,7 +477,7 @@ for f in ('tarifler.html', 'hamilelik.html', 'bebek-takibi.html'):
 # ---------------- site haritası ----------------
 sm = open('sitemap.xml', encoding='utf-8').read()
 sm = re.sub(r'\s*<!--seo-->.*?<!--/seo-->', '', sm, flags=re.S)
-oncelik = lambda u: '0.8' if u.startswith(('bebek-tarifleri/', 'hamilelik-haftasi/', 'bebek-gelisimi/')) else '0.6'
+oncelik = lambda u: '0.9' if u.endswith(('hesaplama.html', 'isimleri.html')) else '0.8' if u.startswith(('bebek-tarifleri/', 'hamilelik-haftasi/', 'bebek-gelisimi/')) else '0.6'
 ek = '\n  <!--seo-->\n' + '\n'.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{BUGUN}</lastmod><priority>{oncelik(u)}</priority></url>' for u in URLS) + '\n  <!--/seo-->'
 sm = sm.replace('\n</urlset>', ek + '\n</urlset>')
 open('sitemap.xml', 'w', encoding='utf-8').write(sm)
@@ -367,6 +488,7 @@ ll = re.sub(r'\n## Rehber sayfaları.*?(?=\n## |\Z)', '', ll, flags=re.S)
 ll = ll.rstrip() + ('\n\n## Rehber sayfaları\n'
                     + ''.join(f'- [{ay_adi(a).capitalize()} bebek tarifleri]({SITE}{ay_hub(a)})\n' for a in AYLAR)
                     + ''.join(f'- [Hamileliğin {w}. haftası]({SITE}{h_yol(w)})\n' for w in HAFTALAR)
-                    + ''.join(f'- [{m} aylık bebek gelişimi]({SITE}{g_yol(m)})\n' for m in range(1, 13)))
+                    + ''.join(f'- [{m} aylık bebek gelişimi]({SITE}{g_yol(m)})\n' for m in range(1, 13))
+                    + f'- [Doğum tarihi hesaplama]({SITE}dogum-tarihi-hesaplama.html)\n- [Bebek persentil hesaplama (WHO)]({SITE}persentil-hesaplama.html)\n- [Atak haftası hesaplama]({SITE}atak-haftasi-hesaplama.html)\n- [Anlamlı bebek isimleri]({SITE}bebek-isimleri.html)\n')
 open('llms.txt', 'w', encoding='utf-8').write(ll)
 print('seo:', len(URLS), 'sayfa')
