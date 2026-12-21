@@ -14,8 +14,8 @@
 </head><body>
 <div class="top" id="top"><div class="wrap">
 <a class="brand" href="./"><img src="img/ikon.png?v=6" alt=""><b>Anne<span>bek</span></b></a>
-<a class="mlogin" href="hesap/">Giriş yap</a><button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
-<nav><a href="index.html#ozellikler">Özellikler</a><a href="uzman-seminerleri.html" class=on>Seminerler</a><a href="index.html#uzmanlar">Uzmanlar</a><a href="uzman-ol.html">Uzman ol</a><a href="index.html#destek">Destek</a><a href="hesap/" class="login">Giriş yap</a></nav>
+<a class="mlogin" href="hesap/">Giriş yap</a><a class="sepetbtn" href="sepet.html" aria-label="Sepetim"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10 11 4M16.5 10 13 4"/><path d="M3 10h18"/><path d="M4.5 10l1.6 8.6A2 2 0 0 0 8.1 20.2h7.8a2 2 0 0 0 2-1.6L19.5 10"/><path d="M9.3 13.5v3.4M12 13.5v3.4M14.7 13.5v3.4"/></svg><span>Sepetim</span><b class="sepetsay" hidden>0</b></a><button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
+<nav><a href="index.html#ozellikler">Özellikler</a><a href="uzman-seminerleri.html" class=on>Seminerler</a><a href="index.html#uzmanlar">Uzmanlar</a><a href="uzman-ol.html">Uzman ol</a><a href="index.html#destek">Destek</a><a href="biletlerim.html">Biletlerim</a><a href="hesap/" class="login">Giriş yap</a></nav>
 </div></div>
 <header class="hero"><div class="wrap"><div><div class="crumb"><a href="./">Ana sayfa</a> / Uzman seminerleri</div><span class="eyebrow">Canlı</span><h1>Uzmanlarla <em>canlı buluşmalar</em></h1><p class="lead">Uyku danışmanları, emzirme danışmanları, diyetisyenler, psikologlar ve daha fazlası. Yazılı, sesli ya da görüntülü seminerlere katılın, sorunuzu yayında sorun.</p><div class="stores">
 <a class="store" href="https://apps.apple.com/tr/app/annebek-bebek-ve-anne/id6837655660"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>App Store'dan</small><b>İndirin</b></span></a>
@@ -23,7 +23,7 @@
 </div></div>
 <div class="heroimg"><div class="photo"><img src="img/hero-anne.jpg" alt="Bebeğiyle gülümseyen anne"></div></div></div></header>
 <section class="blk band" id="etkinlikler"><div class="wrap"><div class="head"><span class="tag">Yaklaşan etkinlikler</span><h2>Seminer takvimi</h2><p>Yerinizi ayırın, yayın başlamadan bildirim alın.</p></div>
-<div class="webind"><b class="yuzde">%10</b><span><b>Web'e özel %10 indirim.</b> Kartla ödeme açıldığında annebek.app'ten alınan seminer biletleri uygulamadaki fiyattan %10 ucuz ve vade farksız 3 taksitli olacak. Çok yakında.</span></div>
+<div class="webind"><b class="yuzde">%10</b><span><b>Web'e özel %10 indirim, Premium üyelere %15.</b> annebek.app'ten alınan seminer biletleri uygulamadaki fiyattan %10, Premium üyelere %15 ucuz; 12 taksite kadar seçenekli.</span></div>
 <div class="evs" id="ev-list"><div class="evempty" style="grid-column:1/-1">Etkinlikler yükleniyor…</div></div></div></section>
 <section class="blk"><div class="wrap"><div class="head"><span class="tag">Nasıl katılırım</span><h2>3 adımda seminere katılın</h2></div><div class="steps">
 <div class="step"><b class="n">1</b><h3>Etkinliği seçin</h3><p>Yukarıdaki listeden ya da uygulamada Uzmanlar &gt; Etkinlikler bölümünden.</p></div>
@@ -66,7 +66,9 @@
       var kind=v.meetup?'Annebek tanışma yayını':v.seminar?'Annebek Semineri':'Canlı soru-cevap';
       var fmt=v.format==='goruntulu'?'Görüntülü':v.format==='sesli'?'Sesli':'Yazılı';
       var free=!(v.price_try>0);
-      var price=free?'<span class="ucretsiz">Ücretsiz</span>':'<span>Ücretli</span><span class="web10">Web\'e özel %10 indirim</span>';
+      // Katalog (Tami şartı 21.12.2026): ücretli seminerde web fiyatı ve üstü çizili uygulama fiyatı görünür
+      var af=v.price_try>0?(Math.ceil(Math.round(v.price_try*110)/100)*100-1)/100:0,wf=Math.round(af*90)/100,tl=function(n){return n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL'};
+      var price=free?'<span class="ucretsiz">Ücretsiz</span>':'<span class="fiyat">'+tl(wf)+' <s>'+tl(af)+'</s></span><span class="web10">Web\'e özel %10 indirim</span><span class="fiyat">Premium üyelere %15</span>';
       // Abonelere özel seminer (10.12.2026): 48 saat kalana kadar yalnız aboneler, sonra boş yerler herkese biletle
       var subsAt=v.subs_only?new Date(v.subs_open_at||(new Date(v.starts_at).getTime()-48*3600e3)):null,subsWin=!!subsAt&&subsAt>new Date();
       if(v.subs_only)price='<span class="abone">Abonelere özel</span>'+(subsWin?'':price);
@@ -75,7 +77,7 @@
         seats='<div class="seats">'+(left?left+' yer kaldı · '+v.joined_count+' kişi kayıtlı':'Kontenjan doldu')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'}
       else if(v.joined_count>0)seats='<div class="seats">'+v.joined_count+' kişi kayıtlı</div>';
       var open=subsWin?(free?'':'<div class="seats">Boş yer kalırsa '+subsAt.toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' itibarıyla herkese biletle açılır</div>'):!v.subs_only&&v.public_open_at&&new Date(v.public_open_at)>new Date()?'<div class="seats">Kayıt '+new Date(v.public_open_at).toLocaleString('tr-TR',Object.assign({day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'},tz))+' tarihinde açılır</div>':'';
-      var cta=CTA?'<div class="evcta"><a href="'+(v.meetup?'hesap/':'seminer.html?e='+encodeURIComponent(v.id))+'">'+(v.meetup?'Katıl':subsWin?'Ayrıntılar':free?'Ayrıntılar ve katıl':'Ayrıntılar ve bilet')+'</a></div>':'';
+      var cta=CTA?'<div class="evcta"><a href="'+(v.meetup?'hesap/':(!free&&!subsWin?'sepet.html?e=':'seminer.html?e=')+encodeURIComponent(v.id))+'">'+(v.meetup?'Katıl':subsWin?'Ayrıntılar':free?'Ayrıntılar ve katıl':'Sepete ekle')+'</a></div>':'';
       return '<article class="ev'+(v.meetup?' ev-annebek':'')+'"><div class="when"><div class="day"><b>'+esc(day)+'</b><small>'+esc(mon)+'</small></div><div class="time"><b>'+esc(wd)+', '+esc(hm)+'</b>'+v.duration_min+' dakika</div>'+(v.meetup?'<img class="evfoto" src="img/ikon.png?v=6" alt="Annebek">':foto[v.expert_id]?'<a href="uzman.html?u='+encodeURIComponent(v.expert_id)+'" class="evfotoa"><img class="evfoto" src="'+esc(foto[v.expert_id])+'" alt="'+esc(v.expert_name)+'" loading="lazy"></a>':'')+'</div>'
         +'<div class="badges"><span>'+kind+'</span><span>'+fmt+'</span>'+price+'</div>'
         +'<h3>'+(v.meetup?esc(v.title):'<a class="evt" href="seminer.html?e='+encodeURIComponent(v.id)+'">'+esc(v.title)+'</a>')+'</h3><div class="who"><b>'+esc(v.expert_name)+'</b>'+(v.meetup?' · Annebek ekibiyle tanışın, soru ve önerilerinizi canlı anlatın':v.expert_title?' · '+esc(v.expert_title):'')+'</div>'
@@ -84,4 +86,5 @@
   }).catch(function(){empty('Etkinlikler şu an yüklenemedi. Uygulamada Uzmanlar &gt; Etkinlikler bölümüne bakabilirsiniz.')});
 })();
 </script>
+<script src="sepet-rozet.js"></script>
 </body></html>

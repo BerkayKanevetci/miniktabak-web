@@ -14,14 +14,14 @@ Depo > Settings > Pages > "Deploy from a branch" > `main` / `(root)`.
 - `hesap/`: uygulamanın web sürümü (annebek.app/hesap). minik-tabak deposundaki "Web hesabı" iş akışı otomatik günceller; elle düzenlemeyin.
 - `gizlilik.html`: gizlilik politikası (Play Console'a bu adres girilir)
 - `kosullar.html`: kullanım koşulları
-- `iletisim.html`, `on-bilgilendirme.html`, `mesafeli-satis.html`, `iade-iptal.html`: ödeme kuruluşu (iyzico/PayTR) başvurusu için yasal sayfalar. Elle düzenlenir; `[KÖŞELİ PARANTEZ]` alanları şirket kurulunca doldurulur.
+- `iletisim.html`, `on-bilgilendirme.html`, `mesafeli-satis.html`, `iade-iptal.html`: ödeme kuruluşu başvurusu için yasal sayfalar (sağlayıcı adı ve logosu yazılmaz). Elle düzenlenir; `[KÖŞELİ PARANTEZ]` alanları şirket kurulunca doldurulur.
 - `ac.html`: paylaşım bağlantıları (`?u=<uzman>` / `?e=<etkinlik>`); uygulama yüklüyse açar, değilse mağaza düğmeleri. Elle düzenlenir.
 - `ozet.html`: "Takip özetini paylaş" bağlantısı (`#<özet>`). Özet adresin # kısmında taşınır, sunucuya gitmez; 7 gün sonra açılmaz. Elle düzenlenir.
 
 Metinler `src/legal.ts` içinden `npm run yasal-sayfalar` ile üretilir; elle düzenlemeyin.
 
 ## Seminer sayfası (09.12.2026)
-`seminer.html?e=<etkinlik>` (seminer.js): ayrıntılar, uzman, kontenjan; ücretli seminerde bilet. Web satışı `app_flags.iyzico_seminer` açıkken web'e özel %10 indirim + vade farksız 3 taksit (minik-tabak `supabase/web-bilet.sql`, `functions/odeme` `seminer_baslat`), kapalıyken "Annebek uygulamasında bilet al". Giriş e-posta koduyla (yeni hesap açılmaz). Web bileti aynı hesaba yazılır; uygulama "Katıl" gösterir, tekrar ödeme istemez. Sayfa `kaynak/sayfalar.py` ile üretilir.
+`seminer.html?e=<etkinlik>` (seminer.js): ayrıntılar, uzman, kontenjan; ücretli seminerde bilet. Web satışı `app_flags.tami_seminer` açıkken (Tami Sanal POS ortak ödeme sayfası, dönüş `functions/tami-donus`) web'e özel %10 indirim + vade farksız 3 taksit (minik-tabak `supabase/web-bilet.sql`, `functions/odeme` `seminer_baslat`), kapalıyken "Annebek uygulamasında bilet al". Giriş e-posta koduyla (yeni hesap açılmaz). Web bileti aynı hesaba yazılır; uygulama "Katıl" gösterir, tekrar ödeme istemez. Sayfa `kaynak/sayfalar.py` ile üretilir.
 
 ## C5 Lüks tasarım (13.12.2026)
 Tüm sayfalar `</head>` öncesinde `c5.css` (ve iki yazı tipi ön yüklemesi) yükler; yeni görünüm buradadır: başlık Fraunces, gövde Plus Jakarta Sans (`font/`, sitenin kendi içinden), tek gölge. Renkler 14.12.2026 Berkay kararıyla 1.12.2 renkleri (vurgu #D63C78, zemin #F7F5FA) ve 1.12.2 logosu. Sayfaların kendi stilleri yerinde durur, `c5.css` en son yüklenip üzerine yazar. Yeni sayfa eklenirse bu satırlar da eklenmeli; `kaynak/sayfalar.py` kendisi ekler. `404.html` mutlak yol (`/c5.css`) kullanır.
