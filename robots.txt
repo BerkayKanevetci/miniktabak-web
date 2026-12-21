@@ -5,4 +5,25 @@ Disallow: /ozet.html
 Disallow: /ac.html
 Disallow: /video/
 
+# Yapay zekâ arama ve asistan botları: Annebek'i okuyup annelere önerebilsinler
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /hesap/
+Disallow: /ozet.html
+Disallow: /ac.html
+Disallow: /video/
+
 Sitemap: https://annebek.app/sitemap.xml

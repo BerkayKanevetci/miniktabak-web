@@ -17,7 +17,7 @@ FEATS = [('bebek-takibi.html', 'Bebek takibi', 'Emzirme, uyku, bez, büyüme'), 
          ('tarifler.html', 'Tarifler', '1.000+ yaşa uygun tarif'), ('anne-bul.html', 'Anne bul', 'Yakınınızdaki anneler'),
          ('uzman-seminerleri.html', 'Uzman seminerleri', 'Canlı soru-cevap')]
 
-def page(file, title, desc, on, body, image='img/paylasim.jpg', scripts=''):
+def page(file, title, desc, on, body, image='img/paylasim.jpg?v=6', scripts=''):
     return f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
@@ -188,3 +188,5 @@ open('seminer.html', 'w', encoding='utf-8').write(page('seminer.html', 'Seminer 
     'Annebek uzman semineri: tarih, saat, konu ve bilet. Yayın Annebek uygulamasında.', 'seminer', body,
     scripts='<script src="ayar.js"></script>\n<script src="uzman-ortak.js"></script>\n<script src="seminer.js"></script>'))
 print('ok')
+# Sık sorulanlar sayfası, FAQPage yapılandırılmış verisi ve alt bilgi bağlantısı (yapay zekâ önerileri için)
+import runpy; runpy.run_path(os.path.join('kaynak', 'yapay_zeka.py'))
