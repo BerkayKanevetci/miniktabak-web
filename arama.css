@@ -1,0 +1,29 @@
+/* Arama rehberi sayfaları (tarif, hamilelik haftası, bebek gelişimi) — kaynak/seo_sayfalar.py üretir */
+.tarifhero .wrap{grid-template-columns:1fr!important}
+.tarifhero h1{max-width:900px}
+.cips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cips span{background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--ink,#2B2233);box-shadow:0 2px 10px rgba(43,34,51,.06)}
+.tarif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.gelisim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kutu{background:#fff;border-radius:24px;padding:24px 26px;box-shadow:0 6px 24px rgba(43,34,51,.07)}
+.kutu h2{font-size:24px;margin:0 0 14px}.kutu h3{margin:8px 0 8px;font-size:20px}
+.kutu p{line-height:1.65}
+.malz{list-style:none;padding:0;margin:0}
+.malz li{padding:10px 0;border-bottom:1px solid #F0ECF4}.malz li:last-child{border:0}
+.malz b{color:#D63C78;font-weight:700;margin-right:4px}
+.adimlar{padding-left:22px;margin:0}.adimlar li{margin:0 0 12px;line-height:1.6}
+.not{background:#F7F5FA;border-radius:16px;padding:12px 16px;margin:12px 0;line-height:1.55}
+.not.uyari{background:#FDF0F5}
+.appbox{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.appbox img{width:100%;max-width:300px;justify-self:center;border-radius:28px}
+.appbox h2{margin:10px 0}
+.tlist{columns:2;column-gap:32px;padding-left:18px;margin:0}
+.tlist li{break-inside:avoid;margin:0 0 8px;line-height:1.45}
+.tlist small{color:var(--sub,#7A6F85)}
+.haftalar{display:flex;flex-wrap:wrap;gap:8px}
+.haftalar a{width:48px;height:48px;display:grid;place-items:center;background:#fff;border-radius:14px;text-decoration:none;color:var(--ink,#2B2233);font-weight:700;box-shadow:0 2px 10px rgba(43,34,51,.06)}
+.haftalar a.on,.haftalar a:hover{background:#D63C78;color:#fff}
+.hnav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.hnav a{font-weight:700;color:#D63C78;text-decoration:none}
+.alt-link{margin-top:16px}.alt-link a{font-weight:700;color:#D63C78;text-decoration:none}
+@media (max-width:800px){.tarif,.gelisim,.appbox{grid-template-columns:1fr}.tlist{columns:1}.appbox img{max-width:220px}}
