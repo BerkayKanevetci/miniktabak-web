@@ -20,9 +20,10 @@
     if (id) { degisti = SP.ekle(id); try { history.replaceState(null, '', 'sepet.html'); } catch (x) {} }
     else id = SP.liste()[0] || null;
   }
+  var BL = !!window.BILETLER; // Biletlerim sayfası
 
   function hata(t) { box.innerHTML = '<div class="semload">' + t + '<br><br><a href="uzman-seminerleri.html">Tüm seminerler</a></div>'; }
-  if (!id && !SP) return hata('Seminer bulunamadı.');
+  if (!id && !SP && !BL) return hata('Seminer bulunamadı.');
   if (!A.url || !A.key) return hata('Seminer bilgisi şu an yüklenemedi.');
 
   function hdr(tok) { return { apikey: A.key, Authorization: 'Bearer ' + (tok || A.key), 'Content-Type': 'application/json' }; }
@@ -60,21 +61,26 @@
 
   // ---------- Biçimler ----------
   var anneFiyati = function (u) { return u > 0 ? (Math.ceil(Math.round(u * 110) / 100) * 100 - 1) / 100 : 0; }; // uygulamadaki fiyat
-  var webFiyati = function (u) { return Math.round(anneFiyati(u) * 90) / 100; }; // web'e özel %10 (web_ticket_price ile aynı)
+  var indirim = 10; // web'e özel: herkese %10, Premium üyeye %15 (sunucu web_ticket_price_for ile aynı; oturumda my_web_discount)
+  var webFiyati = function (u) { return Math.round(anneFiyati(u) * (100 - indirim)) / 100; };
+  var indAd = function () { return indirim === 15 ? 'Premium\'a özel %15 indirim' : 'Web\'e özel %10 indirim'; };
   var tl = function (n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; };
   var ac = function () { return 'ac.html?e=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(ev.title || ''); };
 
   function yukle() {
+    if (BL) return biletlerYukle();
     if (SP && !id) { bosSepet(); return Promise.resolve(); }
     return oturum().then(function (s) {
       var liste = rpc('expert_events_list', { p_id: id }, s && s.access_token).catch(function (st) {
         if (s && st === 401) { cikis(); return rpc('expert_events_list', { p_id: id }); }
         throw st;
       });
-      return Promise.all([liste, rpc('web_ticket_open').catch(function () { return false; }), rpc('web_experts').catch(function () { return []; }), s]);
+      return Promise.all([liste, rpc('web_ticket_open').catch(function () { return false; }), rpc('web_experts').catch(function () { return []; }), s,
+        s ? rpc('my_web_discount', {}, s.access_token).catch(function () { return 10; }) : 10]);
     }).then(function (r) {
       ev = (r[0] || [])[0] || null;
       acik = r[1] === true;
+      indirim = r[4] === 15 ? 15 : 10;
       uzman = ev ? (r[2] || []).filter(function (x) { return x.id === ev.expert_id; })[0] || null : null;
       if (!ev) { if (SP) { SP.sil(id); id = null; return bosSepet('Sepetinizdeki seminer sona erdiği için sepetten çıkarıldı.'); } return hata('Bu seminer bulunamadı ya da sona erdi.'); }
       ciz(r[3]);
@@ -131,6 +137,7 @@
       sag += '<div class="ok2"><b>' + (ucretli ? 'Biletiniz hazır' : 'Kaydınız hazır') + '</b>' + esc(wd.charAt(0).toLocaleUpperCase('tr-TR') + wd.slice(1)) + ' ' + esc(hm) + ' · Annebek hesabınıza tanımlandı.</div>'
         + '<a class="bbtn" href="' + ac() + '">Uygulamada seminere katıl</a>'
         + '<button class="bbtn sec" id="takvim" type="button">Takvimime ekle</button>'
+        + '<a class="bbtn sec" href="biletlerim.html">Biletlerim</a>'
         + '<p class="fine">Yayından önce hatırlatma bildirimi gelir. Uygulamaya ' + (s && s.email ? '<b>' + esc(s.email) + '</b> ile' : 'bileti aldığınız hesapla') + ' girin; tekrar ödeme istenmez.</p>';
     } else if (abonePencere) {
       var acilisYazi = aboneAcilis.toLocaleString('tr-TR', Object.assign({ day: 'numeric', month: 'long', weekday: 'long', hour: '2-digit', minute: '2-digit' }, tz));
@@ -145,7 +152,7 @@
     } else {
       // Sepet her zaman görünür (Tami şartı 21.12.2026); ödeme kapalıyken sunucu ödemeyi başlatmaz, nedenini yazar
       var w = webFiyati(ev.price_try);
-      sag += '<div class="price">' + tl(w) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">Web\'e özel %10 indirim</span>'
+      sag += '<div class="price">' + tl(w) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">' + indAd() + '</span>' + (indirim === 15 ? '' : '<span class="ptag p15">Premium üyelere %15</span>')
         + '<ul class="perks"><li>Kartınla öde, tek çekim ya da 12 taksite kadar</li><li>Bilet anında Annebek hesabına tanımlanır</li><li>Seminer yapılmazsa ücret iadesi</li></ul>'
         + koltuk + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="sepet.html?e=' + encodeURIComponent(id) + '">Sepete ekle · ' + tl(w) + '</a>')
         + '<a class="bbtn sec" href="' + ac() + '">Uygulamada aç</a>' + erken
@@ -161,7 +168,7 @@
     if ($('al')) $('al').onclick = function () { s ? biletAl(s) : girisAc('al'); };
     if ($('kontrol')) $('kontrol').onclick = function () { girisAc('kontrol'); };
     if ($('cikis')) $('cikis').onclick = function () { cikis(); yukle(); };
-    if ($('takvim')) $('takvim').onclick = takvim;
+    if ($('takvim')) $('takvim').onclick = function () { takvim(); };
   }
 
   var IKON = {
@@ -185,7 +192,7 @@
     box.innerHTML = '<div class="sepetbos">' + adimlar(0)
       + (not ? '<div class="warn2">' + esc(not) + '</div>' : '')
       + '<div class="bosk"><span class="bosik">' + IKON.bilet + '</span><h1>Sepetiniz boş</h1>'
-      + '<p>Uzman seminerlerine göz atın, katılmak istediğiniz seminerin biletini sepete ekleyin. Web\'e özel %10 indirim sepette otomatik uygulanır.</p>'
+      + '<p>Uzman seminerlerine göz atın, katılmak istediğiniz seminerin biletini sepete ekleyin. Web\'e özel %10 indirim (Premium üyelere %15) sepette otomatik uygulanır.</p>'
       + '<a class="bbtn" href="uzman-seminerleri.html">Seminerlere göz at</a></div></div>';
   }
 
@@ -211,7 +218,7 @@
       + '<li>' + IKON.kisi + 'Online seminer bileti · 1 kişilik' + (kalan ? ' · <b>' + kalan + ' yer kaldı</b>' : '') + '</li>'
       + '</ul>'
       + '<div class="skalt"><span class="adetk">Adet <b>1</b></span><button type="button" class="kaldir" id="kaldir">Sepetten çıkar</button></div></div>'
-      + '<div class="kfiyat">' + tl(wf) + '<s>' + tl(af) + '</s><span class="ind10">%10 web indirimi</span></div>'
+      + '<div class="kfiyat">' + tl(wf) + '<s>' + tl(af) + '</s><span class="ind10">' + (indirim === 15 ? 'Premium %15' : '%10 web indirimi') + '</span></div>'
       + '</article>'
       + (ev.description ? '<div class="skdetay"><h2>Seminer hakkında</h2><p>' + esc(ev.description) + '</p>'
         + (ev.seminar ? '<p class="fine">Genel bilgilendirme semineridir. Kişiye özel teşhis ve tedavi yapılmaz.</p>' : '') + '</div>' : '')
@@ -226,7 +233,7 @@
       + '</div>';
     var sag = '<h2 class="ozet">Sipariş özeti</h2>'
       + '<div class="satir"><span>Seminer bileti × 1</span><span>' + tl(af) + '</span></div>'
-      + '<div class="satir ind"><span>Web\'e özel %10 indirim</span><span>−' + tl(ind) + '</span></div>'
+      + '<div class="satir ind"><span>' + indAd() + '</span><span>−' + tl(ind) + '</span></div>'
       + '<div class="satir"><span>Teslimat</span><span>Dijital · ücretsiz</span></div>'
       + '<div class="satir top"><span>Toplam</span><span>' + tl(wf) + '</span></div>'
       + '<p class="kdv">Tüm vergiler dahil. Tek çekim ya da 12 taksite kadar; taksit seçenekleri ödeme sayfasında gösterilir.</p>';
@@ -300,17 +307,72 @@
       .catch(function () { if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; } });
   }
 
-  function takvim() {
-    var d = new Date(ev.starts_at), e = new Date(d.getTime() + ev.duration_min * 60000);
+  function takvim(bt) {
+    var E = bt || ev, I = bt ? bt.event_id : id, AC = bt ? 'ac.html?e=' + encodeURIComponent(I) + '&t=' + encodeURIComponent(E.title || '') : ac();
+    var d = new Date(E.starts_at), e = new Date(d.getTime() + (E.duration_min || 60) * 60000);
     var f = function (t) { return t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
     var t = function (x) { return String(x || '').replace(/[\\;,]/g, function (c) { return '\\' + c; }).replace(/\r?\n/g, '\\n'); };
-    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Annebek//Seminer//TR', 'BEGIN:VEVENT', 'UID:' + id + '@annebek.app', 'DTSTAMP:' + f(new Date()),
-      'DTSTART:' + f(d), 'DTEND:' + f(e), 'SUMMARY:' + t(ev.title + ' · Annebek'), 'DESCRIPTION:' + t('Annebek uygulamasında. Katılmak için: https://annebek.app/' + ac()),
-      'URL:https://annebek.app/seminer.html?e=' + id, 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(ev.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Annebek//Seminer//TR', 'BEGIN:VEVENT', 'UID:' + I + '@annebek.app', 'DTSTAMP:' + f(new Date()),
+      'DTSTART:' + f(d), 'DTEND:' + f(e), 'SUMMARY:' + t(E.title + ' · Annebek'), 'DESCRIPTION:' + t('Annebek uygulamasında. Katılmak için: https://annebek.app/' + AC),
+      'URL:https://annebek.app/seminer.html?e=' + I, 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(E.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
     a.download = 'annebek-seminer.ics';
     document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- Biletlerim (annebek.app/biletlerim.html; Berkay 21.12.2026) ----------
+  function biletlerYukle() {
+    document.title = 'Biletlerim · Annebek';
+    return oturum().then(function (s) {
+      if (!s) {
+        box.innerHTML = '<div class="sepetbos">'
+          + '<div class="bosk"><span class="bosik">' + IKON.bilet + '</span><h1>Biletlerim</h1>'
+          + '<p>Aldığınız seminer biletlerini görmek için Annebek hesabınızla giriş yapın. Uygulamadan ya da siteden aldığınız biletlerin hepsi burada görünür.</p>'
+          + '<button class="bbtn" id="bgiris" type="button">Giriş yap</button></div></div>';
+        $('bgiris').onclick = function () { girisAc('biletler'); };
+        return;
+      }
+      return rpc('my_tickets', {}, s.access_token).catch(function (st) { if (st === 401) { cikis(); return biletlerYukle().then(function () { return null; }); } throw st; })
+        .then(function (l) { if (l) biletlerCiz(s, l); });
+    }).catch(function () { hata('Biletleriniz şu an yüklenemedi. Biraz sonra tekrar deneyin.'); });
+  }
+  function biletlerCiz(s, l) {
+    var simdi = Date.now();
+    var bitis = function (t) { return new Date(t.starts_at).getTime() + (t.duration_min || 60) * 60000; };
+    var yak = l.filter(function (t) { return bitis(t) > simdi && t.status === 'gecerli' && !t.cancelled; }).reverse();
+    var gec = l.filter(function (t) { return yak.indexOf(t) < 0; });
+    var kanal = { web: 'annebek.app', ios: 'App Store', android: 'Google Play' };
+    var kart = function (t, yakin) {
+      var d = new Date(t.starts_at);
+      var gun = d.toLocaleDateString('tr-TR', Object.assign({ day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }, tz));
+      var hm = d.toLocaleTimeString('tr-TR', Object.assign({ hour: '2-digit', minute: '2-digit' }, tz));
+      var fmt = t.format === 'goruntulu' ? 'Görüntülü' : t.format === 'sesli' ? 'Sesli' : 'Yazılı';
+      var durum = t.cancelled ? ['iptal', 'Seminer iptal edildi · ücret iade edilir'] : t.status === 'iade_edilecek' ? ['iade', 'İade ediliyor'] : t.status === 'iade_edildi' ? ['iade', 'İade edildi'] : yakin ? ['ok', 'Geçerli'] : ['gecti', 'Seminer tamamlandı'];
+      var acl = 'ac.html?e=' + encodeURIComponent(t.event_id) + '&t=' + encodeURIComponent(t.title || '');
+      return '<article class="bilet' + (yakin ? '' : ' eski') + '">'
+        + '<div class="btarih"><b>' + esc(d.toLocaleDateString('tr-TR', Object.assign({ day: 'numeric' }, tz))) + '</b><small>' + esc(d.toLocaleDateString('tr-TR', Object.assign({ month: 'short' }, tz))) + '</small><span>' + esc(hm) + '</span></div>'
+        + '<div class="bgovde"><span class="bdurum ' + durum[0] + '">' + durum[1] + '</span>'
+        + '<a class="ad" href="seminer.html?e=' + encodeURIComponent(t.event_id) + '">' + esc(t.title) + '</a>'
+        + '<div class="skuzman">' + esc(t.expert_name || '') + '</div>'
+        + '<ul class="skbil"><li>' + IKON.takvim + esc(gun) + '</li><li>' + IKON.saat + esc(hm) + ' (Türkiye saati) · ' + (t.duration_min || 60) + ' dakika</li><li>' + IKON.yayin + fmt + ' yayın, Annebek uygulamasında</li></ul>'
+        + '<dl class="bmeta"><div><dt>Bilet no</dt><dd>' + esc(t.bilet_no) + '</dd></div><div><dt>Kişi</dt><dd>1</dd></div><div><dt>Ödenen</dt><dd>' + tl(Number(t.price_try)) + '</dd></div><div><dt>Alındığı yer</dt><dd>' + esc(kanal[t.platform] || t.platform) + '</dd></div></dl>'
+        + (yakin ? '<div class="beylem"><a class="bbtn" href="' + acl + '">Uygulamada seminere katıl</a><button class="bbtn sec" type="button" data-tk="' + esc(t.event_id) + '">Takvimime ekle</button></div>' : '')
+        + '</div></article>';
+    };
+    box.innerHTML = '<div class="biletler">'
+      + '<div class="crumb"><a href="uzman-seminerleri.html">Seminerler</a> / Biletlerim</div>'
+      + '<div class="sepetbas"><h1>Biletlerim</h1><span>' + l.length + ' bilet</span></div>'
+      + '<p class="hesapsat" style="margin-top:0">' + esc(s.email || 'Annebek hesabı') + ' ile giriş yapıldı · <button type="button" id="cikis">Çıkış</button></p>'
+      + (l.length ? '' : '<div class="bosk"><span class="bosik">' + IKON.bilet + '</span><h2>Henüz biletiniz yok</h2><p>Bir seminer biletini aldığınızda burada görünür.</p><a class="bbtn" href="uzman-seminerleri.html">Seminerlere göz at</a></div>')
+      + (yak.length ? '<h2 class="bbas">Yaklaşan seminerler</h2>' + yak.map(function (t) { return kart(t, true); }).join('') : '')
+      + (gec.length ? '<h2 class="bbas">Geçmiş ve iade</h2>' + gec.map(function (t) { return kart(t, false); }).join('') : '')
+      + '<div class="info" style="margin-top:20px"><b>Nasıl katılırım?</b> Seminer saatinde "Uygulamada seminere katıl" düğmesi Annebek uygulamasını açar. Uygulamaya bu hesapla girin; tekrar ödeme istenmez. Yayından önce hatırlatma bildirimi gelir. Sorunuz olursa <a href="tel:+905323899859">0532 389 98 59</a> · <a href="mailto:miniktabak.app@gmail.com">miniktabak.app@gmail.com</a></div>'
+      + '</div>';
+    $('cikis').onclick = function () { cikis(); biletlerYukle(); };
+    Array.prototype.forEach.call(box.querySelectorAll('[data-tk]'), function (b) {
+      b.onclick = function () { var t = l.filter(function (x) { return x.event_id === b.getAttribute('data-tk'); })[0]; if (t) takvim(t); };
+    });
   }
 
   // ---------- E-posta koduyla giriş ----------
@@ -319,7 +381,7 @@
   function girisAc(neden) {
     bekleyen = neden; gHata('');
     $('gform1').hidden = false; $('gform2').hidden = true;
-    $('gtext').textContent = 'Uygulamada kullandığınız e-postayı yazın, size giriş kodu gönderelim.' + (neden === 'al' || neden === 'sepet' ? ' Bilet bu hesaba tanımlanır.' : '');
+    $('gtext').textContent = 'Uygulamada kullandığınız e-postayı yazın, size giriş kodu gönderelim.' + (neden === 'al' || neden === 'sepet' ? ' Bilet bu hesaba tanımlanır.' : neden === 'biletler' ? ' Bu hesaptaki biletleriniz görünür.' : '');
     g.hidden = false; setTimeout(function () { $('gmail').focus(); }, 50);
   }
   function girisKapat() { g.hidden = true; }
