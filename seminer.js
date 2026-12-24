@@ -292,12 +292,17 @@
   function biletAl(s, telefon) {
     var b = $('al'), etiket = b ? b.innerHTML : '';
     if (b) { b.disabled = true; b.textContent = 'Ödeme sayfası açılıyor…'; }
+    var bek = $('bekle');
+    if (!bek && b && b.parentNode) { bek = document.createElement('p'); bek.id = 'bekle'; bek.className = 'fine'; bek.setAttribute('role', 'status'); bek.style.cssText = 'margin:8px 0 0;text-align:center'; b.parentNode.insertBefore(bek, b.nextSibling); }
+    if (bek) bek.textContent = 'Güvenli ödeme sayfası açılıyor, birkaç saniye sürebilir. Lütfen bu sayfayı kapatmayın.';
+    var bekKaldir = function () { var x = $('bekle'); if (x) x.remove(); };
     var govde = { action: 'seminer_baslat', event_id: id };
     if (telefon) govde.telefon = telefon;
     fetch(A.url + '/functions/v1/odeme', { method: 'POST', headers: hdr(s.access_token), body: JSON.stringify(govde) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._st = r.status; return j; }); })
       .then(function (j) {
         if (j.payment_url) { location.href = j.payment_url; return; }
+        bekKaldir();
         if (j._st === 401) { cikis(); return girisAc('al'); }
         if (j.zaten) return yukle();
         if (j.telefon_gerekli) { if (b) { b.disabled = false; b.innerHTML = etiket; } if (window.SEPET && $('tel')) { $('tel').style.borderColor = '#B42318'; $('tel').focus(); var p0 = document.createElement('div'); p0.id = 'serr'; p0.className = 'warn2'; p0.textContent = j.error || 'Cep telefonunuzu yazın.'; $('buy').insertBefore(p0, b); return; } return telefonSor(s, telefon ? j.error : ''); }
@@ -305,8 +310,10 @@
         var p = document.createElement('div'); p.className = 'warn2'; p.textContent = j.error || 'Ödeme başlatılamadı. Biraz sonra tekrar deneyin.';
         $('buy').insertBefore(p, $('buy').firstChild);
       })
-      .catch(function () { if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; } });
+      .catch(function () { bekKaldir(); if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; } });
   }
+  // Ödeme sayfasından geri tuşuyla dönülürse düğme "açılıyor" hâlinde takılı kalmasın
+  window.addEventListener('pageshow', function (e) { if (e.persisted && $('bekle')) location.reload(); });
 
   // Google Takvim'e tek dokunuşla ekleme bağlantısı (Android'de doğrudan Google Takvim açılır)
   function gtakvim(bt) {
