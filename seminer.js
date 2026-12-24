@@ -1,7 +1,7 @@
 // Seminer sayfası: annebek.app/seminer.html?e=<etkinlik> (Berkay 09.12.2026)
 // - Ayrıntılar herkese açık (expert_events_list p_id).
 // - Ücretli seminer: web satışı açıksa (web_ticket_open, app_flags tami_seminer) web'e özel %10 indirimli bilet, kartla (Tami ortak ödeme sayfası),
-//   12 taksite kadar (odeme fonksiyonu 'seminer_baslat'). Kapalıyken "Annebek uygulamasında bilet al".
+//   tek çekim (odeme fonksiyonu 'seminer_baslat'). Kapalıyken "Annebek uygulamasında bilet al".
 // - Bilet aynı Annebek hesabına yazılır (supabase/web-bilet.sql): uygulama "Katıl" gösterir, tekrar ödeme istemez.
 // - Giriş: e-posta kodu; hesabı olmayan için hesap burada açılır (21.12.2026: Tami incelemesi, üye olmayan da ödeme sayfasına ulaşabilmeli).
 (function () {
@@ -154,7 +154,7 @@
       // Sepet her zaman görünür (Tami şartı 21.12.2026); ödeme kapalıyken sunucu ödemeyi başlatmaz, nedenini yazar
       var w = webFiyati(ev.price_try);
       sag += '<div class="price">' + tl(w) + '<s>' + tl(anneFiyati(ev.price_try)) + '</s></div><span class="ptag">' + indAd() + '</span>' + (indirim === 15 ? '' : '<span class="ptag p15">Premium üyelere %15</span>')
-        + '<ul class="perks"><li>Kartınla öde, tek çekim ya da 12 taksite kadar</li><li>Bilet anında Annebek hesabına tanımlanır</li><li>Seminer yapılmazsa ücret iadesi</li></ul>'
+        + '<ul class="perks"><li>Kartınla güvenle öde, tek çekim</li><li>Bilet anında Annebek hesabına tanımlanır</li><li>Seminer yapılmazsa ücret iadesi</li></ul>'
         + koltuk + (dolu ? '<button class="bbtn" disabled>Kontenjan doldu</button>' : '<a class="bbtn" href="sepet.html?e=' + encodeURIComponent(id) + '">Sepete ekle · ' + tl(w) + '</a>')
         + '<a class="bbtn sec" href="' + ac() + '">Uygulamada aç</a>' + erken
         + '<p class="fine">Ödeme lisanslı bir ödeme kuruluşunun güvenli ödeme sayfasında, 3D Secure ile yapılır. Bilet, Annebek hesabınıza tanımlanır; uygulamada tekrar ödeme istenmez. Sepette "Ödemeye geç" düğmesine basarak <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a>\'nu ve <a href="mesafeli-satis.html">Mesafeli Satış Sözleşmesi</a>\'ni kabul etmiş olursunuz. <a href="iade-iptal.html">Teslimat ve İade Şartları</a></p><img src="img/odeme-logolari.svg" width="300" height="32" alt="Mastercard, Visa, American Express, Troy" style="display:block;max-width:100%;height:auto;margin:10px auto 0;background:#fff;border-radius:10px;padding:6px 10px;box-sizing:border-box">';
@@ -237,7 +237,7 @@
       + '<div class="satir ind"><span>' + indAd() + '</span><span>−' + tl(ind) + '</span></div>'
       + '<div class="satir"><span>Teslimat</span><span>Dijital · ücretsiz</span></div>'
       + '<div class="satir top"><span>Toplam</span><span>' + tl(wf) + '</span></div>'
-      + '<p class="kdv">Tüm vergiler dahil. Tek çekim ya da 12 taksite kadar; taksit seçenekleri ödeme sayfasında gösterilir.</p>';
+      + '<p class="kdv">Tüm vergiler dahil. Ödeme tek çekimdir.</p>';
     if (!s) {
       sag += '<div class="girisk"><b>Giriş yapın</b><p>Bilet, Annebek uygulamasında kullandığınız hesaba tanımlanır. E-postanıza gelen kodla şifresiz giriş yapın.</p>'
         + '<button class="bbtn" id="sgiris" type="button">Giriş yap ve devam et</button></div>';
