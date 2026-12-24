@@ -303,31 +303,97 @@
     };
   }
 
+  // Ödeme sayfası açılırken bilet kartı (Berkay 24.12.2026 "B"): 350 ms'den kısa sürerse hiç görünmez,
+  // görünürse en az 600 ms kalır (göz kırpmasın). Hata/zaman aşımında kapanır, anlaşılır mesaj çıkar.
+  var BK_CSS = '#bk{position:fixed;inset:0;z-index:999;display:flex;align-items:flex-end;justify-content:center;background:rgba(43,34,64,.34);font-family:var(--bf);color:var(--ink);opacity:0;transition:opacity .22s ease}'
+    + '@supports (backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px)){#bk{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}'
+    + '#bk.on{opacity:1}#bk .bk-sh{background:var(--bg,#F7F5FA);width:100%;max-width:520px;border-radius:30px 30px 0 0;padding:12px 24px calc(36px + env(safe-area-inset-bottom));text-align:center;box-sizing:border-box;transform:translateY(24px);transition:transform .32s cubic-bezier(.2,.8,.2,1)}'
+    + '#bk.on .bk-sh{transform:none}@media (min-width:700px){#bk{align-items:center}#bk .bk-sh{border-radius:30px;padding-bottom:32px}}'
+    + '#bk .bk-g{width:40px;height:4px;border-radius:4px;background:var(--line,#E7E2EE);margin:0 auto 22px}'
+    + '#bk .bk-bil{background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(43,34,64,.05),0 14px 34px rgba(43,34,64,.08);padding:20px 22px 18px;text-align:left}'
+    + '#bk .bk-u{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}#bk .bk-u img{width:26px;height:26px;border-radius:8px}#bk .bk-u b{color:#D63C78;font-weight:800}'
+    + '#bk .bk-u em{margin-left:auto;font-style:normal;font-weight:600;font-size:11.5px;color:#D63C78;background:var(--soft,#FCE4EF);padding:4px 10px;border-radius:20px;white-space:nowrap}'
+    + '#bk .bk-ad{font-family:var(--hf);font-weight:500;font-size:23px;line-height:1.25;margin:18px 0 10px;letter-spacing:-.015em}'
+    + '#bk .bk-alt{display:flex;flex-direction:column;gap:3px;color:var(--sub,#776C80);font-size:13px}'
+    + '#bk .bk-kes{border-top:2px dashed var(--line,#E7E2EE);margin:16px -22px 14px;position:relative}'
+    + '#bk .bk-kes:before,#bk .bk-kes:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg,#F7F5FA)}#bk .bk-kes:before{left:-10px}#bk .bk-kes:after{right:-10px}'
+    + '#bk .bk-f{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--sub,#776C80)}#bk .bk-f b{font-size:19px;color:var(--ink)}'
+    + '#bk .bk-bar{height:3px;border-radius:3px;background:var(--line,#E7E2EE);margin:26px auto 18px;width:64%;overflow:hidden}'
+    + '#bk .bk-bar i{display:block;height:100%;width:42%;border-radius:3px;background:linear-gradient(90deg,transparent,#D63C78,transparent);animation:bkkay 1.5s ease-in-out infinite;will-change:transform}'
+    + '@keyframes bkkay{0%{transform:translateX(-100%)}100%{transform:translateX(240%)}}'
+    + '#bk h3{font-size:16px;font-weight:700;margin:0 0 6px}#bk p{color:var(--sub,#776C80);font-size:13.5px;margin:0}'
+    + '@media (prefers-reduced-motion:reduce){#bk,#bk .bk-sh{transition:none}#bk .bk-bar i{animation:none;transform:translateX(70%)}}';
+  var bk = { zam: 0, git: 0, acik: 0, el: null };
+  function bkGoster() {
+    if (bk.el) return;
+    if (!$('bkcss')) { var st = document.createElement('style'); st.id = 'bkcss'; st.textContent = BK_CSS; document.head.appendChild(st); }
+    var d = new Date(ev.starts_at);
+    var tarih = d.toLocaleDateString('tr-TR', Object.assign({ day: 'numeric', month: 'long' }, tz)) + ' · ' + d.toLocaleTimeString('tr-TR', Object.assign({ hour: '2-digit', minute: '2-digit' }, tz));
+    var el = document.createElement('div'); el.id = 'bk';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-busy', 'true'); el.setAttribute('aria-label', 'Güvenli ödemeye geçiyorsunuz');
+    el.innerHTML = '<div class="bk-sh"><div class="bk-g"></div><div class="bk-bil">'
+      + '<div class="bk-u"><img src="img/ikon.png?v=6" alt=""><span>Anne<b>bek</b></span><em>Seminer bileti</em></div>'
+      + '<div class="bk-ad">' + esc(ev.title) + '</div>'
+      + '<div class="bk-alt"><span>' + esc(ev.expert_name || '') + '</span><span>' + esc(tarih) + '</span></div>'
+      + '<div class="bk-kes"></div><div class="bk-f"><span>Toplam</span><b>' + tl(webFiyati(ev.price_try)) + '</b></div></div>'
+      + '<div class="bk-bar"><i></i></div><h3>Güvenli ödemeye geçiyorsunuz</h3>'
+      + '<p role="status">Birkaç saniye sürebilir, sayfayı kapatmayın.</p></div>';
+    document.body.appendChild(el); bk.el = el; bk.acik = Date.now();
+    el.offsetWidth; el.className = 'on';
+  }
+  function bkKapat() {
+    clearTimeout(bk.zam); bk.zam = 0;
+    var el = bk.el; bk.el = null; bk.acik = 0;
+    if (!el) return;
+    el.className = ''; setTimeout(function () { el.remove(); }, 230);
+  }
   function biletAl(s, telefon) {
     var b = $('al'), etiket = b ? b.innerHTML : '';
     if (b) { b.disabled = true; b.textContent = 'Ödeme sayfası açılıyor…'; }
-    var bek = $('bekle');
-    if (!bek && b && b.parentNode) { bek = document.createElement('p'); bek.id = 'bekle'; bek.className = 'fine'; bek.setAttribute('role', 'status'); bek.style.cssText = 'margin:8px 0 0;text-align:center'; b.parentNode.insertBefore(bek, b.nextSibling); }
-    if (bek) bek.textContent = 'Güvenli ödeme sayfası açılıyor, birkaç saniye sürebilir. Lütfen bu sayfayı kapatmayın.';
-    var bekKaldir = function () { var x = $('bekle'); if (x) x.remove(); };
+    var eski = $('serr'); if (eski) eski.remove();
+    clearTimeout(bk.zam); bk.zam = setTimeout(bkGoster, 350);
+    var bitti = false;
+    var uyar = function (t) {
+      bkKapat();
+      if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; }
+      var p = document.createElement('div'); p.id = 'serr'; p.className = 'warn2'; p.setAttribute('role', 'alert'); p.textContent = t;
+      var kutu = $('buy'); kutu.insertBefore(p, b && b.parentNode === kutu ? b : kutu.firstChild);
+      try { p.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {}
+    };
+    // Sunucu 25 sn'de cevap vermezse bekletme, anneye söyle
+    var ctl = window.AbortController ? new AbortController() : null;
+    var sure = setTimeout(function () { if (ctl) ctl.abort(); if (!bitti) { bitti = true; uyar('Ödeme sayfası şu an açılamadı. İnternet bağlantınızı kontrol edip "Tekrar dene"ye basın. Kartınızdan para çekilmedi.'); } }, 25000);
     var govde = { action: 'seminer_baslat', event_id: id };
     if (telefon) govde.telefon = telefon;
-    fetch(A.url + '/functions/v1/odeme', { method: 'POST', headers: hdr(s.access_token), body: JSON.stringify(govde) })
+    fetch(A.url + '/functions/v1/odeme', { method: 'POST', headers: hdr(s.access_token), body: JSON.stringify(govde), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._st = r.status; return j; }); })
       .then(function (j) {
-        if (j.payment_url) { location.href = j.payment_url; return; }
-        bekKaldir();
+        if (bitti) return; bitti = true; clearTimeout(sure);
+        if (j.payment_url) {
+          // Kart göründüyse en az 600 ms kalsın; ödeme sayfası 30 sn'de açılmazsa kart kapanır, mesaj çıkar
+          var git = function () {
+            location.href = j.payment_url;
+            clearTimeout(bk.git); bk.git = setTimeout(function () { if (document.visibilityState !== 'hidden') uyar('Ödeme sayfası açılamadı. İnternet bağlantınızı kontrol edip "Tekrar dene"ye basın. Kartınızdan para çekilmedi.'); }, 30000);
+          };
+          var kal = bk.acik ? 600 - (Date.now() - bk.acik) : 0;
+          return kal > 0 ? setTimeout(git, kal) : git();
+        }
+        bkKapat();
         if (j._st === 401) { cikis(); return girisAc('al'); }
         if (j.zaten) return yukle();
         if (j.telefon_gerekli) { if (b) { b.disabled = false; b.innerHTML = etiket; } if (window.SEPET && $('tel')) { $('tel').style.borderColor = '#B42318'; $('tel').focus(); var p0 = document.createElement('div'); p0.id = 'serr'; p0.className = 'warn2'; p0.textContent = j.error || 'Cep telefonunuzu yazın.'; $('buy').insertBefore(p0, b); return; } return telefonSor(s, telefon ? j.error : ''); }
-        if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; }
-        var p = document.createElement('div'); p.className = 'warn2'; p.textContent = j.error || 'Ödeme başlatılamadı. Biraz sonra tekrar deneyin.';
-        $('buy').insertBefore(p, $('buy').firstChild);
+        uyar(j.error || 'Ödeme başlatılamadı. Biraz sonra tekrar deneyin.');
       })
-      .catch(function () { bekKaldir(); if (b) { b.disabled = false; b.textContent = 'Tekrar dene'; } });
+      .catch(function () { if (bitti) return; bitti = true; clearTimeout(sure); uyar('Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip "Tekrar dene"ye basın. Kartınızdan para çekilmedi.'); });
   }
-  // Ödeme sayfasından geri tuşuyla dönülürse düğme "açılıyor" hâlinde takılı kalmasın
-  window.addEventListener('pageshow', function (e) { if (e.persisted && $('bekle')) location.reload(); });
+  // Ödeme sayfasından geri tuşuyla dönülürse kart ve "açılıyor" düğmesi asılı kalmasın
+  window.addEventListener('pagehide', function () { clearTimeout(bk.git); });
+  window.addEventListener('pageshow', function (e) {
+    clearTimeout(bk.git);
+    if (!e.persisted) return;
+    var x = $('bk'); if (x) x.remove(); bk.el = null; bk.acik = 0; clearTimeout(bk.zam);
+    var b = $('al'); if (b && b.disabled) location.reload();
+  });
 
   // Google Takvim'e tek dokunuşla ekleme bağlantısı (Android'de doğrudan Google Takvim açılır)
   function gtakvim(bt) {
