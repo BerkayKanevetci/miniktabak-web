@@ -197,6 +197,18 @@
       + '<a class="bbtn" href="uzman-seminerleri.html">Seminerlere göz at</a></div></div>';
   }
 
+  // Ödeme sayfasının adreslerini (DNS + bağlantı) ve ödeme fonksiyonunu anne sepetteyken önceden ısıt:
+  // bazı ağlarda DNS çözümü saniyeler sürüyor, "Ödemeye geç"e basınca beklenmesin.
+  function odemeIsit() {
+    [['preconnect', 'https://portal.tami.com.tr'], ['preconnect', 'https://paymentapi.tami.com.tr'], ['dns-prefetch', 'https://mp-sdk.masterpassturkiye.com']].forEach(function (x) {
+      var l = document.createElement('link'); l.rel = x[0]; l.href = x[1]; if (x[0] === 'preconnect') l.crossOrigin = 'anonymous'; document.head.appendChild(l);
+      if (x[0] === 'preconnect') { var l2 = document.createElement('link'); l2.rel = 'preconnect'; l2.href = x[1]; document.head.appendChild(l2); }
+    });
+    try { fetch(A.url + '/functions/v1/odeme', { method: 'OPTIONS' }).catch(function () {}); } catch (e) {}
+  }
+  var isitildi = 0;
+  function odemeIsitAra() { if (Date.now() - isitildi > 8000) { isitildi = Date.now(); odemeIsit(); } }
+
   function sepetCiz(s, gun, hm, fmt, tur, alan) {
     document.title = 'Sepetim · Annebek';
     var af = anneFiyati(ev.price_try), wf = webFiyati(ev.price_try), ind = Math.round((af - wf) * 100) / 100;
@@ -261,6 +273,8 @@
     $('kaldir').onclick = function () { if (window.AnnebekSepet) window.AnnebekSepet.sil(id); id = null; bosSepet(); };
     if ($('sgiris')) $('sgiris').onclick = function () { girisAc('sepet'); };
     if ($('cikis')) $('cikis').onclick = function () { cikis(); yukle(); };
+    odemeIsitAra();
+    ['tel', 'sozlesme', 'al'].forEach(function (k) { var e = $(k); if (e) { e.addEventListener('focus', odemeIsitAra); e.addEventListener('pointerdown', odemeIsitAra); e.addEventListener('change', odemeIsitAra); } });
     if ($('al')) $('al').onclick = function () {
       var hata2 = $('serr'); if (hata2) hata2.remove();
       var uyar = function (t) { var p = document.createElement('div'); p.id = 'serr'; p.className = 'warn2'; p.textContent = t; $('buy').insertBefore(p, $('al')); };
