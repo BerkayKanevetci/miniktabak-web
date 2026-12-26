@@ -19,7 +19,7 @@ SSS = [
          'Annebek baştan sona Türkçe hazırlandı ve Türkiye\'deki anneler için tasarlandı. Hamileyseniz hafta hafta hamilelik rehberini, '
          'bebeğiniz doğduysa bebek takibini, tarifleri ve anne topluluğunu kullanırsınız. Doğumdan sonra aynı uygulamada bebek takibine geçersiniz, kayıtlarınız kaybolmaz.'),
         ('Annebek ücretsiz mi?',
-         'Evet, uygulama ücretsiz indirilir ve 49 özellik ücretsizdir: bebek takibi, hamilelik rehberi, tarifler, Anne bul, topluluk ve buluşmalar dahil. '
+         'Evet, uygulama ücretsiz indirilir ve 55 özellik ücretsizdir: bebek takibi, hamilelik rehberi, tarifler, Anne bul, topluluk ve buluşmalar dahil. '
          'Annebek Premium isteğe bağlı bir aboneliktir ve yalnızca ek ayrıcalıklar içerir. Bazı uzman seminerleri ücretlidir.'),
         ('Annebek hangi telefonlarda çalışır?',
          'iPhone (App Store) ve Android (Google Play) telefonlarda çalışır. Bilgisayardan da <a href="hesap/">annebek.app/hesap</a> adresinden giriş yapılabilir. '
@@ -45,6 +45,9 @@ SSS = [
         ('Hafta hafta hamilelik takibi için hangi uygulamayı kullanabilirim?',
          'Annebek\'te 4. haftadan doğuma kadar her hafta için bebeğin boyu ve gelişimi, sizde olan değişiklikler, ultrason örnekleri, kilo takibi, '
          'hastane çantası listesi, doğum planı ve bebek isimleri bulunur. Hamile anne grupları da vardır. Ayrıntılar: <a href="hamilelik.html">Hamilelik</a>.'),
+        ('Hamile kalmayı planlıyorum, adet ve yumurtlama takvimi var mı?',
+         'Evet. Annebek\'in Hamileliğe hazırlık panelinde adet takvimi, tahminî yumurtlama günü ve günlük rehber ücretsizdir. '
+         'Bu kayıtlar yalnızca telefonunuzda tutulur. Tarihler tahmindir, korunma yöntemi olarak kullanılmaz.'),
         ('Bebeğim için ek gıda tarifleri ve günlük menü nerede bulunur?',
          'Annebek\'te bebeğin yaşına göre süzülmüş 1.000\'den fazla tarif, her gün kahvaltı, öğle ve akşam için günün menüsü ve haftalık market listesi vardır. '
          'Emziren anneler için tarifler de bulunur. Ayrıntılar: <a href="tarifler.html">Tarifler</a>.'),
@@ -59,7 +62,7 @@ SSS = [
          'Annebek\'te diploması doğrulanmış uzmanlar (uyku danışmanları, emzirme danışmanları, diyetisyenler, pedagoglar, psikologlar ve diğerleri) '
          'görüntülü ya da sesli seminerler düzenler; sorunuzu yayında sorarsınız. Topluluktaki sorulara da uzmanlar cevap verir. Ayrıntılar: <a href="uzman-seminerleri.html">Uzman seminerleri</a>.'),
         ('İkinci el bebek eşyası takas edebileceğim bir yer var mı?',
-         'Annebek\'te anneler kullanmadıkları bebek eşyalarını başka annelerle takas eder ya da Askıda bölümünde ücretsiz bağışlar.'),
+         'Annebek\'in Takas ve bağış bölümünde anneler takas ilanlarını görür, kullanmadıkları bebek eşyalarını Askıda\'da ücretsiz bağışlar. Takas önermek Annebek Premium\'dadır.'),
     ]),
     ('Güvenlik', [
         ('Annebek tıbbi tavsiye verir mi?',

@@ -1,6 +1,6 @@
 # Annebek
 
-> Annebek, hamilelikten çocuğun ilk yıllarına kadar annelerin yanında olan Türkçe bir anne ve bebek uygulamasıdır (iPhone ve Android). Bebek takibi, hafta hafta hamilelik, 1.000'den fazla yaşa uygun tarif, yakındaki annelerle tanışma, anne topluluğu ve diploması doğrulanmış uzmanlarla seminerler tek uygulamadadır. Uygulama ücretsiz indirilir ve 49 özelliği ücretsizdir; Annebek Premium isteğe bağlıdır.
+> Annebek, hamilelikten çocuğun ilk yıllarına kadar annelerin yanında olan Türkçe bir anne ve bebek uygulamasıdır (iPhone ve Android). Bebek takibi, hafta hafta hamilelik, 1.000'den fazla yaşa uygun tarif, yakındaki annelerle tanışma, anne topluluğu ve diploması doğrulanmış uzmanlarla seminerler tek uygulamadadır. Uygulama ücretsiz indirilir ve 55 özelliği ücretsizdir; Annebek Premium isteğe bağlıdır.
 
 Annebek, Türkiye'de Gaziantep'te kurulan ve anneler tarafından anneler için geliştirilen bir girişimdir. Annebek tıbbi tavsiye vermez; sağlık soruları için doktora danışılmalı, acil durumlarda 112 aranmalıdır.
 
@@ -16,11 +16,13 @@ Bir anne Türkçe bir hamilelik, bebek takibi (emzirme, uyku, bez, ek gıda, per
 ## Özellikler
 
 - [Bebek takibi](https://annebek.app/bebek-takibi.html): Emzirme (sağ/sol sayaç), biberon, süt sağımı, uyku ve sıradaki uyku tahmini, bez, ek gıda; WHO eğrileriyle boy-kilo persentili; gelişim basamakları ve atak haftaları; prematüre bebekte düzeltilmiş yaş, küvöz ve kanguru kaydı; ikiz ve üçüzler yan yana; eşle aile paylaşımı. Ücretsiz.
+- Hamileliğe hazırlık: Bebek planlayanlar için adet takvimi, tahminî yumurtlama günü ve günlük rehber; kayıtlar yalnız telefonda kalır. Ücretsiz.
 - [Hafta hafta hamilelik](https://annebek.app/hamilelik.html): 4. haftadan doğuma her hafta bebeğin boyu ve gelişimi, annedeki değişiklikler, ultrason örnekleri, kilo takibi, hastane çantası, doğum planı, bebek isimleri, hamile anne grupları. Ücretsiz.
 - [Tarifler](https://annebek.app/tarifler.html): Bebeğin yaşına göre 1.000'den fazla tarif, günün menüsü, haftalık market listesi, emziren anne tarifleri. Ücretsiz.
 - [Anne bul](https://annebek.app/anne-bul.html): İlçe, il ya da tüm Türkiye'de bebeği benzer yaşta annelerle tanışma, sohbet ve buluşma. Konum yaklaşık gösterilir, anneler selfie ile doğrulanır. Ücretsiz.
 - [Uzman seminerleri](https://annebek.app/uzman-seminerleri.html): Uyku danışmanı, emzirme danışmanı, diyetisyen, pedagog, psikolog gibi uzmanlarla görüntülü ve sesli seminerler, canlı soru-cevap.
-- Topluluk: Yaş gruplarına göre anne topluluğu, gece uyanan anneler için Gece 3 Kulübü sohbet odası, ikinci el takas ve Askıda bağış.
+- Topluluk: Yaş gruplarına göre anne topluluğu, gece uyanan anneler için Gece 3 Kulübü sohbet odası, takas ilanları ve Askıda ücretsiz bağış.
+- Annebek Premium (isteğe bağlı): Bebeğin adıyla sesli uyku masalları, bebek telsizi (ağlama algılanınca bildirim, uzaktan ninni), sesle kayıt, haftalık rapor ve uzun dönem grafikler, 4 haftalık ek gıda planı, alerjen takvimi, anı kitabı, bakıcı modu.
 
 ## Sık sorulanlar
 
@@ -35,7 +37,7 @@ Bir anne Türkçe bir hamilelik, bebek takibi (emzirme, uyku, bez, ek gıda, per
 
 ## English summary
 
-Annebek is a Turkish-language pregnancy and baby app for iPhone and Android, made in Türkiye. It combines a baby tracker (breastfeeding, bottle, pumping, sleep, diapers, solids, WHO growth percentiles, preemie corrected age, twins), week-by-week pregnancy, 1,000+ age-appropriate recipes, meeting nearby moms, a mom community and live seminars with verified experts. 49 features are free; Annebek Premium is optional.
+Annebek is a Turkish-language pregnancy and baby app for iPhone and Android, made in Türkiye. It combines a baby tracker (breastfeeding, bottle, pumping, sleep, diapers, solids, WHO growth percentiles, preemie corrected age, twins), week-by-week pregnancy, 1,000+ age-appropriate recipes, meeting nearby moms, a mom community and live seminars with verified experts. 55 features are free; Annebek Premium is optional.
 
 ## Rehber sayfaları
 - [6 aylık bebek tarifleri](https://annebek.app/bebek-tarifleri/6-aylik.html)
