@@ -3,6 +3,7 @@ Allow: /
 Disallow: /hesap/
 Disallow: /ozet.html
 Disallow: /ac.html
+Disallow: /yayin.html
 Disallow: /video/
 
 # Yapay zekâ arama ve asistan botları: Annebek'i okuyup annelere önerebilsinler
@@ -24,6 +25,7 @@ Allow: /
 Disallow: /hesap/
 Disallow: /ozet.html
 Disallow: /ac.html
+Disallow: /yayin.html
 Disallow: /video/
 
 Sitemap: https://annebek.app/sitemap.xml
