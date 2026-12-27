@@ -86,7 +86,7 @@ feature('bebek-takibi.html', 'Bebek takibi', 'Bebek takibi, <em>tek dokunuşla</
         [('Bebek takibi ücretli mi?', 'Hayır. Emzirme, uyku, bez, ek gıda ve büyüme takibi ücretsizdir.'),
          ('Eşimle aynı kayıtları görebilir miyiz?', 'Evet. Aile paylaşımıyla iki telefonda aynı defter tutulur.'),
          ('Prematüre bebeğim için düzeltilmiş yaş kullanılıyor mu?', 'Evet. Gelişim ve büyüme düzeltilmiş yaşa göre gösterilir.'),
-         ('Telefonu değiştirirsem kayıtlarım kaybolur mu?', 'Hesabınızla giriş yaptığınızda kayıtlarınız yeni telefona gelir.')])
+         ('Telefonu değiştirirsem kayıtlarım kaybolur mu?', 'Ayarlar &gt; Yedekleme bölümünden bulut yedeğini açtıysanız, yeni telefonda hesabınızla giriş yapıp kayıtlarınızı geri yüklersiniz.')])
 
 feature('hamilelik.html', 'Hamilelik', 'Hafta hafta <em>hamilelik</em>',
         'Bebeğinizin bu haftaki boyu ve gelişimi, sizde neler değişiyor, ultrason örnekleri, kilo takibi, hastane çantası ve doğum planı. Hepsi tek uygulamada.',
@@ -126,23 +126,23 @@ feature('anne-bul.html', 'Anne bul', 'Yakınınızdaki <em>annelerle</em> tanı�
          ('Rahatsız edildiğimde ne yapmalıyım?', 'Profilden şikâyet edin ya da engelleyin. Şikâyetler 24 saat içinde incelenir.')], badge='Ücretsiz')
 
 # Uzman seminerleri: canlı etkinlik listesi (ana sayfadaki betiğin aynısı)
-body = f'''<header class="hero"><div class="wrap"><div><div class="crumb"><a href="./">Ana sayfa</a> / Uzman seminerleri</div><span class="eyebrow">Canlı</span><h1>Uzmanlarla <em>canlı buluşmalar</em></h1><p class="lead">Uyku danışmanları, emzirme danışmanları, diyetisyenler, psikologlar ve daha fazlası. Yazılı, sesli ya da görüntülü seminerlere katılın, sorunuzu yayında sorun.</p>{STORES}</div>
+body = f'''<header class="hero"><div class="wrap"><div><div class="crumb"><a href="./">Ana sayfa</a> / Uzman seminerleri</div><span class="eyebrow">Canlı</span><h1>Uzmanlarla <em>canlı buluşmalar</em></h1><p class="lead">Uyku danışmanları, emzirme danışmanları, diyetisyenler, psikologlar ve daha fazlası. Sesli ya da görüntülü seminerlere katılın, sorunuzu yayında sorun.</p>{STORES}</div>
 <div class="heroimg"><div class="photo"><img src="img/hero-anne.jpg" alt="Bebeğiyle gülümseyen anne"></div></div></div></header>
 <section class="blk band" id="etkinlikler"><div class="wrap"><div class="head"><span class="tag">Yaklaşan etkinlikler</span><h2>Seminer takvimi</h2><p>Yerinizi ayırın, yayın başlamadan bildirim alın.</p></div>
 <div class="webind"><b class="yuzde">%10</b><span><b>Web'e özel %10 indirim.</b> Kartla ödeme açıldığında annebek.app'ten alınan seminer biletleri uygulamadaki fiyattan %10 ucuz ve vade farksız 3 taksitli olacak. Çok yakında.</span></div>
 <div class="evs" id="ev-list"><div class="evempty" style="grid-column:1/-1">Etkinlikler yükleniyor…</div></div></div></section>
 <section class="blk"><div class="wrap"><div class="head"><span class="tag">Nasıl katılırım</span><h2>3 adımda seminere katılın</h2></div><div class="steps">
-<div class="step"><b class="n">1</b><h3>Etkinliği seçin</h3><p>Yukarıdaki listeden ya da uygulamada Uzmanlar &gt; Etkinlikler bölümünden.</p></div>
+<div class="step"><b class="n">1</b><h3>Etkinliği seçin</h3><p>Yukarıdaki listeden ya da uygulamada alttaki Seminer bölümünden.</p></div>
 <div class="step"><b class="n">2</b><h3>Yerinizi ayırın</h3><p>Ücretsiz etkinliklerde tek dokunuş, ücretli olanlarda bilet.</p></div>
 <div class="step"><b class="n">3</b><h3>Yayına katılın</h3><p>Başlamadan önce bildirim gelir, sorunuzu yayında yazın.</p></div>
 </div></div></section>
 {more('uzman-seminerleri.html')}'''
 open('uzman-seminerleri.html', 'w', encoding='utf-8').write(page('uzman-seminerleri.html', 'Uzman seminerleri ve canlı soru-cevap · Annebek',
-    'Annebek uzmanlarıyla yazılı, sesli ve görüntülü seminerler. Yaklaşan etkinlikler ve seminer takvimi.', 'seminer', body,
+    'Annebek uzmanlarıyla sesli ve görüntülü seminerler. Yaklaşan etkinlikler ve seminer takvimi.', 'seminer', body,
     scripts='<script src="ayar.js"></script>\n' + EVSCRIPT))
 
 # Uzman ol
-cards = [('Seminerler', 'Yazılı, sesli ya da görüntülü seminer açın. Kayıt ve hatırlatma bildirimleri Annebek\'te.'),
+cards = [('Seminerler', 'Sesli ya da görüntülü seminer açın. Kayıt ve hatırlatma bildirimleri Annebek\'te.'),
          ('Soru-cevap', 'Annelerin yazılı sorularını yanıtlayın, topluluktaki sorulara uzman olarak cevap verin.'),
          ('Uzman aboneliği', 'Sizi takip eden anneler abonelikle etkinliklerinize otomatik yer alır.'),
          ('Kendi sayfanız', 'Fotoğrafınız, tanıtımınız ve seminerleriniz annebek.app\'te. Instagram\'da paylaşabileceğiniz bir bağlantı.'),
@@ -162,8 +162,8 @@ body = f'''<header class="hero"><div class="wrap"><div><span class="eyebrow">Uzm
 <section class="blk" id="bilgisayar"><div class="wrap"><div class="head"><span class="tag">Bilgisayardan</span><h2>Seminerinizi bilgisayardan da yönetin</h2><p>Uzman paneliniz annebek.app'te de açık. Yayını bilgisayardan başlatmak ekran paylaşımı ve görüntü için daha rahattır.</p></div><div class="steps">
 <div class="step"><b class="n">1</b><h3>annebek.app/hesap</h3><p>Bilgisayarınızda Chrome ile <a href="hesap/">annebek.app/hesap</a> adresini açın, "Uzman olarak devam et"e tıklayın.</p></div>
 <div class="step"><b class="n">2</b><h3>Giriş yapın</h3><p>Uygulamadaki uzman e-postanız ve şifrenizle "Giriş yap". Panel, seminerler ve sorular uygulamayla aynıdır.</p></div>
-<div class="step"><b class="n">3</b><h3>Yayını açın</h3><p>Etkinlikler &gt; Etkinliklerim'de seminerinize "Yayını aç" deyin; yayın yeni sekmede açılır. Annelerden önce girip katılımcı ses ve görüntü izinlerini kapatın.</p></div>
-</div><div class="note2"><b>Ekranınızı paylaşın:</b> Yayında alttaki "Ekranı paylaş" (monitör simgesi) düğmesine basın, bir pencereyi ya da tüm ekranı seçin. Anneler paylaştığınız sunumu ya da ekranı görür; sesli seminerde de çalışır. Paylaşımı aynı düğmeyle durdurursunuz.</div><div style="text-align:center;margin-top:22px"><a class="store" style="background:var(--pri);display:inline-flex" href="hesap/"><span><small>Bilgisayardan</small><b>Uzman paneline gir</b></span></a></div></div></section>
+<div class="step"><b class="n">3</b><h3>Yayını açın</h3><p>Etkinlikler &gt; Etkinliklerim'de seminerinize "Yayını aç" deyin; Google Meet yeni sekmede açılır. Başlamadan 5 dakika önce girin, toplantıyı Annebek ekibi yönetir.</p></div>
+</div><div class="note2"><b>Ekranınızı paylaşın:</b> Google Meet'te alttaki ekran paylaşma düğmesine basın, bir sekmeyi, pencereyi ya da tüm ekranı seçin. Anneler paylaştığınız sunumu ya da ekranı görür; sesli seminerde de çalışır. Paylaşımı aynı düğmeyle durdurursunuz.</div><div style="text-align:center;margin-top:22px"><a class="store" style="background:var(--pri);display:inline-flex" href="hesap/"><span><small>Bilgisayardan</small><b>Uzman paneline gir</b></span></a></div></div></section>
 <section class="blk" id="bilgi"><div class="wrap"><div class="contact"><h2>Detaylı bilgi için bize ulaşın</h2><p>Çalışma şekli, seminerler ve iş birliği hakkındaki sorularınızı yanıtlayalım.</p>
 <div class="ways"><a href="mailto:miniktabak.app@gmail.com?subject=Annebek%20uzman%20bilgi">miniktabak.app@gmail.com</a><a class="alt" href="tel:+905323899859">0532 389 98 59</a></div></div></div></section>
 <section class="blk band" id="uzmanlar-serit" style="display:none"><div class="wrap"><div class="head"><h2>Annebek uzmanları</h2></div><div class="strip" id="strip"></div></div></section>'''
