@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlı yayın · Annebek</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="img/ikon-64.png?v=6"><link rel="apple-touch-icon" href="img/ikon-180.png?v=6">
+<style>
+:root{--bg:#F7F5FA;--card:#fff;--ink:#2B2240;--sub:#776C80;--pri:#D63C78;--line:#E7E2EE}
+@media (prefers-color-scheme:dark){:root{--bg:#17131F;--card:#231D2E;--ink:#F4EEF8;--sub:#B3A8C0;--pri:#FF6FA3;--line:#3A3147}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 16px 64px;text-align:center}
+.logo{font-size:26px;font-weight:900;display:block;color:inherit;text-decoration:none}.logo span{color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:20px}
+h1{font-size:24px;margin:6px 0 8px}
+p{color:var(--sub);margin:6px 0}
+.btn{display:block;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:12px;width:100%;box-sizing:border-box;font-size:16px;font-family:inherit;cursor:pointer}
+.pri{background:var(--pri);color:#fff;border:0}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+[hidden]{display:none!important}
+</style><link rel="preload" href="font/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="c5.css">
+</head><body><main>
+<a class="logo" href="./" aria-label="Annebek ana sayfa">Anne<span>bek</span></a>
+<div class="card" aria-live="polite">
+  <h1 id="t">Yayın açılıyor</h1>
+  <p id="d">Bir saniye, kaydına bakıyoruz.</p>
+  <a class="btn pri" id="gir" href="#" hidden>Yayına katıl</a>
+  <button class="btn pri" id="tekrar" type="button" hidden>Tekrar dene</button>
+  <a class="btn sec" id="meet" href="https://apps.apple.com/app/id1013231476" hidden>Google Meet'i indir</a>
+</div>
+<script src="ayar.js"></script>
+<script>
+// Kişiye özel yayın bağlantısı (minik-tabak supabase/seminer-kapi.sql). Adresteki # kısmı siteye gönderilmez.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.hash.slice(1)), e = q.get('e'), u = q.get('u'), k = q.get('k'), t = null, sira = 0;
+  if (/android/i.test(navigator.userAgent)) $('meet').href = 'https://play.google.com/store/apps/details?id=com.google.android.apps.tachyon';
+  function saat(iso) { return new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }); }
+  function gun(iso) { return new Date(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }); }
+  function yaz(baslik, metin, o) {
+    o = o || {};
+    $('t').textContent = baslik; $('d').textContent = metin;
+    $('gir').hidden = !o.link; if (o.link) $('gir').href = o.link;
+    $('tekrar').hidden = !o.tekrar; $('meet').hidden = !o.meet;
+    clearTimeout(t); if (o.sonra) t = setTimeout(bak, o.sonra);
+  }
+  function bak() {
+    clearTimeout(t);
+    if (!e) return yaz('Bağlantı eksik', "Annebek uygulamasını açıp seminere oradan katılabilirsin.");
+    if (!u || !k) return yaz('Önce giriş yap', 'Yayına katılmak için Annebek uygulamasında hesabınla giriş yap, sonra katıl düğmesine yeniden dokun.');
+    var no = ++sira, kes = window.AbortController ? new AbortController() : null, sure = kes && setTimeout(function () { kes.abort(); }, 12000);
+    fetch(ANNEBEK.url + '/rest/v1/rpc/seminer_kapi', { method: 'POST', signal: kes ? kes.signal : undefined, headers: { apikey: ANNEBEK.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_e: e, p_u: u, p_k: k }) })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (r) {
+        clearTimeout(sure); if (no !== sira) return;
+        if (r.durum === 'acik' && /^https:\/\/meet\.google\.com\//.test(r.link)) return yaz(r.baslik, "Yayın Google Meet'te açılır. Mikrofonun ve kameran kapalı kalsın.", { link: r.link, meet: true });
+        if (r.durum === 'acik' || r.durum === 'hazirlaniyor') return yaz(r.baslik, 'Yayın hazırlanıyor. Bu sayfa kendiliğinden yenilenir.', { sonra: 15000, meet: true });
+        if (r.durum === 'erken') return yaz(r.baslik, 'Yayın ' + gun(r.basla) + ' saat ' + saat(r.basla) + ' için planlandı. Katıl düğmesi saat ' + saat(r.acilis) + ' olunca burada açılır.', { sonra: Math.max(15000, Math.min(new Date(r.acilis) - Date.now() + 1000, 600000)), meet: true });
+        if (r.durum === 'bitti') return yaz(r.baslik, 'Bu yayın sona erdi. Yaklaşan seminerleri uygulamada görebilirsin.');
+        if (r.durum === 'iptal') return yaz(r.baslik, 'Bu yayın iptal edildi. Yaklaşan seminerleri uygulamada görebilirsin.');
+        yaz('Bu bağlantı geçerli değil', "Yayına yalnız kayıtlı anneler girebilir. Annebek uygulamasında seminere kayıtlı olduğundan emin ol, bir sorun varsa Canlı destek'ten bize yaz.");
+      })
+      .catch(function () { clearTimeout(sure); if (no === sira) yaz('Bağlantı kurulamadı', 'İnternetini kontrol edip tekrar dene.', { tekrar: true, sonra: 20000 }); });
+  }
+  $('tekrar').onclick = bak;
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) bak(); });
+  bak();
+})();
+</script>
+</main></body></html>
