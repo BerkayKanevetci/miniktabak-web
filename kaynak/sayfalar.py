@@ -14,7 +14,7 @@ def nav(on):
     return ''.join(f'<a href="{h}"{" class=on" if k and k == on else ""}>{t}</a>' for h, t, k in items) + '<a href="hesap/" class="login">Giriş yap</a>'
 
 FEATS = [('bebek-takibi.html', 'Bebek takibi', 'Emzirme, uyku, bez, büyüme'), ('hamilelik.html', 'Hamilelik', 'Hafta hafta rehber'),
-         ('tarifler.html', 'Tarifler', '1.000+ yaşa uygun tarif'), ('anne-bul.html', 'Anne bul', 'Yakınınızdaki anneler'),
+         ('tarifler.html', 'Tarifler', '1.100+ yaşa uygun tarif'), ('anne-bul.html', 'Anne bul', 'Yakınınızdaki anneler'),
          ('uzman-seminerleri.html', 'Uzman seminerleri', 'Canlı soru-cevap')]
 
 def page(file, title, desc, on, body, image='img/paylasim.jpg?v=6', scripts=''):
@@ -82,7 +82,9 @@ feature('bebek-takibi.html', 'Bebek takibi', 'Bebek takibi, <em>tek dokunuşla</
             ('hero-gelisim.jpg', 'Bebeğiyle oynayan anne', 'Büyüme ve gelişim', 'WHO eğrileriyle boy ve kilo',
              'Ölçümleri girin, persentil grafiğinde görün. Ay ay gelişim basamakları ve atak haftaları.', None),
             ('g-prematur.jpg', 'Prematüre bebeğin eli', 'Prematüre ve ikizler', 'Düzeltilmiş yaşa göre takip',
-             'Küvöz günleri, sağılan süt ve kanguru kaydı. İkiz ve üçüzler aynı ekranda yan yana.', None)],
+             'Küvöz günleri, sağılan süt ve kanguru kaydı. İkiz ve üçüzler aynı ekranda yan yana.', None),
+            ('n-sut.jpg', 'Bebeğinin elini tutan anne', 'Süt stoğu', 'Çözülen sütün ne kadar süresi kaldı?', 'Sağdığınız sütü oda, buzdolabı ya da dondurucu olarak kaydedin. Süresi dolmadan hatırlatma gelir.', None),
+            ('n-okul.jpg', 'Sınıfta okul çocuğu', '1-14 yaş', 'Paneller çocuğunuzla büyür', 'Kelime defteri, tuvalet eğitimi, kreş ve okul defteri, okuma günlüğü, harçlık defteri, sınav takvimi ve LGS geri sayımı.', None)],
         [('Bebek takibi ücretli mi?', 'Hayır. Emzirme, uyku, bez, ek gıda ve büyüme takibi ücretsizdir.'),
          ('Eşimle aynı kayıtları görebilir miyiz?', 'Evet. Aile paylaşımıyla iki telefonda aynı defter tutulur.'),
          ('Prematüre bebeğim için düzeltilmiş yaş kullanılıyor mu?', 'Evet. Gelişim ve büyüme düzeltilmiş yaşa göre gösterilir.'),
@@ -97,20 +99,22 @@ feature('hamilelik.html', 'Hamilelik', 'Hafta hafta <em>hamilelik</em>',
             ('hero-tarif.jpg', 'Sağlıklı tabak', 'Beslenme ve kilo', 'Bugünkü tabağım ve kilo takibi',
              'Hamilelikte beslenme önerileri ve dikkat edilecekler. Kilonuzu girin, haftalara göre değişimi görün.', None),
             ('bebegim.jpg', 'Bebeğini kucağında tutan anne', 'Doğuma hazırlık', 'Hastane çantası, doğum planı, bebek isimleri',
-             'Hazır hastane çantası listesi, doğum planınız, bebeğinize notlar ve isim önerileri. Doğumdan sonra uygulama bebek takibine geçer.', None)],
+             'Hazır hastane çantası listesi, doğum planınız, bebeğinize notlar ve isim önerileri. Doğumdan sonra uygulama bebek takibine geçer.', None),
+            ('n-izin.jpg', 'Deftere yazan anne', 'Doğum izni', 'İzin takvimi ve hazır dilekçeler', 'Tahmini doğum tarihinize göre doğum izni, süt izni ve babalık izni tarihleri. İşyerinize vereceğiniz dilekçeyi uygulamada hazırlayın.', None)],
         [('Hamilelik bölümü ücretli mi?', 'Hayır. Hafta hafta rehber, kilo takibi, hastane çantası ve doğum planı ücretsizdir.'),
          ('Doğumdan sonra ne olur?', 'Bebeğiniz doğunca aynı uygulamada bebek takibine geçersiniz, kayıtlarınız kaybolmaz.'),
          ('Bilgiler tıbbi tavsiye yerine geçer mi?', 'Hayır. Annebek tıbbi tavsiye vermez. Sorularınız için doktorunuza danışın, acil durumlarda 112\'yi arayın.')])
 
-feature('tarifler.html', 'Tarifler', '1.000\'den fazla <em>tarif</em>',
+feature('tarifler.html', 'Tarifler', '1.100\'den fazla <em>tarif</em>',
         'Ek gıdaya geçişten aile sofrasına. Bebeğinizin yaşına uygun günlük menü, haftalık market listesi ve emziren anneler için tarifler.',
         'ekran-05.jpg', [
             ('hero-tarif.jpg', 'Bebek için hazırlanmış tabak', 'Günün menüsü', 'Bugün ne pişirsem derdine son',
              'Bebeğinizin yaşına göre her gün kahvaltı, öğle ve akşam önerisi. Beğenmediğinizi tek dokunuşla değiştirin.',
              ['Yaşa göre süzülmüş tarifler', 'Haftalık market listesi', 'Favori tariflerim']),
             ('g-emzirme.jpg', 'Emziren anne', 'Anneler için', 'Emziren anne tarifleri ve annelerin tarifleri',
-             'Emzirirken beslenmeye uygun tarifler ve Annebek annelerinin paylaştığı tarifler.', None)],
-        [('Tarifler ücretsiz mi?', 'Evet. 1.000\'den fazla tarif, günün menüsü ve market listesi ücretsizdir.'),
+             'Emzirirken beslenmeye uygun tarifler ve Annebek annelerinin paylaştığı tarifler.', None),
+            ('n-cocuktarif.jpg', 'Sandviç ve meyveli beslenme çantası', '1 yaştan sonra', 'Ek gıda biter, çocuk tarifleri başlar', 'Püreler kalkar, ev yapımı çocuk tarifleri gelir: köfte, çorba, kahvaltı, ara öğün ve beslenme çantası.', None)],
+        [('Tarifler ücretsiz mi?', 'Evet. 1.100\'den fazla tarif, günün menüsü ve market listesi ücretsizdir.'),
          ('Ek gıdaya ne zaman başlanır?', 'Genellikle 6. ay civarında başlanır. Bebeğinize özel karar için doktorunuza danışın.')])
 
 feature('anne-bul.html', 'Anne bul', 'Yakınınızdaki <em>annelerle</em> tanışın',
