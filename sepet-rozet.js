@@ -18,3 +18,10 @@ window.AnnebekSepet = (function () {
     bosalt: function () { kaydet([]); }
   };
 })();
+
+// Yılbaşı görünümü: yalnız 30 Aralık - 2 Ocak arasında (ya da ?yilbasi=1 ile) yüklenir. Bu dosya tarif ve rehberler dahil her sayfada var.
+(function () {
+  var g = new Date(Date.now() + 108e5).toISOString().slice(5, 10);
+  if (window.__yilbasi || (['12-30', '12-31', '01-01', '01-02'].indexOf(g) < 0 && !/[?&]yilbasi=1/.test(location.search))) return;
+  var s = document.createElement('script'); s.src = '/yilbasi.js'; document.head.appendChild(s);
+})();
