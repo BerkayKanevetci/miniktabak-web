@@ -185,7 +185,7 @@ for r in R:
              f'<div class="kutu"><h2>Yapılışı</h2><ol class="adimlar">{adim}</ol>{ek}'
              '<p class="fine">Bebeğinize yeni bir besine başlamadan önce, özellikle alerji öyküsü varsa doktorunuza danışın. Bu sayfa tıbbi tavsiye değildir.</p></div></div></section>'
              + uygulama_kutusu('Bebeğinizin yaşına göre her gün yeni menü',
-                               'Annebek\'te 1.000\'den fazla tarif bebeğinizin ayına göre süzülür; her gün kahvaltı, öğle ve akşam önerisi, haftalık market listesi ve favoriler ücretsizdir.',
+                               'Annebek\'te 1.100\'den fazla tarif bebeğinizin ayına göre süzülür; her gün kahvaltı, öğle ve akşam önerisi, haftalık market listesi ve favoriler ücretsizdir.',
                                'seo-tarif')
              + (f'<section class="blk"><div class="wrap"><div class="head"><h2>Benzer tarifler</h2></div><div class="more">{bl}</div>'
                 f'<p class="alt-link"><a href="{ay_hub(hub_icin(r))}">Tüm {ay_adi(hub_icin(r))} bebek tarifleri →</a></p></div></section>' if bl else ''))

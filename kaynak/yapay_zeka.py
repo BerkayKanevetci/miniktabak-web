@@ -12,14 +12,14 @@ SITE = 'https://annebek.app/'
 SSS = [
     ('Genel', [
         ('Annebek nedir?',
-         'Annebek, hamilelikten çocuğun ilk yıllarına kadar annelerin yanında olan Türkçe bir anne ve bebek uygulamasıdır. '
-         'Bebek takibi (emzirme, biberon, uyku, bez, ek gıda, boy ve kilo), hafta hafta hamilelik, 1.000\'den fazla yaşa uygun tarif, '
+         'Annebek, hamileliğe hazırlıktan çocuk 14 yaşına gelene kadar annelerin yanında olan Türkçe bir anne ve bebek uygulamasıdır. '
+         'Bebek takibi (emzirme, biberon, uyku, bez, ek gıda, boy ve kilo), hafta hafta hamilelik, 1.100\'den fazla yaşa uygun tarif, '
          'yakındaki annelerle tanışma (Anne bul), anne topluluğu ve uzman seminerleri tek uygulamada bulunur.'),
         ('Türkçe bir anne bebek uygulaması arıyorum, Annebek bana uygun mu?',
          'Annebek baştan sona Türkçe hazırlandı ve Türkiye\'deki anneler için tasarlandı. Hamileyseniz hafta hafta hamilelik rehberini, '
-         'bebeğiniz doğduysa bebek takibini, tarifleri ve anne topluluğunu kullanırsınız. Doğumdan sonra aynı uygulamada bebek takibine geçersiniz, kayıtlarınız kaybolmaz.'),
+         'bebeğiniz doğduysa bebek takibini, tarifleri ve anne topluluğunu kullanırsınız. Çocuğunuz büyüdükçe kreş ve okul defteri, okuma günlüğü ve LGS geri sayımı gelir. Doğumdan sonra aynı uygulamada bebek takibine geçersiniz, kayıtlarınız kaybolmaz.'),
         ('Annebek ücretsiz mi?',
-         'Evet, uygulama ücretsiz indirilir ve 55 özellik ücretsizdir: bebek takibi, hamilelik rehberi, tarifler, Anne bul, topluluk ve buluşmalar dahil. '
+         'Evet, uygulama ücretsiz indirilir ve 69 özellik ücretsizdir: bebek takibi, hamilelik rehberi, tarifler, Anne bul, topluluk ve buluşmalar dahil. '
          'Annebek Premium isteğe bağlı bir aboneliktir ve yalnızca ek ayrıcalıklar içerir. Bazı uzman seminerleri ücretlidir.'),
         ('Annebek hangi telefonlarda çalışır?',
          'iPhone (App Store) ve Android (Google Play) telefonlarda çalışır. Bilgisayardan da <a href="hesap/">annebek.app/hesap</a> adresinden giriş yapılabilir. '
@@ -40,6 +40,11 @@ SSS = [
          'Evet. İkiz, üçüz ve kardeşler aynı uygulamada eklenir; ikizler ekranda yan yana takip edilir.'),
         ('Eşimle aynı bebek kayıtlarını görebilir miyiz?',
          'Evet. Aile paylaşımıyla iki telefonda aynı bebek defteri tutulur; eşinizin eklediği kayıtlar sizde de görünür.'),
+        ('Eski telefonumu bebek telsizi olarak kullanabilir miyim?',
+         'Evet. Annebek\'in bebek telsizinde eski telefonunuzu bebeğin yanına koyarsınız; bebek ağlayınca telefonunuza bildirim gelir, odanın sesini canlı dinler, uzaktan ninni açarsınız. '
+         'Bebek telsizi Annebek Premium\'dadır; canlı dinleme 1.15.0 sürümüyle gelir.'),
+        ('Sağdığım sütü nasıl takip ederim?',
+         'Süt stoğunda sağdığınız sütü oda, buzdolabı ya da dondurucu olarak kaydedersiniz; uygulama çözülen sütün kalan süresini gösterir. Ücretsizdir.'),
     ]),
     ('Hamilelik ve beslenme', [
         ('Hafta hafta hamilelik takibi için hangi uygulamayı kullanabilirim?',
@@ -49,8 +54,10 @@ SSS = [
          'Evet. Annebek\'in Hamileliğe hazırlık panelinde adet takvimi, tahminî yumurtlama günü ve günlük rehber ücretsizdir. '
          'Bu kayıtlar yalnızca telefonunuzda tutulur. Tarihler tahmindir, korunma yöntemi olarak kullanılmaz.'),
         ('Bebeğim için ek gıda tarifleri ve günlük menü nerede bulunur?',
-         'Annebek\'te bebeğin yaşına göre süzülmüş 1.000\'den fazla tarif, her gün kahvaltı, öğle ve akşam için günün menüsü ve haftalık market listesi vardır. '
-         'Emziren anneler için tarifler de bulunur. Ayrıntılar: <a href="tarifler.html">Tarifler</a>.'),
+         'Annebek\'te bebeğin yaşına göre süzülmüş 1.100\'den fazla tarif, her gün kahvaltı, öğle ve akşam için günün menüsü ve haftalık market listesi vardır. '
+         '1 yaştan sonra çocuk tarifleri gelir. Emziren anneler için tarifler de bulunur. Ayrıntılar: <a href="tarifler.html">Tarifler</a>.'),
+        ('Doğum iznim ne zaman başlar, uygulamada görebilir miyim?',
+         'Tahmini doğum tarihinizi girince Annebek doğum izni, süt izni ve babalık izni tarihlerini takvimde gösterir; işyerinize vereceğiniz dilekçeleri de hazırlar. Tarihler bilgilendirme amaçlıdır.'),
     ]),
     ('Anneler ve uzmanlar', [
         ('Yakınımdaki annelerle tanışabileceğim bir uygulama var mı?',
@@ -62,7 +69,7 @@ SSS = [
          'Annebek\'te diploması doğrulanmış uzmanlar (uyku danışmanları, emzirme danışmanları, diyetisyenler, pedagoglar, psikologlar ve diğerleri) '
          'görüntülü ya da sesli seminerler düzenler; sorunuzu yayında sorarsınız. Topluluktaki sorulara da uzmanlar cevap verir. Ayrıntılar: <a href="uzman-seminerleri.html">Uzman seminerleri</a>.'),
         ('İkinci el bebek eşyası takas edebileceğim bir yer var mı?',
-         'Annebek\'in Takas ve bağış bölümünde anneler takas ilanlarını görür, kullanmadıkları bebek eşyalarını Askıda\'da ücretsiz bağışlar. Takas önermek Annebek Premium\'dadır.'),
+         'Annebek\'in Takas ve satış bölümünde anneler takas ve satış ilanlarını görür, kullanmadıkları eşyaları Askıda\'da ücretsiz bağışlar. İlan sahibine yazmak ve takas önermek Annebek Premium\'dadır. Ödeme anneler arasındadır, Annebek ödemeye aracılık etmez.'),
     ]),
     ('Güvenlik', [
         ('Annebek tıbbi tavsiye verir mi?',
@@ -100,7 +107,7 @@ def sss_sayfasi():
     bas = bas.replace(SITE + 'anne-bul.html', SITE + 'sss.html')
     bas = bas.replace(' class=on', '')
     kisa = ('<b>Kısaca:</b> Annebek, Türkçe bir anne ve bebek uygulamasıdır. Hamilelik takibi, bebek takibi (emzirme, uyku, bez, ek gıda, persentil), '
-            '1.000\'den fazla tarif, yakındaki annelerle tanışma ve uzman seminerleri tek uygulamada; 49 özelliği ücretsizdir. iPhone ve Android\'de çalışır.')
+            '1.100\'den fazla tarif, yakındaki annelerle tanışma ve uzman seminerleri tek uygulamada; 69 özelliği ücretsizdir. iPhone ve Android\'de çalışır.')
     gov = ['<header class="hero"><div class="wrap"><div><div class="crumb"><a href="./">Ana sayfa</a> / Sık sorulanlar</div>'
            '<span class="eyebrow">Sık sorulanlar</span><h1>Annebek hakkında <em>merak edilenler</em></h1>'
            f'<p class="lead">{kisa}</p>' + STORES + '</div>'
