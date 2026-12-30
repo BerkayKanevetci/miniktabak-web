@@ -48,14 +48,18 @@ li{padding:4px 0}
   var q = new URLSearchParams(location.search);
   var ct = q.get('ct');
   var btn = document.getElementById('ios');
-  if (ct && /^[A-Za-z0-9-]{1,40}$/.test(ct)) btn.href = btn.href.replace('ct=ig-yayin', 'ct=' + ct);
   var play = document.getElementById('play');
+  if (ct && /^[A-Za-z0-9-]{1,40}$/.test(ct)) {
+    btn.href = btn.href.replace('ct=ig-yayin', 'ct=' + ct);
+    // Google Play de hangi karttan/bağlantıdan gelindiğini saysın (utm_campaign)
+    play.href += '%26utm_campaign%3D' + ct;
+  }
   if (/Android/i.test(ua)) {
     // Android: doğrudan Google Play (10.12.2026). Instagram/Facebook içi tarayıcıda Play Store uygulamasını açmayı dene.
     btn.style.display = 'none';
     var pweb = play.href;
     if (/Instagram|FBAN|FBAV/i.test(ua)) {
-      location.href = 'market://details?id=com.miniktabak.app';
+      location.href = pweb.replace('https://play.google.com/store/apps/details', 'market://details');
       setTimeout(function () { location.href = pweb; }, 1500);
     } else {
       location.replace(pweb);
