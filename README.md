@@ -15,6 +15,7 @@ Depo > Settings > Pages > "Deploy from a branch" > `main` / `(root)`.
 - `gizlilik.html`: gizlilik politikası (Play Console'a bu adres girilir)
 - `kosullar.html`: kullanım koşulları
 - `iletisim.html`, `on-bilgilendirme.html`, `mesafeli-satis.html`, `iade-iptal.html`: ödeme kuruluşu başvurusu için yasal sayfalar (sağlayıcı adı ve logosu yazılmaz). Elle düzenlenir; `[KÖŞELİ PARANTEZ]` alanları şirket kurulunca doldurulur.
+- `aile.html`: eşe davet bağlantısı (annebek.app/aile?a=KOD): aile kodunu gösterir, uygulamada katılma formunu kodu yazılmış açar (`miniktabak://aile/KOD`, minik-tabak `src/lib/bekleyenAileKodu.ts`). Elle düzenlenir.
 - `ac.html`: paylaşım bağlantıları (`?u=<uzman>` / `?e=<etkinlik>`); uygulama yüklüyse açar, değilse mağaza düğmeleri. Elle düzenlenir.
 - `ozet.html`: "Takip özetini paylaş" bağlantısı (`#<özet>`). Özet adresin # kısmında taşınır, sunucuya gitmez; 7 gün sonra açılmaz. Elle düzenlenir.
 
